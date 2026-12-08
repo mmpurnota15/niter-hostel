@@ -1,5 +1,4 @@
 import {
-  Building2,
   CreditCard,
   DoorOpen,
   LayoutDashboard,
@@ -11,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { HostelLogo } from '@/components/hostel-logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { hostel } from '@/lib/hostel-data'
@@ -47,9 +47,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
     >
       <div className="flex h-16 items-center justify-between gap-3 border-b border-sidebar-border px-5">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Building2 aria-hidden="true" className="size-5" />
-          </span>
+          <HostelLogo />
           <div className="leading-tight">
             <p className="text-sm font-semibold text-sidebar-foreground">{hostel.name}</p>
             <p className="text-xs text-muted-foreground">{hostel.tagline}</p>

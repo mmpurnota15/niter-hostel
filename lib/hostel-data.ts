@@ -16,12 +16,12 @@ export type VisitorLog = {
 }
 
 export const hostel = {
-  name: 'Maple Hostel',
-  tagline: 'Girls Residence',
+  name: 'NITER Girls Hostel',
+  tagline: 'Residence Management',
 }
 
 export const warden = {
-  name: 'Lakshmi Rao',
+  name: 'Admin',
   role: 'Warden',
 }
 
