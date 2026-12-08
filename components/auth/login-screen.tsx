@@ -1,13 +1,15 @@
+import { GraduationCap, Info, ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
-import { ShieldCheck } from 'lucide-react'
+import Link from 'next/link'
 
-import { LoginForm } from '@/components/auth/login-form'
 import { HostelLogo } from '@/components/hostel-logo'
+import { buttonVariants } from '@/components/ui/button'
 import { hostel } from '@/lib/hostel-data'
+import { cn } from '@/lib/utils'
 
 export function LoginScreen() {
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-12 sm:px-6">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-12 pb-24 sm:px-6">
       <div className="absolute inset-0 grid w-full grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="relative hidden min-w-0 lg:block">
           <Image
@@ -42,20 +44,32 @@ export function LoginScreen() {
           <HostelLogo className="size-12 [&_svg]:size-6" />
           <p className="mt-4 text-sm font-medium text-muted-foreground">{hostel.name}</p>
           <h1 id="login-title" className="mt-1 text-2xl font-semibold tracking-tight">
-            Admin Login
+            Welcome back
           </h1>
           <p className="mt-2 text-sm text-muted-foreground text-pretty">
-            Sign in with your administrator account to continue.
+            Choose a demo account to explore the portal.
           </p>
         </div>
 
-        <div className="mt-8">
-          <LoginForm />
+        <div className="mt-8 space-y-3">
+          <Link href="/admin" className={cn(buttonVariants({ size: 'lg' }), 'h-11 w-full text-sm')}>
+            <ShieldCheck aria-hidden="true" />
+            Login as Admin (Warden)
+          </Link>
+          <Link
+            href="/student"
+            className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 w-full text-sm')}
+          >
+            <GraduationCap aria-hidden="true" />
+            Login as Student
+          </Link>
         </div>
 
         <p className="mt-6 flex items-start justify-center gap-2 text-xs text-muted-foreground">
-          <ShieldCheck aria-hidden="true" className="mt-px size-3.5 shrink-0 text-success" />
-          <span className="text-pretty">Access is restricted to authorized hostel administrators.</span>
+          <Info aria-hidden="true" className="mt-px size-3.5 shrink-0" />
+          <span className="text-pretty">
+            Demo mode: no password is needed and no data is protected yet.
+          </span>
         </p>
       </section>
     </main>

@@ -1,10 +1,5 @@
-import { DashboardOverview } from '@/components/dashboard/dashboard-overview'
-import { DashboardShell } from '@/components/dashboard/dashboard-shell'
+import { redirect } from 'next/navigation'
 
-export default function WardenDashboardPage() {
-  return (
-    <DashboardShell>
-      <DashboardOverview />
-    </DashboardShell>
-  )
+export default function RootPage() {
+  redirect('/login')
 }

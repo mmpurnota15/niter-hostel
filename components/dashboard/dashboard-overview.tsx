@@ -1,3 +1,4 @@
+import { RecentComplaintsTable } from '@/components/dashboard/recent-complaints-table'
 import { RecentVisitorLogs } from '@/components/dashboard/recent-visitor-logs'
 import { StudentsTable } from '@/components/dashboard/students-table'
 import { SummaryCards } from '@/components/dashboard/summary-cards'
@@ -18,6 +19,8 @@ export function DashboardOverview() {
         <StudentsTable />
         <RecentVisitorLogs />
       </div>
+
+      <RecentComplaintsTable />
     </div>
   )
 }

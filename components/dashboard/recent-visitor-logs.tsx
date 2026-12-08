@@ -8,7 +8,7 @@ export function RecentVisitorLogs() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Recent Visitor Logs</CardTitle>
+        <CardTitle>Visitor Logs</CardTitle>
         <CardDescription>Latest check-ins at the front desk</CardDescription>
       </CardHeader>
 

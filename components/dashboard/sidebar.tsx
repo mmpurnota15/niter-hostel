@@ -1,9 +1,10 @@
+import Link from 'next/link'
 import {
   CreditCard,
   DoorOpen,
   LayoutDashboard,
+  LogOut,
   MessageSquareWarning,
-  Settings,
   UtensilsCrossed,
   Users,
   X,
@@ -23,13 +24,12 @@ type NavigationItem = {
 }
 
 const navigationItems: NavigationItem[] = [
-  { label: 'Dashboard', href: '#', icon: LayoutDashboard, current: true },
+  { label: 'Dashboard', href: '/admin', icon: LayoutDashboard, current: true },
   { label: 'Students', href: '#active-students', icon: Users },
   { label: 'Rooms', href: '#', icon: DoorOpen },
   { label: 'Payments', href: '#', icon: CreditCard },
   { label: 'Meal System', href: '#', icon: UtensilsCrossed },
-  { label: 'Complaints', href: '#', icon: MessageSquareWarning },
-  { label: 'Settings', href: '#', icon: Settings },
+  { label: 'Complaints', href: '#recent-complaints', icon: MessageSquareWarning },
 ]
 
 type SidebarProps = {
@@ -62,7 +62,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
 
       <nav aria-label="Main navigation" className="flex-1 space-y-1 p-3">
         {navigationItems.map(({ label, href, icon: Icon, current }) => (
-          <a
+          <Link
             key={label}
             href={href}
             aria-current={current ? 'page' : undefined}
@@ -75,9 +75,19 @@ export function Sidebar({ className, onClose }: SidebarProps) {
           >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             {label}
-          </a>
+          </Link>
         ))}
       </nav>
+
+      <div className="border-t border-sidebar-border p-3">
+        <Link
+          href="/login"
+          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <LogOut aria-hidden="true" className="size-4 shrink-0" />
+          Sign out
+        </Link>
+      </div>
     </aside>
   )
 }
