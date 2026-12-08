@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 const demoViews = [
   { label: 'Login', href: '/login' },
-  { label: 'Admin', href: '/admin' },
+  { label: 'Admin', href: '/dashboard' },
   { label: 'Student', href: '/student' },
 ]
 

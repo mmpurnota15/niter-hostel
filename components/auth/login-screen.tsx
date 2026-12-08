@@ -1,11 +1,9 @@
-import { GraduationCap, Info, ShieldCheck } from 'lucide-react'
+import { ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
-import Link from 'next/link'
 
+import { LoginForm } from '@/components/auth/login-form'
 import { HostelLogo } from '@/components/hostel-logo'
-import { buttonVariants } from '@/components/ui/button'
 import { hostel } from '@/lib/hostel-data'
-import { cn } from '@/lib/utils'
 
 export function LoginScreen() {
   return (
@@ -44,32 +42,20 @@ export function LoginScreen() {
           <HostelLogo className="size-12 [&_svg]:size-6" />
           <p className="mt-4 text-sm font-medium text-muted-foreground">{hostel.name}</p>
           <h1 id="login-title" className="mt-1 text-2xl font-semibold tracking-tight">
-            Welcome back
+            Admin Login
           </h1>
           <p className="mt-2 text-sm text-muted-foreground text-pretty">
-            Choose a demo account to explore the portal.
+            Sign in with your administrator email and password.
           </p>
         </div>
 
-        <div className="mt-8 space-y-3">
-          <Link href="/admin" className={cn(buttonVariants({ size: 'lg' }), 'h-11 w-full text-sm')}>
-            <ShieldCheck aria-hidden="true" />
-            Login as Admin (Warden)
-          </Link>
-          <Link
-            href="/student"
-            className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-11 w-full text-sm')}
-          >
-            <GraduationCap aria-hidden="true" />
-            Login as Student
-          </Link>
+        <div className="mt-8">
+          <LoginForm />
         </div>
 
         <p className="mt-6 flex items-start justify-center gap-2 text-xs text-muted-foreground">
-          <Info aria-hidden="true" className="mt-px size-3.5 shrink-0" />
-          <span className="text-pretty">
-            Demo mode: no password is needed and no data is protected yet.
-          </span>
+          <ShieldCheck aria-hidden="true" className="mt-px size-3.5 shrink-0" />
+          <span className="text-pretty">Access is restricted to authorized hostel administrators.</span>
         </p>
       </section>
     </main>

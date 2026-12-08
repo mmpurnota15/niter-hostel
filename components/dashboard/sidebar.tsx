@@ -3,7 +3,6 @@ import {
   CreditCard,
   DoorOpen,
   LayoutDashboard,
-  LogOut,
   MessageSquareWarning,
   UtensilsCrossed,
   Users,
@@ -11,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 
+import { SignOutButton } from '@/components/auth/sign-out-button'
 import { HostelLogo } from '@/components/hostel-logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -24,7 +24,7 @@ type NavigationItem = {
 }
 
 const navigationItems: NavigationItem[] = [
-  { label: 'Dashboard', href: '/admin', icon: LayoutDashboard, current: true },
+  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },
   { label: 'Students', href: '#active-students', icon: Users },
   { label: 'Rooms', href: '#', icon: DoorOpen },
   { label: 'Payments', href: '#', icon: CreditCard },
@@ -80,13 +80,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
       </nav>
 
       <div className="border-t border-sidebar-border p-3">
-        <Link
-          href="/login"
-          className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-        >
-          <LogOut aria-hidden="true" className="size-4 shrink-0" />
-          Sign out
-        </Link>
+        <SignOutButton />
       </div>
     </aside>
   )
