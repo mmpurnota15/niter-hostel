@@ -5,7 +5,16 @@ import { useState, type FormEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { cn } from '@/lib/utils'
 import { createClient } from '@/utils/supabase/client'
+
+const loginRoles = [
+  { value: 'admin', label: 'Admin' },
+  { value: 'staff', label: 'Staff' },
+  { value: 'student', label: 'Student' },
+] as const
+
+type LoginRole = (typeof loginRoles)[number]['value']
 
 // Credential errors stay generic so the form does not reveal which emails are registered.
 // Errors the user can act on are passed through.
@@ -26,7 +35,8 @@ function loginErrorMessage(error: unknown): string {
 
 export function LoginForm() {
   const router = useRouter()
-  const [email, setEmail] = useState('')
+  const [role, setRole] = useState<LoginRole>('admin')
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -38,7 +48,7 @@ export function LoginForm() {
 
     try {
       const supabase = createClient()
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      const { error } = await supabase.auth.signInWithPassword({ email: identifier, password })
 
       if (error) {
         setErrorMessage(loginErrorMessage(error))
@@ -56,29 +66,56 @@ export function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      <div
+        role="group"
+        aria-label="Sign in as"
+        className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1"
+      >
+        {loginRoles.map(({ value, label }) => {
+          const isSelected = role === value
+
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setRole(value)}
+              className={cn(
+                'h-9 rounded-md text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                isSelected
+                  ? 'bg-card text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {label}
+            </button>
+          )
+        })}
+      </div>
+
       <div className="space-y-2">
-        <label htmlFor="admin-email" className="text-sm font-medium">
-          Admin Email
+        <label htmlFor="login-identifier" className="text-sm font-medium">
+          University ID / Email
         </label>
         <Input
-          id="admin-email"
-          name="email"
-          type="email"
+          id="login-identifier"
+          name="identifier"
+          type="text"
           autoComplete="username"
-          placeholder="email@example.com"
+          placeholder="e.g., CS 2405056 or admin@niter.edu"
           required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          value={identifier}
+          onChange={(event) => setIdentifier(event.target.value)}
           className="h-11 px-3"
         />
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="admin-password" className="text-sm font-medium">
+        <label htmlFor="login-password" className="text-sm font-medium">
           Password
         </label>
         <Input
-          id="admin-password"
+          id="login-password"
           name="password"
           type="password"
           autoComplete="current-password"

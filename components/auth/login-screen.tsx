@@ -1,4 +1,3 @@
-import { ShieldCheck } from 'lucide-react'
 import Image from 'next/image'
 
 import { LoginForm } from '@/components/auth/login-form'
@@ -40,23 +39,17 @@ export function LoginScreen() {
       >
         <div className="flex flex-col items-center text-center">
           <HostelLogo className="size-12 [&_svg]:size-6" />
-          <p className="mt-4 text-sm font-medium text-muted-foreground">{hostel.name}</p>
-          <h1 id="login-title" className="mt-1 text-2xl font-semibold tracking-tight">
-            Admin Login
+          <h1 id="login-title" className="mt-4 text-2xl font-semibold tracking-tight text-balance">
+            NITER Girls Hostel Portal
           </h1>
           <p className="mt-2 text-sm text-muted-foreground text-pretty">
-            Sign in with your administrator email and password.
+            Sign in with your university ID or email and password.
           </p>
         </div>
 
         <div className="mt-8">
           <LoginForm />
         </div>
-
-        <p className="mt-6 flex items-start justify-center gap-2 text-xs text-muted-foreground">
-          <ShieldCheck aria-hidden="true" className="mt-px size-3.5 shrink-0" />
-          <span className="text-pretty">Access is restricted to authorized hostel administrators.</span>
-        </p>
       </section>
     </main>
   )
