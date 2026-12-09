@@ -9,12 +9,12 @@ import { cn } from '@/lib/utils'
 import { createClient } from '@/utils/supabase/client'
 
 const loginRoles = [
-  { value: 'admin', label: 'Admin' },
-  { value: 'staff', label: 'Staff' },
-  { value: 'student', label: 'Student' },
+  { value: 'admin', label: 'Admin', route: '/dashboard' },
+  { value: 'staff', label: 'Staff', route: '/staff-portal' },
+  { value: 'student', label: 'Student', route: '/student-portal' },
 ] as const
 
-type LoginRole = (typeof loginRoles)[number]['value']
+type LoginRoleOption = (typeof loginRoles)[number]
 
 // Credential errors stay generic so the form does not reveal which emails are registered.
 // Errors the user can act on are passed through.
@@ -35,7 +35,7 @@ function loginErrorMessage(error: unknown): string {
 
 export function LoginForm() {
   const router = useRouter()
-  const [role, setRole] = useState<LoginRole>('admin')
+  const [selectedRole, setSelectedRole] = useState<LoginRoleOption>(loginRoles[0])
   const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
@@ -48,14 +48,37 @@ export function LoginForm() {
 
     try {
       const supabase = createClient()
-      const { error } = await supabase.auth.signInWithPassword({ email: identifier, password })
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: identifier,
+        password,
+      })
 
       if (error) {
         setErrorMessage(loginErrorMessage(error))
         return
       }
 
-      router.replace('/dashboard')
+      const { data: roleRecord, error: roleError } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', data.user.id)
+        .maybeSingle()
+
+      if (roleError) {
+        await supabase.auth.signOut()
+        setErrorMessage('We could not verify your role. Please try again.')
+        return
+      }
+
+      if (roleRecord?.role !== selectedRole.value) {
+        await supabase.auth.signOut()
+        setErrorMessage(
+          `This account does not have ${selectedRole.label} access. Select the correct tab and try again.`,
+        )
+        return
+      }
+
+      router.replace(selectedRole.route)
       router.refresh()
     } catch {
       setErrorMessage('Sign-in is not available right now. Please try again later.')
@@ -71,15 +94,15 @@ export function LoginForm() {
         aria-label="Sign in as"
         className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1"
       >
-        {loginRoles.map(({ value, label }) => {
-          const isSelected = role === value
+        {loginRoles.map((option) => {
+          const isSelected = selectedRole.value === option.value
 
           return (
             <button
-              key={value}
+              key={option.value}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => setRole(value)}
+              onClick={() => setSelectedRole(option)}
               className={cn(
                 'h-9 rounded-md text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
                 isSelected
@@ -87,7 +110,7 @@ export function LoginForm() {
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              {label}
+              {option.label}
             </button>
           )
         })}

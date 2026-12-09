@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
 
 import { DashboardOverview } from '@/components/dashboard/dashboard-overview'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
-import { getSupabaseConfig } from '@/utils/supabase/config'
-import { createClient } from '@/utils/supabase/server'
+import { requireRole } from '@/utils/supabase/require-role'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,18 +12,7 @@ export const metadata: Metadata = {
 }
 
 export default async function DashboardPage() {
-  if (!getSupabaseConfig()) {
-    redirect('/login')
-  }
-
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  if (!user) {
-    redirect('/login')
-  }
+  await requireRole('admin')
 
   return (
     <DashboardShell>
