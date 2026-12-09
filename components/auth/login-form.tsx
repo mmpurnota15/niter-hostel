@@ -65,7 +65,7 @@ export function LoginForm() {
           name="email"
           type="email"
           autoComplete="username"
-          placeholder="admin@hostel.edu"
+          placeholder="email@example.com"
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
