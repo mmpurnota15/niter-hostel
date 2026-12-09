@@ -1,10 +1,18 @@
-import { BedDouble, MessageSquareWarning, UtensilsCrossed, Users } from 'lucide-react'
+import { BedDouble, MessageSquareWarning, UtensilsCrossed, Users, type LucideIcon } from 'lucide-react'
 
 import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { dashboardMetrics } from '@/lib/hostel-data'
+import { dashboardMetrics, mealsServedToday } from '@/lib/hostel-data'
 
 type Tone = 'primary' | 'success' | 'destructive'
+
+type SummaryStat = {
+  label: string
+  value: number
+  hint?: string
+  icon: LucideIcon
+  tone: Tone
+}
 
 const toneClasses: Record<Tone, string> = {
   primary: 'bg-accent text-accent-foreground',
@@ -12,7 +20,7 @@ const toneClasses: Record<Tone, string> = {
   destructive: 'bg-destructive/10 text-destructive',
 }
 
-const summaryStats = [
+const summaryStats: SummaryStat[] = [
   {
     label: 'Total Students',
     value: dashboardMetrics.totalStudents,
@@ -35,13 +43,12 @@ const summaryStats = [
     tone: 'destructive',
   },
   {
-    label: 'Meals Served Today',
-    value: dashboardMetrics.mealsServedToday,
-    hint: 'Breakfast, lunch and dinner',
+    label: 'Total Meals Served Today',
+    value: mealsServedToday,
     icon: UtensilsCrossed,
     tone: 'primary',
   },
-] as const
+]
 
 export function SummaryCards() {
   return (
@@ -52,7 +59,7 @@ export function SummaryCards() {
             <div className="min-w-0 space-y-2">
               <p className="text-sm font-medium text-muted-foreground">{label}</p>
               <p className="text-3xl font-semibold tracking-tight tabular-nums">{value}</p>
-              <p className="text-xs text-muted-foreground">{hint}</p>
+              {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
             </div>
             <span
               className={cn(

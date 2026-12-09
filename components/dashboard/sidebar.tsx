@@ -1,16 +1,17 @@
+import Link from 'next/link'
 import {
-  Building2,
   CreditCard,
   DoorOpen,
   LayoutDashboard,
   MessageSquareWarning,
-  Settings,
   UtensilsCrossed,
   Users,
   X,
   type LucideIcon,
 } from 'lucide-react'
 
+import { SignOutButton } from '@/components/auth/sign-out-button'
+import { HostelLogo } from '@/components/hostel-logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { hostel } from '@/lib/hostel-data'
@@ -23,13 +24,12 @@ type NavigationItem = {
 }
 
 const navigationItems: NavigationItem[] = [
-  { label: 'Dashboard', href: '#', icon: LayoutDashboard, current: true },
+  { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },
   { label: 'Students', href: '#active-students', icon: Users },
   { label: 'Rooms', href: '#', icon: DoorOpen },
   { label: 'Payments', href: '#', icon: CreditCard },
   { label: 'Meal System', href: '#', icon: UtensilsCrossed },
-  { label: 'Complaints', href: '#', icon: MessageSquareWarning },
-  { label: 'Settings', href: '#', icon: Settings },
+  { label: 'Complaints', href: '#recent-complaints', icon: MessageSquareWarning },
 ]
 
 type SidebarProps = {
@@ -47,9 +47,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
     >
       <div className="flex h-16 items-center justify-between gap-3 border-b border-sidebar-border px-5">
         <div className="flex items-center gap-3">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Building2 aria-hidden="true" className="size-5" />
-          </span>
+          <HostelLogo />
           <div className="leading-tight">
             <p className="text-sm font-semibold text-sidebar-foreground">{hostel.name}</p>
             <p className="text-xs text-muted-foreground">{hostel.tagline}</p>
@@ -64,7 +62,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
 
       <nav aria-label="Main navigation" className="flex-1 space-y-1 p-3">
         {navigationItems.map(({ label, href, icon: Icon, current }) => (
-          <a
+          <Link
             key={label}
             href={href}
             aria-current={current ? 'page' : undefined}
@@ -77,9 +75,13 @@ export function Sidebar({ className, onClose }: SidebarProps) {
           >
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             {label}
-          </a>
+          </Link>
         ))}
       </nav>
+
+      <div className="border-t border-sidebar-border p-3">
+        <SignOutButton />
+      </div>
     </aside>
   )
 }

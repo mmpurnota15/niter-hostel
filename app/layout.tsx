@@ -1,13 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { DemoViewSwitcher } from '@/components/demo/demo-view-switcher'
 import './globals.css'
 
 const geistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'Girls Hostel Management System',
+  title: 'NITER Girls Hostel Management System',
   description:
     'Warden dashboard for managing students, rooms, yearly rent, meal plans, complaints and visitor logs.',
   generator: 'v0.app',
@@ -44,6 +45,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} bg-background`}>
       <body className="antialiased">
         {children}
+        <DemoViewSwitcher />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
