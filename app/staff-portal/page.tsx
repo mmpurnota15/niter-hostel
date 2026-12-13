@@ -1,28 +1,48 @@
 import type { Metadata } from 'next'
-
 import { SignOutButton } from '@/components/auth/sign-out-button'
 import { requireRole } from '@/utils/supabase/require-role'
+import { createClient } from '@/utils/supabase/server'
+import { updateAssignedComplaintStatus } from './actions'
 
 export const dynamic = 'force-dynamic'
-
-export const metadata: Metadata = {
-  title: 'Staff Portal | NITER Girls Hostel',
-  description: 'Staff portal for NITER Girls Hostel.',
-}
+export const metadata: Metadata = { title: 'Staff Portal | NITER Girls Hostel' }
 
 export default async function StaffPortalPage() {
-  await requireRole('staff')
+  const user = await requireRole('staff')
+  const supabase = await createClient()
+  const { data: roleRecord } = await supabase.from('user_roles').select('university_id').eq('user_id', user.id).maybeSingle()
+  const { data: member } = roleRecord?.university_id
+    ? await supabase.from('staff').select('staff_id, staff_name, staff_code, sector, role').eq('staff_code', roleRecord.university_id).maybeSingle()
+    : { data: null }
+  const { data: complaints, error } = member
+    ? await supabase.from('complaints').select('complaint_id, issue_description, status, date_filed, students(full_name)').eq('assigned_staff_id', member.staff_id).order('date_filed', { ascending: false })
+    : { data: [], error: null }
+  if (error) throw new Error('Could not load assigned complaints.')
+  const rows = complaints ?? []
 
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-background px-4 pb-16 text-center">
-      <div className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-balance">Staff Portal</h1>
-        <p className="mx-auto max-w-sm text-sm text-muted-foreground text-pretty">
-          Staff tools are not available yet. Your sign-in is confirmed.
-        </p>
-      </div>
-      <div className="w-48">
-        <SignOutButton />
+    <main className="min-h-dvh bg-background px-4 py-8">
+      <div className="mx-auto max-w-4xl space-y-6">
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div><p className="text-sm text-muted-foreground">NITER Girls Hostel · Staff Portal</p><h1 className="mt-1 text-2xl font-semibold">{member?.staff_name ?? 'Staff Portal'}</h1><p className="text-sm text-muted-foreground">{member ? `${member.role} · ${member.sector ?? 'General'} · ${member.staff_code}` : 'Your staff login is not linked to a staff record yet.'}</p></div>
+          <div className="w-28"><SignOutButton /></div>
+        </header>
+        <section className="space-y-3">
+          <div><h2 className="text-lg font-semibold">Assigned complaints</h2><p className="text-sm text-muted-foreground">Update the progress of issues assigned to you.</p></div>
+          {rows.length === 0 ? <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No complaints are assigned to you right now.</div> : rows.map((complaint) => {
+            const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
+            return <article key={complaint.complaint_id} className="space-y-3 rounded-xl border bg-card p-5">
+              <div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">Complaint #{complaint.complaint_id}</p><span className="rounded-full bg-muted px-3 py-1 text-xs">{complaint.status}</span></div>
+              <p className="text-sm text-muted-foreground">Submitted by {student?.full_name ?? 'Student'} · {complaint.date_filed ? new Date(complaint.date_filed).toLocaleString('en-BD') : '—'}</p>
+              <p className="whitespace-pre-wrap text-sm leading-6">{complaint.issue_description}</p>
+              {complaint.status?.toLowerCase() !== 'resolved' && <form action={updateAssignedComplaintStatus} className="flex flex-wrap gap-2 border-t pt-3">
+                <input type="hidden" name="complaint_id" value={complaint.complaint_id} />
+                <button name="status" value="In Progress" className="h-9 rounded-lg border px-3 text-sm">Mark in progress</button>
+                <button name="status" value="Resolved" className="h-9 rounded-lg bg-primary px-3 text-sm text-primary-foreground">Mark resolved</button>
+              </form>}
+            </article>
+          })}
+        </section>
       </div>
     </main>
   )
