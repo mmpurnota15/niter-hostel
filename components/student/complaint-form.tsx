@@ -1,69 +1,33 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useActionState } from 'react'
 import { Send } from 'lucide-react'
-
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
+import { submitComplaint, type ComplaintFormState } from '@/app/student-portal/complaint-actions'
 
-const MAX_COMPLAINT_LENGTH = 500
-const SUBMITTED_MESSAGE = 'Complaint received for review. Demo mode: it is not saved yet.'
+const initialState: ComplaintFormState = {}
 
 export function ComplaintForm() {
-  const [complaint, setComplaint] = useState('')
-  const [statusMessage, setStatusMessage] = useState<string | null>(null)
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setComplaint('')
-    setStatusMessage(SUBMITTED_MESSAGE)
-  }
-
+  const [state, action, pending] = useActionState(submitComplaint, initialState)
   return (
     <Card>
       <CardHeader>
         <CardTitle>Submit a Complaint</CardTitle>
-        <CardDescription>
-          Describe the issue and the warden will review it in the Complaints queue.
-        </CardDescription>
+        <CardDescription>Describe the issue. Your complaint will be saved and sent to the warden for review.</CardDescription>
       </CardHeader>
-
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={action} className="space-y-4">
           <div className="space-y-2">
-            <label htmlFor="complaint-details" className="text-sm font-medium">
-              Describe your issue
-            </label>
-            <Textarea
-              id="complaint-details"
-              name="complaint"
-              required
-              rows={5}
-              maxLength={MAX_COMPLAINT_LENGTH}
-              value={complaint}
-              onChange={(event) => setComplaint(event.target.value)}
-              placeholder="For example: The bathroom tap in my room is leaking."
-            />
-            <p className="text-right text-xs text-muted-foreground tabular-nums">
-              {complaint.length}/{MAX_COMPLAINT_LENGTH}
-            </p>
+            <label htmlFor="complaint-details" className="text-sm font-medium">Describe your issue</label>
+            <Textarea id="complaint-details" name="issue_description" required minLength={5} rows={5} maxLength={500} placeholder="For example: The bathroom tap in my room is leaking." />
+            <p className="text-xs text-muted-foreground">Maximum 500 characters.</p>
           </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p role="status" className="text-sm text-muted-foreground">
-              {statusMessage}
-            </p>
-            <Button type="submit">
-              <Send aria-hidden="true" />
-              Submit Complaint
-            </Button>
+          {state.error && <p role="alert" className="text-sm text-destructive">{state.error}</p>}
+          {state.success && <p role="status" className="text-sm text-green-700">{state.success}</p>}
+          <div className="flex justify-end">
+            <Button type="submit" disabled={pending}><Send aria-hidden="true" />{pending ? 'Submitting...' : 'Submit Complaint'}</Button>
           </div>
         </form>
       </CardContent>
