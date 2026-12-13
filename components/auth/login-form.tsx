@@ -146,14 +146,14 @@ export function LoginForm() {
 
       <div className="space-y-2">
         <label htmlFor="login-identifier" className="text-sm font-medium">
-          University ID / Email
+          {selectedRole.value === 'student' ? 'University ID' : selectedRole.value === 'staff' ? 'Staff Code' : 'Admin Email'}
         </label>
         <Input
           id="login-identifier"
           name="identifier"
           type="text"
           autoComplete="username"
-          placeholder="e.g., CS 2405056 or admin@niter.edu"
+          placeholder={selectedRole.value === "student" ? "e.g., CS 2405056" : selectedRole.value === "staff" ? "e.g., STF-001" : "admin@niter.edu"}
           required
           value={identifier}
           onChange={(event) => setIdentifier(event.target.value)}
