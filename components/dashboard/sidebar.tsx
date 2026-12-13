@@ -31,7 +31,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Staff', href: '/dashboard/staff', icon: UserRoundCog },
   { label: 'Payments', href: '#', icon: CreditCard },
   { label: 'Meal System', href: '#', icon: UtensilsCrossed },
-  { label: 'Complaints', href: '#recent-complaints', icon: MessageSquareWarning },
+  { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
 ]
 
 type SidebarProps = {
