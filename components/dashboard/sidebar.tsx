@@ -6,6 +6,7 @@ import {
   MessageSquareWarning,
   UtensilsCrossed,
   Users,
+  UserRoundCog,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -27,6 +28,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },
   { label: 'Students', href: '/dashboard/students', icon: Users },
   { label: 'Rooms', href: '/dashboard/rooms', icon: DoorOpen },
+  { label: 'Staff', href: '/dashboard/staff', icon: UserRoundCog },
   { label: 'Payments', href: '#', icon: CreditCard },
   { label: 'Meal System', href: '#', icon: UtensilsCrossed },
   { label: 'Complaints', href: '#recent-complaints', icon: MessageSquareWarning },
