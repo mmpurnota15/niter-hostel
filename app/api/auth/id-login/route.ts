@@ -60,7 +60,20 @@ export async function POST(request: Request) {
       password,
     })
 
-    if (error || !data.session) {
+    if (error || !data.session || !data.user) {
+      return NextResponse.json({ error: 'Invalid ID or password.' }, { status: 401 })
+    }
+
+    // Confirm that the authenticated account is actually registered for the
+    // requested application role before returning its session to the browser.
+    const { data: roleRecord, error: roleError } = await adminDb
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', data.user.id)
+      .maybeSingle()
+
+    if (roleError || roleRecord?.role !== role) {
+      await authClient.auth.signOut()
       return NextResponse.json({ error: 'Invalid ID or password.' }, { status: 401 })
     }
 
