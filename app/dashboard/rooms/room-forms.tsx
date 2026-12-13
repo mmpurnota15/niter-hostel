@@ -51,7 +51,7 @@ export function RoomAllocationForm({ students, rooms }: { students: StudentOptio
       </div>
       {students.length === 0 || availableRooms.length === 0 ? (
         <p className="rounded-lg bg-muted p-3 text-sm text-muted-foreground">
-          {students.length === 0 ? 'All registered students already have a room assignment.' : 'No rooms with available beds. Add a room or increase capacity first.'}
+          {students.length === 0 ? 'No unallocated students are available. Add a student or remove an existing room assignment.' : 'No rooms with available beds. Add a room or increase capacity first.'}
         </p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
