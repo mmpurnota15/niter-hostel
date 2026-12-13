@@ -8,17 +8,29 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { recentComplaints } from '@/lib/hostel-data'
 
-export function RecentComplaintsTable() {
-  const pendingCount = recentComplaints.filter((complaint) => complaint.status === 'pending').length
-  const resolvedCount = recentComplaints.length - pendingCount
+type DashboardComplaint = {
+  complaint_id: number
+  issue_description: string
+  status: string | null
+  date_filed: string
+  students: { full_name: string } | { full_name: string }[] | null
+}
+
+function getStudentName(student: DashboardComplaint['students']) {
+  if (Array.isArray(student)) return student[0]?.full_name ?? 'Unknown student'
+  return student?.full_name ?? 'Unknown student'
+}
+
+export function RecentComplaintsTable({ complaints }: { complaints: DashboardComplaint[] }) {
+  const pendingCount = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'pending').length
+  const resolvedCount = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'resolved').length
 
   return (
     <Card id="recent-complaints" className="min-w-0 scroll-mt-24">
       <CardHeader>
         <CardTitle>Recent Complaints</CardTitle>
-        <CardDescription>Issues raised by residents and their current status</CardDescription>
+        <CardDescription>Latest issues submitted by hostel residents</CardDescription>
       </CardHeader>
 
       <CardContent className="px-0">
@@ -27,30 +39,42 @@ export function RecentComplaintsTable() {
             <TableRow>
               <TableHead>Student Name</TableHead>
               <TableHead>Issue</TableHead>
+              <TableHead>Date Filed</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {recentComplaints.map((complaint) => (
-              <TableRow key={complaint.id}>
-                <TableCell>
-                  <span className="font-medium">{complaint.studentName}</span>
-                </TableCell>
-                <TableCell className="whitespace-normal text-muted-foreground">
-                  {complaint.issue}
-                </TableCell>
-                <TableCell>
-                  <ComplaintStatusBadge status={complaint.status} />
+            {complaints.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
+                  No complaints have been submitted yet.
                 </TableCell>
               </TableRow>
-            ))}
+            ) : (
+              complaints.map((complaint) => (
+                <TableRow key={complaint.complaint_id}>
+                  <TableCell className="font-medium">{getStudentName(complaint.students)}</TableCell>
+                  <TableCell className="whitespace-normal text-muted-foreground">
+                    {complaint.issue_description}
+                  </TableCell>
+                  <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
+                    {new Date(complaint.date_filed).toLocaleDateString()}
+                  </TableCell>
+                  <TableCell>
+                    <ComplaintStatusBadge
+                      status={complaint.status?.toLowerCase() === 'resolved' ? 'resolved' : 'pending'}
+                    />
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </CardContent>
 
       <CardFooter>
         <p className="text-sm text-muted-foreground">
-          {pendingCount} pending · {resolvedCount} resolved
+          {pendingCount} pending · {resolvedCount} resolved in the latest {complaints.length} records
         </p>
       </CardFooter>
     </Card>
