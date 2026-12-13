@@ -48,20 +48,48 @@ export function LoginForm() {
 
     try {
       const supabase = createClient()
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: identifier,
-        password,
-      })
+      let userId: string
 
-      if (error) {
-        setErrorMessage(loginErrorMessage(error))
-        return
+      if (selectedRole.value === 'admin') {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: identifier.trim(),
+          password,
+        })
+
+        if (error) {
+          setErrorMessage(loginErrorMessage(error))
+          return
+        }
+        userId = data.user.id
+      } else {
+        const response = await fetch('/api/auth/id-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            role: selectedRole.value,
+            identifier,
+            password,
+          }),
+        })
+        const result = await response.json()
+
+        if (!response.ok || !result.session) {
+          setErrorMessage(result.error ?? 'Invalid ID or password.')
+          return
+        }
+
+        const { data, error } = await supabase.auth.setSession(result.session)
+        if (error || !data.user) {
+          setErrorMessage('We could not complete sign-in. Please try again.')
+          return
+        }
+        userId = data.user.id
       }
 
       const { data: roleRecord, error: roleError } = await supabase
         .from('user_roles')
         .select('role')
-        .eq('user_id', data.user.id)
+        .eq('user_id', userId)
         .maybeSingle()
 
       if (roleError) {
