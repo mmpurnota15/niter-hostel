@@ -25,7 +25,7 @@ type NavigationItem = {
 
 const navigationItems: NavigationItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },
-  { label: 'Students', href: '#active-students', icon: Users },
+  { label: 'Students', href: '/dashboard/students', icon: Users },
   { label: 'Rooms', href: '#', icon: DoorOpen },
   { label: 'Payments', href: '#', icon: CreditCard },
   { label: 'Meal System', href: '#', icon: UtensilsCrossed },
