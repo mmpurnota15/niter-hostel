@@ -1,11 +1,11 @@
 import { createClient } from '@supabase/supabase-js'
-import { NextResponse, type NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
 
 export const runtime = 'nodejs'
 
 type LoginRole = 'staff' | 'student'
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request) {
   try {
     const body = await request.json()
     const role = body?.role as LoginRole
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
         access_token: data.session.access_token,
         refresh_token: data.session.refresh_token,
       },
-    })
+    }, { headers: { 'Cache-Control': 'no-store' } })
   } catch {
     return NextResponse.json({ error: 'Unable to sign in right now. Please try again.' }, { status: 500 })
   }
