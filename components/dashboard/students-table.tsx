@@ -1,9 +1,4 @@
-import { Eye, Pencil } from 'lucide-react'
-
 import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
-import { MealPlanProgress } from '@/components/dashboard/meal-plan-progress'
-import { RentStatusBadge } from '@/components/dashboard/rent-status-badge'
-import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -13,74 +8,69 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { activeStudents, dashboardMetrics, MEAL_PLAN_TOTAL } from '@/lib/hostel-data'
 
-export function StudentsTable() {
+type DashboardStudent = {
+  student_id: number
+  university_id: string
+  full_name: string
+  email: string
+  department: string | null
+  batch: string | null
+  room_id: number | null
+}
+
+export function StudentsTable({ students }: { students: DashboardStudent[] }) {
   return (
     <Card id="active-students" className="min-w-0 scroll-mt-24">
-      <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <CardTitle>Active Students</CardTitle>
-          <CardDescription>Yearly rent and meal plan status for current residents</CardDescription>
-        </div>
+      <CardHeader>
+        <CardTitle>Registered Students</CardTitle>
+        <CardDescription>Latest student records saved in the hostel database</CardDescription>
       </CardHeader>
 
       <CardContent className="px-0">
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Student Name</TableHead>
-              <TableHead>Room No</TableHead>
-              <TableHead>Yearly Rent</TableHead>
-              <TableHead>Meal Plan</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead>Student</TableHead>
+              <TableHead>University ID</TableHead>
+              <TableHead>Department</TableHead>
+              <TableHead>Batch</TableHead>
+              <TableHead>Room ID</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {activeStudents.map((student) => (
-              <TableRow key={student.id}>
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <InitialsAvatar name={student.name} />
-                    <span className="font-medium">{student.name}</span>
-                  </div>
-                </TableCell>
-                <TableCell className="font-mono text-sm tabular-nums">{student.roomNo}</TableCell>
-                <TableCell>
-                  <RentStatusBadge status={student.rentStatus} />
-                </TableCell>
-                <TableCell>
-                  <MealPlanProgress mealsLeft={student.mealsLeft} mealPlanTotal={MEAL_PLAN_TOTAL} />
-                </TableCell>
-                <TableCell className="text-right">
-                  <div className="inline-flex items-center gap-1">
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`View ${student.name}`}
-                      title="View details"
-                    >
-                      <Eye />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Edit ${student.name}`}
-                      title="Edit student"
-                    >
-                      <Pencil />
-                    </Button>
-                  </div>
+            {students.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
+                  No student records yet. Add a student to see them here.
                 </TableCell>
               </TableRow>
-            ))}
+            ) : (
+              students.map((student) => (
+                <TableRow key={student.student_id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <InitialsAvatar name={student.full_name} />
+                      <div className="min-w-0">
+                        <p className="font-medium">{student.full_name}</p>
+                        <p className="max-w-48 truncate text-xs text-muted-foreground">{student.email}</p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="font-mono text-sm">{student.university_id}</TableCell>
+                  <TableCell>{student.department || '—'}</TableCell>
+                  <TableCell>{student.batch || '—'}</TableCell>
+                  <TableCell>{student.room_id ?? 'Not assigned'}</TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </CardContent>
 
       <CardFooter>
         <p className="text-sm text-muted-foreground">
-          Showing {activeStudents.length} of {dashboardMetrics.totalStudents} students
+          Showing {students.length} recent {students.length === 1 ? 'record' : 'records'}
         </p>
       </CardFooter>
     </Card>
