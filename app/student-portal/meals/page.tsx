@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
+import { MealQrPanel } from '@/components/student/meal-qr-panel'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'My Meals | NITER Girls Hostel' }
@@ -136,6 +137,8 @@ export default async function StudentMealsPage() {
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
           </article>
         </section>
+
+        <MealQrPanel lunchAvailable={!lunchCollected} dinnerAvailable={!dinnerCollected} hasCredits={availableCredits > 0} />
 
         <section className="space-y-4 rounded-xl border bg-card p-5">
           <div>
