@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
@@ -81,6 +82,11 @@ export default async function MealPaymentsPage({
 
         {params.error && errors[params.error] && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{errors[params.error]}</p>}
         {params.saved && successes[params.saved] && <p role="status" className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">{successes[params.saved]}</p>}
+
+        <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
+          <Link href="/dashboard/meals" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Daily Meal Records</Link>
+          <Link href="/dashboard/payments" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Meal Payments</Link>
+        </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Configured monthly fee</p><p className="mt-1 text-2xl font-semibold">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p></div>
