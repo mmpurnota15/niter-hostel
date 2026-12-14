@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import {
-  CreditCard,
   DoorOpen,
   LayoutDashboard,
   KeyRound,
@@ -31,7 +30,6 @@ const navigationItems: NavigationItem[] = [
   { label: 'Rooms', href: '/dashboard/rooms', icon: DoorOpen },
   { label: 'Staff', href: '/dashboard/staff', icon: UserRoundCog },
   { label: 'Login Accounts', href: '/dashboard/accounts', icon: KeyRound },
-  { label: 'Payments', href: '/dashboard/payments', icon: CreditCard },
   { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
   { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
 ]
