@@ -1,4 +1,5 @@
 import { ComplaintStatusBadge } from '@/components/dashboard/complaint-status-badge'
+import { assignComplaint } from '@/app/dashboard/complaints/actions'
 import {
   Card,
   CardContent,
@@ -15,6 +16,7 @@ type DashboardComplaint = {
   status: string | null
   date_filed: string
   students: { full_name: string } | { full_name: string }[] | null
+  assigned_staff_id: number | null
 }
 
 function getStudentName(student: DashboardComplaint['students']) {
@@ -22,7 +24,9 @@ function getStudentName(student: DashboardComplaint['students']) {
   return student?.full_name ?? 'Unknown student'
 }
 
-export function RecentComplaintsTable({ complaints }: { complaints: DashboardComplaint[] }) {
+type DashboardStaff = { staff_id: number; staff_name: string; staff_code: string; sector: string | null; role: string | null }
+
+export function RecentComplaintsTable({ complaints, staff }: { complaints: DashboardComplaint[]; staff: DashboardStaff[] }) {
   const pendingCount = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'pending').length
   const resolvedCount = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'resolved').length
 
@@ -41,12 +45,13 @@ export function RecentComplaintsTable({ complaints }: { complaints: DashboardCom
               <TableHead>Issue</TableHead>
               <TableHead>Date Filed</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead>Assigned Staff</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {complaints.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={4} className="h-24 text-center text-muted-foreground">
+                <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
                   No complaints have been submitted yet.
                 </TableCell>
               </TableRow>
@@ -64,6 +69,16 @@ export function RecentComplaintsTable({ complaints }: { complaints: DashboardCom
                     <ComplaintStatusBadge
                       status={complaint.status?.toLowerCase() === 'resolved' ? 'resolved' : 'pending'}
                     />
+                  </TableCell>
+                  <TableCell className="min-w-64">
+                    <form action={assignComplaint} className="flex items-center gap-2">
+                      <input type="hidden" name="complaint_id" value={complaint.complaint_id} />
+                      <select name="staff_id" required defaultValue={complaint.assigned_staff_id?.toString() ?? ''} className="h-9 min-w-36 rounded-md border border-input bg-background px-2 text-xs">
+                        <option value="" disabled>Choose staff</option>
+                        {staff.map((member) => <option key={member.staff_id} value={member.staff_id}>{member.staff_name} · {member.sector ?? member.role ?? 'Staff'}</option>)}
+                      </select>
+                      <button disabled={staff.length === 0} className="h-9 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground disabled:opacity-50">{complaint.assigned_staff_id ? 'Update' : 'Assign'}</button>
+                    </form>
                   </TableCell>
                 </TableRow>
               ))
