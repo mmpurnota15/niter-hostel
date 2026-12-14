@@ -25,16 +25,19 @@ type DashboardComplaint = {
   status: string | null
   date_filed: string
   students: { full_name: string } | { full_name: string }[] | null
+  assigned_staff_id: number | null
 }
 
 export function DashboardOverview({
   metrics,
   students,
   complaints,
+  staff,
 }: {
   metrics: DashboardMetrics
   students: DashboardStudent[]
   complaints: DashboardComplaint[]
+  staff: { staff_id: number; staff_name: string; staff_code: string; sector: string | null; role: string | null }[]
 }) {
   return (
     <div className="space-y-6">
@@ -48,7 +51,7 @@ export function DashboardOverview({
       <SummaryCards metrics={metrics} />
 
       <StudentsTable students={students} />
-      <RecentComplaintsTable complaints={complaints} />
+      <RecentComplaintsTable complaints={complaints} staff={staff} />
     </div>
   )
 }
