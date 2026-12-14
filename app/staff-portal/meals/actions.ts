@@ -87,10 +87,19 @@ export async function redeemMealQrToken(rawToken: string, mealType: MealType) {
 
   const tokenHash = createHash('sha256').update(rawToken).digest('hex')
   const supabase = await createClient()
-  const { data, error } = await supabase.rpc('redeem_kitchen_meal_qr', {
-    p_token_hash: tokenHash,
-    p_expected_meal_type: mealType,
-  })
+  let data: unknown = null
+  let error: { message: string } | null = null
+  try {
+    const result = await supabase.rpc('redeem_kitchen_meal_qr', {
+      p_token_hash: tokenHash,
+      p_expected_meal_type: mealType,
+    })
+    data = result.data
+    error = result.error
+  } catch (cause) {
+    console.error('Meal QR redemption request failed:', cause)
+    return { success: false, error: 'Could not redeem this QR code. Please try again.', collection: null }
+  }
 
   revalidatePath('/staff-portal/meals')
   revalidatePath('/dashboard/meals')
