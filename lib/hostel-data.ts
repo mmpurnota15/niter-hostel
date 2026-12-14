@@ -1,6 +1,6 @@
 export type RentStatus = 'paid' | 'due'
 
-export type ComplaintStatus = 'pending' | 'resolved'
+export type ComplaintStatus = 'pending' | 'in_progress' | 'resolved'
 
 export type Student = {
   id: string
