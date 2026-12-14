@@ -1,15 +1,14 @@
+import Link from 'next/link'
 import { BedDouble, CreditCard, UtensilsCrossed, type LucideIcon } from 'lucide-react'
 
 import { RentStatusBadge } from '@/components/dashboard/rent-status-badge'
 import { Card, CardContent } from '@/components/ui/card'
 import type { RentStatus } from '@/lib/hostel-data'
-import { cn } from '@/lib/utils'
 
 type StudentStatusCardsProps = {
   roomNo: string
   rentStatus: RentStatus
-  mealsLeft: number
-  mealPlanTotal: number
+  mealHref: string
 }
 
 function CardIcon({ icon: Icon }: { icon: LucideIcon }) {
@@ -20,15 +19,7 @@ function CardIcon({ icon: Icon }: { icon: LucideIcon }) {
   )
 }
 
-export function StudentStatusCards({
-  roomNo,
-  rentStatus,
-  mealsLeft,
-  mealPlanTotal,
-}: StudentStatusCardsProps) {
-  const mealPercentage = Math.round((mealsLeft / mealPlanTotal) * 100)
-  const isLowBalance = mealPercentage <= 20
-
+export function StudentStatusCards({ roomNo, rentStatus, mealHref }: StudentStatusCardsProps) {
   return (
     <section aria-label="Your status" className="grid gap-4 md:grid-cols-3">
       <Card>
@@ -48,13 +39,9 @@ export function StudentStatusCards({
             <p className="text-sm font-medium text-muted-foreground">Yearly Rent Status</p>
             <CardIcon icon={CreditCard} />
           </div>
-          <div>
-            <RentStatusBadge status={rentStatus} />
-          </div>
+          <div><RentStatusBadge status={rentStatus} /></div>
           <p className="mt-auto text-sm text-muted-foreground">
-            {rentStatus === 'paid'
-              ? 'Your yearly rent is settled.'
-              : 'Please clear your yearly rent with the warden.'}
+            {rentStatus === 'paid' ? 'Your yearly rent is settled.' : 'Please clear your yearly rent with the warden.'}
           </p>
         </CardContent>
       </Card>
@@ -65,28 +52,9 @@ export function StudentStatusCards({
             <p className="text-sm font-medium text-muted-foreground">Meal Tracker</p>
             <CardIcon icon={UtensilsCrossed} />
           </div>
-          <p className="text-4xl font-semibold tabular-nums">
-            {mealsLeft}
-            <span className="text-lg font-medium text-muted-foreground">/{mealPlanTotal}</span>
-          </p>
-          <div
-            role="progressbar"
-            aria-label="Meals left this month"
-            aria-valuemin={0}
-            aria-valuemax={mealPlanTotal}
-            aria-valuenow={mealsLeft}
-            aria-valuetext={`${mealsLeft} of ${mealPlanTotal} meals left`}
-            className="h-2 overflow-hidden rounded-full bg-muted"
-          >
-            <div
-              className={cn(
-                'h-full rounded-full transition-all',
-                isLowBalance ? 'bg-destructive' : 'bg-primary',
-              )}
-              style={{ width: `${mealPercentage}%` }}
-            />
-          </div>
-          <p className="mt-auto text-sm text-muted-foreground">Meals left this month</p>
+          <p className="text-lg font-semibold">Meal collection</p>
+          <p className="text-sm text-muted-foreground">Check today's lunch and dinner status and your recent meal history.</p>
+          <Link href={mealHref} className="mt-auto text-sm font-medium text-primary underline underline-offset-4">View meal records</Link>
         </CardContent>
       </Card>
     </section>
