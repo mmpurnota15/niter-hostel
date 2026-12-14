@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { SignOutButton } from '@/components/auth/sign-out-button'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
@@ -25,7 +26,7 @@ export default async function StaffPortalPage() {
       <div className="mx-auto max-w-4xl space-y-6">
         <header className="flex flex-wrap items-start justify-between gap-4">
           <div><p className="text-sm text-muted-foreground">NITER Girls Hostel · Staff Portal</p><h1 className="mt-1 text-2xl font-semibold">{member?.staff_name ?? 'Staff Portal'}</h1><p className="text-sm text-muted-foreground">{member ? `${member.role} · ${member.sector ?? 'General'} · ${member.staff_code}` : 'Your staff login is not linked to a staff record yet.'}</p></div>
-          <div className="w-28"><SignOutButton /></div>
+          <div className="flex items-center gap-2">{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="rounded-lg border px-3 py-2 text-sm">Meal Collection</Link>}<div className="w-28"><SignOutButton /></div></div>
         </header>
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold">Assigned complaints</h2><p className="text-sm text-muted-foreground">Update the progress of issues assigned to you.</p></div>
