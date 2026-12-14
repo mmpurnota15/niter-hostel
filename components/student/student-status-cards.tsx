@@ -7,7 +7,7 @@ import type { RentStatus } from '@/lib/hostel-data'
 
 type StudentStatusCardsProps = {
   roomNo: string
-  rentStatus: RentStatus
+  rentStatus: RentStatus | null
   mealHref: string
 }
 
@@ -28,8 +28,8 @@ export function StudentStatusCards({ roomNo, rentStatus, mealHref }: StudentStat
             <p className="text-sm font-medium text-muted-foreground">Room Number</p>
             <CardIcon icon={BedDouble} />
           </div>
-          <p className="font-mono text-4xl font-semibold tracking-tight">{roomNo}</p>
-          <p className="mt-auto text-sm text-muted-foreground">Your assigned room</p>
+          <p className="font-mono text-3xl font-semibold tracking-tight">{roomNo}</p>
+          <p className="mt-auto text-sm text-muted-foreground">{roomNo === 'Not assigned' ? 'No room has been assigned yet.' : 'Your assigned room'}</p>
         </CardContent>
       </Card>
 
@@ -39,9 +39,11 @@ export function StudentStatusCards({ roomNo, rentStatus, mealHref }: StudentStat
             <p className="text-sm font-medium text-muted-foreground">Yearly Rent Status</p>
             <CardIcon icon={CreditCard} />
           </div>
-          <div><RentStatusBadge status={rentStatus} /></div>
+          <div>
+            {rentStatus ? <RentStatusBadge status={rentStatus} /> : <p className="font-semibold">Not recorded</p>}
+          </div>
           <p className="mt-auto text-sm text-muted-foreground">
-            {rentStatus === 'paid' ? 'Your yearly rent is settled.' : 'Please clear your yearly rent with the warden.'}
+            {rentStatus === 'paid' ? 'Your yearly rent is settled.' : rentStatus === 'due' ? 'Please clear your yearly rent with the warden.' : 'Rent payment tracking is not connected yet.'}
           </p>
         </CardContent>
       </Card>
