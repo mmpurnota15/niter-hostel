@@ -40,7 +40,7 @@ export async function createStaff(_state: StaffActionState, formData: FormData):
 
   let message = 'Staff record added successfully.'
   if (createAccount) {
-    const account = await provisionLoginAccount({ role: 'staff', identifier: staff_code, email, displayName: staff_name, password })
+    const account = await provisionLoginAccount({ role: 'staff', identifier: staff_code, email, password })
     message = account.error
       ? `Staff record saved, but the login account was not created: ${account.error} Open Login Accounts to retry.`
       : 'Staff record and login account created successfully.'
