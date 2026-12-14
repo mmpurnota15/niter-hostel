@@ -27,49 +27,43 @@ function getStudentName(student: DashboardComplaint['students']) {
 type DashboardStaff = { staff_id: number; staff_name: string; staff_code: string; sector: string | null; role: string | null }
 
 export function RecentComplaintsTable({ complaints, staff }: { complaints: DashboardComplaint[]; staff: DashboardStaff[] }) {
-  const pendingCount = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'pending').length
-  const resolvedCount = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'resolved').length
+  const activeComplaints = complaints.filter((complaint) => complaint.status?.toLowerCase() !== 'resolved')
+  const resolvedComplaints = complaints.filter((complaint) => complaint.status?.toLowerCase() === 'resolved')
+  const pendingCount = activeComplaints.filter((complaint) => complaint.status?.toLowerCase() === 'pending').length
+  const inProgressCount = activeComplaints.filter((complaint) => complaint.status?.toLowerCase() === 'in progress').length
 
   return (
     <Card id="recent-complaints" className="min-w-0 scroll-mt-24">
       <CardHeader>
-        <CardTitle>Recent Complaints</CardTitle>
-        <CardDescription>Latest issues submitted by hostel residents</CardDescription>
+        <CardTitle>Complaint Overview</CardTitle>
+        <CardDescription>Active issues need attention; resolved issues remain visible as history.</CardDescription>
       </CardHeader>
 
-      <CardContent className="px-0">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Student Name</TableHead>
-              <TableHead>Issue</TableHead>
-              <TableHead>Date Filed</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Assigned Staff</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {complaints.length === 0 ? (
+      <CardContent className="space-y-8 px-0">
+        <section className="space-y-3">
+          <div className="px-6">
+            <h3 className="font-semibold">Active Complaints</h3>
+            <p className="text-xs text-muted-foreground">Assign or reassign staff for pending and in-progress complaints.</p>
+          </div>
+          <Table>
+            <TableHeader>
               <TableRow>
-                <TableCell colSpan={5} className="h-24 text-center text-muted-foreground">
-                  No complaints have been submitted yet.
-                </TableCell>
+                <TableHead>Student Name</TableHead>
+                <TableHead>Issue</TableHead>
+                <TableHead>Date Filed</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Assigned Staff</TableHead>
               </TableRow>
-            ) : (
-              complaints.map((complaint) => (
+            </TableHeader>
+            <TableBody>
+              {activeComplaints.length === 0 ? (
+                <TableRow><TableCell colSpan={5} className="h-20 text-center text-muted-foreground">No active complaints.</TableCell></TableRow>
+              ) : activeComplaints.map((complaint) => (
                 <TableRow key={complaint.complaint_id}>
                   <TableCell className="font-medium">{getStudentName(complaint.students)}</TableCell>
-                  <TableCell className="whitespace-normal text-muted-foreground">
-                    {complaint.issue_description}
-                  </TableCell>
-                  <TableCell className="whitespace-nowrap text-sm text-muted-foreground">
-                    {new Date(complaint.date_filed).toLocaleDateString()}
-                  </TableCell>
-                  <TableCell>
-                    <ComplaintStatusBadge
-                      status={complaint.status?.toLowerCase() === 'resolved' ? 'resolved' : complaint.status?.toLowerCase() === 'in progress' ? 'in_progress' : 'pending'}
-                    />
-                  </TableCell>
+                  <TableCell className="whitespace-normal text-muted-foreground">{complaint.issue_description}</TableCell>
+                  <TableCell className="whitespace-nowrap text-sm text-muted-foreground">{new Date(complaint.date_filed).toLocaleDateString()}</TableCell>
+                  <TableCell><ComplaintStatusBadge status={complaint.status?.toLowerCase() === 'in progress' ? 'in_progress' : 'pending'} /></TableCell>
                   <TableCell className="min-w-64">
                     <form action={assignComplaint} className="flex items-center gap-2">
                       <input type="hidden" name="complaint_id" value={complaint.complaint_id} />
@@ -81,15 +75,49 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
                     </form>
                   </TableCell>
                 </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+              ))}
+            </TableBody>
+          </Table>
+        </section>
+
+        <section className="space-y-3 border-t pt-6">
+          <div className="px-6">
+            <h3 className="font-semibold">Resolved Complaints</h3>
+            <p className="text-xs text-muted-foreground">Recently completed complaints retained for reference.</p>
+          </div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Student Name</TableHead>
+                <TableHead>Issue</TableHead>
+                <TableHead>Date Filed</TableHead>
+                <TableHead>Assigned Staff</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {resolvedComplaints.length === 0 ? (
+                <TableRow><TableCell colSpan={5} className="h-20 text-center text-muted-foreground">No resolved complaints yet.</TableCell></TableRow>
+              ) : resolvedComplaints.map((complaint) => {
+                const assigned = staff.find((member) => member.staff_id === complaint.assigned_staff_id)
+                return (
+                  <TableRow key={complaint.complaint_id}>
+                    <TableCell className="font-medium">{getStudentName(complaint.students)}</TableCell>
+                    <TableCell className="whitespace-normal text-muted-foreground">{complaint.issue_description}</TableCell>
+                    <TableCell className="whitespace-nowrap text-sm text-muted-foreground">{new Date(complaint.date_filed).toLocaleDateString()}</TableCell>
+                    <TableCell>{assigned?.staff_name ?? 'Not assigned'}</TableCell>
+                    <TableCell><ComplaintStatusBadge status="resolved" /></TableCell>
+                  </TableRow>
+                )
+              })}
+            </TableBody>
+          </Table>
+        </section>
       </CardContent>
 
       <CardFooter>
         <p className="text-sm text-muted-foreground">
-          {pendingCount} pending · {resolvedCount} resolved in the latest {complaints.length} records
+          {pendingCount} pending · {inProgressCount} in progress · {resolvedComplaints.length} resolved in the latest {complaints.length} records
         </p>
       </CardFooter>
     </Card>
