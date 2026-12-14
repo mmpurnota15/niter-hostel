@@ -6,7 +6,7 @@ import { StudentStatusCards } from '@/components/student/student-status-cards'
 import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
 import { HostelLogo } from '@/components/hostel-logo'
 import { buttonVariants } from '@/components/ui/button'
-import { currentStudent, hostel, MEAL_PLAN_TOTAL } from '@/lib/hostel-data'
+import { currentStudent, hostel } from '@/lib/hostel-data'
 import { cn } from '@/lib/utils'
 
 export function StudentPortal() {
@@ -50,8 +50,7 @@ export function StudentPortal() {
         <StudentStatusCards
           roomNo={currentStudent.roomNo}
           rentStatus={currentStudent.rentStatus}
-          mealsLeft={currentStudent.mealsLeft}
-          mealPlanTotal={MEAL_PLAN_TOTAL}
+          mealHref="/student-portal/meals"
         />
 
         <ComplaintForm />
