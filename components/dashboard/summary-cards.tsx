@@ -1,4 +1,5 @@
-import { BedDouble, DoorOpen, MessageSquareWarning, Users, type LucideIcon } from 'lucide-react'
+import Link from 'next/link'
+import { BedDouble, MessageSquareWarning, Users, UserRoundCog, type LucideIcon } from 'lucide-react'
 
 import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
@@ -8,9 +9,9 @@ type Tone = 'primary' | 'success' | 'destructive'
 type SummaryStat = {
   label: string
   value: number
-  hint: string
   icon: LucideIcon
   tone: Tone
+  href: string
 }
 
 export function SummaryCards({
@@ -19,39 +20,15 @@ export function SummaryCards({
   metrics: {
     totalStudents: number
     totalRooms: number
-    availableRooms: number
-    pendingComplaints: number
+    totalStaff: number
+    totalComplaints: number
   }
 }) {
   const summaryStats: SummaryStat[] = [
-    {
-      label: 'Registered Students',
-      value: metrics.totalStudents,
-      hint: 'Student records in the database',
-      icon: Users,
-      tone: 'primary',
-    },
-    {
-      label: 'Total Rooms',
-      value: metrics.totalRooms,
-      hint: 'Registered hostel rooms',
-      icon: BedDouble,
-      tone: 'primary',
-    },
-    {
-      label: 'Rooms Marked Available',
-      value: metrics.availableRooms,
-      hint: 'Based on the room availability flag',
-      icon: DoorOpen,
-      tone: 'success',
-    },
-    {
-      label: 'Pending Complaints',
-      value: metrics.pendingComplaints,
-      hint: 'Awaiting review',
-      icon: MessageSquareWarning,
-      tone: 'destructive',
-    },
+    { label: 'Students', value: metrics.totalStudents, icon: Users, tone: 'primary', href: '#active-students' },
+    { label: 'Rooms', value: metrics.totalRooms, icon: BedDouble, tone: 'success', href: '/dashboard/rooms' },
+    { label: 'Staff', value: metrics.totalStaff, icon: UserRoundCog, tone: 'primary', href: '#staff-directory' },
+    { label: 'Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, tone: 'destructive', href: '#recent-complaints' },
   ]
 
   const toneClasses: Record<Tone, string> = {
@@ -61,25 +38,22 @@ export function SummaryCards({
   }
 
   return (
-    <section aria-label="Summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {summaryStats.map(({ label, value, hint, icon: Icon, tone }) => (
-        <Card key={label}>
-          <CardContent className="flex items-start justify-between gap-4">
-            <div className="min-w-0 space-y-2">
-              <p className="text-sm font-medium text-muted-foreground">{label}</p>
-              <p className="text-3xl font-semibold tracking-tight tabular-nums">{value}</p>
-              <p className="text-xs text-muted-foreground">{hint}</p>
-            </div>
-            <span
-              className={cn(
-                'flex size-10 shrink-0 items-center justify-center rounded-lg',
-                toneClasses[tone],
-              )}
-            >
-              <Icon aria-hidden="true" className="size-5" />
-            </span>
-          </CardContent>
-        </Card>
+    <section aria-label="Hostel totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {summaryStats.map(({ label, value, icon: Icon, tone, href }) => (
+        <Link key={label} href={href} aria-label={`${label}: ${value}. Open ${label.toLowerCase()} section`} className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Card className="h-full transition-colors group-hover:border-primary/50 group-hover:bg-accent/30">
+            <CardContent className="flex items-center justify-between gap-4 py-5">
+              <div className="min-w-0 space-y-1">
+                <p className="text-sm font-medium text-muted-foreground">{label}</p>
+                <p className="text-3xl font-semibold tracking-tight tabular-nums">{value}</p>
+                <p className="text-xs text-muted-foreground">Click to view</p>
+              </div>
+              <span className={cn('flex size-10 shrink-0 items-center justify-center rounded-lg', toneClasses[tone])}>
+                <Icon aria-hidden="true" className="size-5" />
+              </span>
+            </CardContent>
+          </Card>
+        </Link>
       ))}
     </section>
   )
