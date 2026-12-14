@@ -101,6 +101,7 @@ export default async function MonthlyMealReportPage({
             </label>
             <button className="h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">View report</button>
             <Link href="/dashboard/meals/reports" className="h-10 rounded-md border px-4 py-2 text-sm">Current month</Link>
+            <a href={`/api/dashboard/meals/reports/export?month=${selectedMonth}`} className="inline-flex h-10 items-center rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">Export for Excel (.csv)</a>
           </form>
         </section>
 
