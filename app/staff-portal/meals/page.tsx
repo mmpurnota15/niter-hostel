@@ -17,9 +17,12 @@ type RosterRow = {
 }
 
 function localDate() {
-  const now = new Date()
-  const offset = now.getTimezoneOffset()
-  return new Date(now.getTime() - offset * 60_000).toISOString().slice(0, 10)
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Dhaka',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date())
 }
 
 export default async function MealCollectionPage({
@@ -70,6 +73,7 @@ export default async function MealCollectionPage({
             </label>
             <button className="h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">View date</button>
           </form>
+          <Link href="/staff-portal/meals" className="h-10 rounded-md border px-4 py-2 text-sm hover:bg-muted">Today</Link>
           <div className="flex gap-5 text-sm">
             <p><span className="font-semibold">{collectedLunch}/{rows.length}</span><br /><span className="text-muted-foreground">Lunch collected</span></p>
             <p><span className="font-semibold">{collectedDinner}/{rows.length}</span><br /><span className="text-muted-foreground">Dinner collected</span></p>
