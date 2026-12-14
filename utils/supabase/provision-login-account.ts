@@ -8,7 +8,6 @@ export async function provisionLoginAccount(input: {
   role: AccountRole
   identifier: string
   email: string
-  displayName: string
   password: string
 }): Promise<{ error?: string }> {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
