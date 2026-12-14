@@ -28,11 +28,18 @@ export async function issueMealQrToken(mealType: MealType) {
   const rawToken = randomBytes(32).toString('hex')
   const tokenHash = createHash('sha256').update(rawToken).digest('hex')
   const supabase = await createClient()
-  const { error } = await supabase.rpc('issue_meal_qr_token', {
-    p_token_hash: tokenHash,
-    p_meal_date: dhakaToday(),
-    p_meal_type: mealType,
-  })
+  let error: { message: string } | null = null
+  try {
+    const result = await supabase.rpc('issue_meal_qr_token', {
+      p_token_hash: tokenHash,
+      p_meal_date: dhakaToday(),
+      p_meal_type: mealType,
+    })
+    error = result.error
+  } catch (cause) {
+    console.error('Meal QR issue request failed:', cause)
+    return { token: null, error: 'Could not generate your meal QR. Please try again.' }
+  }
 
   if (error) {
     if (error.message.includes('MEAL_ALREADY_RECORDED')) return { token: null, error: 'This meal has already been collected today.' }
