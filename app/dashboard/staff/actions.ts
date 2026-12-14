@@ -21,7 +21,7 @@ export async function createStaff(_state: StaffActionState, formData: FormData):
   const salaryValue = String(formData.get('salary') ?? '').trim()
 
   if (!staff_code || !staff_name || !email || !role || !sector) return { error: 'Complete all required fields.' }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return { error: 'Enter a valid email address.' }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: 'Enter a valid email address.' }
   if (!sectors.includes(sector as (typeof sectors)[number])) return { error: 'Choose a valid staff sector.' }
   const salary = salaryValue === '' ? null : Number(salaryValue)
   if (salary !== null && (!Number.isFinite(salary) || salary < 0)) return { error: 'Salary must be zero or more.' }
