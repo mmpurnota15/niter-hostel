@@ -20,6 +20,8 @@ type DashboardStudent = {
   room_id: number | null
 }
 
+type RoomOption = { room_id: number; room_number: string; available_beds: number }
+
 type DashboardComplaint = {
   complaint_id: number
   issue_description: string
@@ -40,11 +42,15 @@ type DashboardStaff = {
 export function DashboardOverview({
   metrics,
   students,
+  roomNumbers,
+  roomOptions,
   complaints,
   staff,
 }: {
   metrics: DashboardMetrics
   students: DashboardStudent[]
+  roomNumbers: Record<string, string>
+  roomOptions: RoomOption[]
   complaints: DashboardComplaint[]
   staff: DashboardStaff[]
 }) {
@@ -57,7 +63,7 @@ export function DashboardOverview({
 
       <SummaryCards metrics={metrics} />
 
-      <StudentsTable students={students} />
+      <StudentsTable students={students} roomNumbers={roomNumbers} roomOptions={roomOptions} />
       <StaffTable staff={staff} />
       <RecentComplaintsTable complaints={complaints} staff={staff} />
     </div>
