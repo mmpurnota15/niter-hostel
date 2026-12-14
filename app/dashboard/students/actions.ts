@@ -40,7 +40,7 @@ export async function createStudent(_previousState: StudentFormState, formData: 
 
   let message = 'Student record added successfully.'
   if (createAccount) {
-    const account = await provisionLoginAccount({ role: 'student', identifier: student.university_id, email: student.email, displayName: student.full_name, password })
+    const account = await provisionLoginAccount({ role: 'student', identifier: student.university_id, email: student.email, password })
     message = account.error
       ? `Student saved, but the login account was not created: ${account.error} Open Login Accounts to retry.`
       : 'Student record and login account created successfully.'
