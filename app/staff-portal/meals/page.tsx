@@ -47,6 +47,8 @@ export default async function MealCollectionPage({
     duplicate: 'This meal has already been recorded for this student and date.',
     unauthorized: 'Only kitchen staff can record meal collection.',
     failed: 'Could not save this meal record. Please try again.',
+    credits: 'This student has no available meal credits for this date. Please contact the Warden.',
+    future: 'Meal collection cannot be recorded for a future date.',
   }
 
   return (
