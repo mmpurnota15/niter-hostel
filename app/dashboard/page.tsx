@@ -21,6 +21,7 @@ export default async function DashboardPage() {
     { count: studentCount, error: studentCountError },
     { count: roomCount, error: roomCountError },
     { data: students, error: studentsError },
+    { data: rooms, error: roomsError },
     { data: complaints, error: complaintsError },
     { data: staff, error: staffError },
   ] = await Promise.all([
@@ -30,6 +31,7 @@ export default async function DashboardPage() {
       .from('students')
       .select('student_id, university_id, full_name, email, department, batch, room_id')
       .order('student_id', { ascending: false }),
+    supabase.from('rooms').select('room_id, room_number, total_beds').order('room_number'),
     supabase
       .from('complaints')
       .select('complaint_id, issue_description, status, date_filed, assigned_staff_id, students(full_name)')
@@ -41,6 +43,7 @@ export default async function DashboardPage() {
     studentCountError ||
     roomCountError ||
     studentsError ||
+    roomsError ||
     complaintsError ||
     staffError
 
@@ -48,6 +51,18 @@ export default async function DashboardPage() {
     console.error('Admin dashboard query failed:', queryError.message)
     throw new Error('Could not load dashboard data. Please refresh and try again.')
   }
+
+  const studentRows = students ?? []
+  const roomRows = rooms ?? []
+  const roomOptions = roomRows.map((room) => {
+    const occupied = studentRows.filter((student) => student.room_id === room.room_id).length
+    return {
+      room_id: room.room_id,
+      room_number: room.room_number,
+      available_beds: Math.max(0, room.total_beds - occupied),
+    }
+  })
+  const roomNumbers = Object.fromEntries(roomRows.map((room) => [String(room.room_id), room.room_number]))
 
   return (
     <DashboardShell>
@@ -58,7 +73,9 @@ export default async function DashboardPage() {
           totalStaff: staff?.length ?? 0,
           totalComplaints: complaints?.length ?? 0,
         }}
-        students={students ?? []}
+        students={studentRows}
+        roomNumbers={roomNumbers}
+        roomOptions={roomOptions}
         complaints={complaints ?? []}
         staff={staff ?? []}
       />
