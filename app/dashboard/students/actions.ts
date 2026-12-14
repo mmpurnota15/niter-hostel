@@ -24,7 +24,7 @@ export async function createStudent(_previousState: StudentFormState, formData: 
 
   const requiredFields = [student.university_id, student.full_name, student.email, student.phone, student.guardian_name, student.guardian_phone, student.department, student.batch]
   if (requiredFields.some((value) => !value)) return { error: 'Please complete all required fields.' }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(student.email)) return { error: 'Enter a valid email address.' }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(student.email)) return { error: 'Enter a valid email address.' }
 
   const createAccount = formData.get('create_login_account') === 'on'
   const password = String(formData.get('initial_password') ?? '')
