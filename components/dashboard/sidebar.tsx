@@ -32,7 +32,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Staff', href: '/dashboard/staff', icon: UserRoundCog },
   { label: 'Login Accounts', href: '/dashboard/accounts', icon: KeyRound },
   { label: 'Payments', href: '#', icon: CreditCard },
-  { label: 'Meal System', href: '#', icon: UtensilsCrossed },
+  { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
   { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
 ]
 
