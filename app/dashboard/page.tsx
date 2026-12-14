@@ -63,6 +63,9 @@ export default async function DashboardPage() {
     }
   })
   const roomNumbers = Object.fromEntries(roomRows.map((room) => [String(room.room_id), room.room_number]))
+  const activeComplaintCount = (complaints ?? []).filter(
+    (complaint) => complaint.status?.toLowerCase() !== 'resolved',
+  ).length
 
   return (
     <DashboardShell>
@@ -71,7 +74,7 @@ export default async function DashboardPage() {
           totalStudents: studentCount ?? 0,
           totalRooms: roomCount ?? 0,
           totalStaff: staff?.length ?? 0,
-          totalComplaints: complaints?.length ?? 0,
+          totalComplaints: activeComplaintCount,
         }}
         students={studentRows}
         roomNumbers={roomNumbers}
