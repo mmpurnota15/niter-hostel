@@ -24,6 +24,7 @@ export default async function DashboardPage() {
     { count: pendingComplaintCount, error: pendingComplaintCountError },
     { data: students, error: studentsError },
     { data: complaints, error: complaintsError },
+    { data: staff, error: staffError },
   ] = await Promise.all([
     supabase.from('students').select('*', { count: 'exact', head: true }),
     supabase.from('rooms').select('*', { count: 'exact', head: true }),
@@ -36,9 +37,10 @@ export default async function DashboardPage() {
       .limit(8),
     supabase
       .from('complaints')
-      .select('complaint_id, issue_description, status, date_filed, students(full_name)')
+      .select('complaint_id, issue_description, status, date_filed, assigned_staff_id, students(full_name)')
       .order('date_filed', { ascending: false })
       .limit(8),
+    supabase.from('staff').select('staff_id, staff_name, staff_code, sector, role').order('staff_name'),
   ])
 
   const queryError =
@@ -47,7 +49,8 @@ export default async function DashboardPage() {
     availableRoomCountError ||
     pendingComplaintCountError ||
     studentsError ||
-    complaintsError
+    complaintsError ||
+    staffError
 
   if (queryError) {
     console.error('Admin dashboard query failed:', queryError.message)
@@ -65,6 +68,7 @@ export default async function DashboardPage() {
         }}
         students={students ?? []}
         complaints={complaints ?? []}
+        staff={staff ?? []}
       />
     </DashboardShell>
   )
