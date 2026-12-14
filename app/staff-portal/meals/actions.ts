@@ -27,6 +27,8 @@ export async function recordMealCollection(formData: FormData) {
   if (error) {
     if (error.message.includes('MEAL_ALREADY_RECORDED')) redirect('/staff-portal/meals?error=duplicate')
     if (error.message.includes('NOT_AUTHORIZED')) redirect('/staff-portal/meals?error=unauthorized')
+    if (error.message.includes('INSUFFICIENT_MEAL_CREDITS')) redirect('/staff-portal/meals?error=credits')
+    if (error.message.includes('FUTURE_MEAL_DATE_NOT_ALLOWED')) redirect('/staff-portal/meals?error=future')
     console.error('Meal collection recording failed:', error.message)
     redirect('/staff-portal/meals?error=failed')
   }
