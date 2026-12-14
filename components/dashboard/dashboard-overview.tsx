@@ -1,12 +1,13 @@
 import { RecentComplaintsTable } from '@/components/dashboard/recent-complaints-table'
+import { StaffTable } from '@/components/dashboard/staff-table'
 import { StudentsTable } from '@/components/dashboard/students-table'
 import { SummaryCards } from '@/components/dashboard/summary-cards'
 
 type DashboardMetrics = {
   totalStudents: number
   totalRooms: number
-  availableRooms: number
-  pendingComplaints: number
+  totalStaff: number
+  totalComplaints: number
 }
 
 type DashboardStudent = {
@@ -28,6 +29,14 @@ type DashboardComplaint = {
   assigned_staff_id: number | null
 }
 
+type DashboardStaff = {
+  staff_id: number
+  staff_name: string
+  staff_code: string
+  sector: string | null
+  role: string | null
+}
+
 export function DashboardOverview({
   metrics,
   students,
@@ -37,20 +46,19 @@ export function DashboardOverview({
   metrics: DashboardMetrics
   students: DashboardStudent[]
   complaints: DashboardComplaint[]
-  staff: { staff_id: number; staff_name: string; staff_code: string; sector: string | null; role: string | null }[]
+  staff: DashboardStaff[]
 }) {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight text-balance">Warden Dashboard</h1>
-        <p className="text-sm text-muted-foreground">
-          Live residents, room availability and complaint activity.
-        </p>
+        <p className="text-sm text-muted-foreground">A quick overview of hostel records and activity.</p>
       </div>
 
       <SummaryCards metrics={metrics} />
 
       <StudentsTable students={students} />
+      <StaffTable staff={staff} />
       <RecentComplaintsTable complaints={complaints} staff={staff} />
     </div>
   )
