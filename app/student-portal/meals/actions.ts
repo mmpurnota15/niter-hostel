@@ -22,7 +22,7 @@ function dhakaToday() {
 export async function issueMealQrToken(mealType: MealType) {
   await requireRole('student')
   if (mealType !== 'Lunch' && mealType !== 'Dinner') {
-    return { error: 'Invalid meal type.' }
+    return { token: null, error: 'Invalid meal type.' }
   }
 
   const rawToken = randomBytes(32).toString('hex')
@@ -35,12 +35,12 @@ export async function issueMealQrToken(mealType: MealType) {
   })
 
   if (error) {
-    if (error.message.includes('MEAL_ALREADY_RECORDED')) return { error: 'This meal has already been collected today.' }
-    if (error.message.includes('INSUFFICIENT_MEAL_CREDITS')) return { error: 'You do not have any valid meal credits.' }
-    if (error.message.includes('NOT_AUTHORIZED')) return { error: 'Your student account could not be verified.' }
+    if (error.message.includes('MEAL_ALREADY_RECORDED')) return { token: null, error: 'This meal has already been collected today.' }
+    if (error.message.includes('INSUFFICIENT_MEAL_CREDITS')) return { token: null, error: 'You do not have any valid meal credits.' }
+    if (error.message.includes('NOT_AUTHORIZED')) return { token: null, error: 'Your student account could not be verified.' }
     console.error('Meal QR issue failed:', error.message)
-    return { error: 'Could not generate your meal QR. Please try again.' }
+    return { token: null, error: 'Could not generate your meal QR. Please try again.' }
   }
 
-  return { token: rawToken, expiresInSeconds: 60 }
+  return { token: rawToken, error: null, expiresInSeconds: 60 }
 }
