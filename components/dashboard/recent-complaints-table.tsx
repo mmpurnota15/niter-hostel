@@ -67,7 +67,7 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
                   </TableCell>
                   <TableCell>
                     <ComplaintStatusBadge
-                      status={complaint.status?.toLowerCase() === 'resolved' ? 'resolved' : 'pending'}
+                      status={complaint.status?.toLowerCase() === 'resolved' ? 'resolved' : complaint.status?.toLowerCase() === 'in progress' ? 'in_progress' : 'pending'}
                     />
                   </TableCell>
                   <TableCell className="min-w-64">
