@@ -21,7 +21,6 @@ export default async function DashboardPage() {
     { count: studentCount, error: studentCountError },
     { count: roomCount, error: roomCountError },
     { count: availableRoomCount, error: availableRoomCountError },
-    { count: pendingComplaintCount, error: pendingComplaintCountError },
     { data: students, error: studentsError },
     { data: complaints, error: complaintsError },
     { data: staff, error: staffError },
@@ -29,12 +28,10 @@ export default async function DashboardPage() {
     supabase.from('students').select('*', { count: 'exact', head: true }),
     supabase.from('rooms').select('*', { count: 'exact', head: true }),
     supabase.from('rooms').select('*', { count: 'exact', head: true }).eq('is_full', false),
-    supabase.from('complaints').select('*', { count: 'exact', head: true }).ilike('status', 'pending'),
     supabase
       .from('students')
       .select('student_id, university_id, full_name, email, department, batch, room_id')
-      .order('student_id', { ascending: false })
-      .limit(8),
+      .order('student_id', { ascending: false }),
     supabase
       .from('complaints')
       .select('complaint_id, issue_description, status, date_filed, assigned_staff_id, students(full_name)')
@@ -46,7 +43,6 @@ export default async function DashboardPage() {
     studentCountError ||
     roomCountError ||
     availableRoomCountError ||
-    pendingComplaintCountError ||
     studentsError ||
     complaintsError ||
     staffError
@@ -62,8 +58,8 @@ export default async function DashboardPage() {
         metrics={{
           totalStudents: studentCount ?? 0,
           totalRooms: roomCount ?? 0,
-          availableRooms: availableRoomCount ?? 0,
-          pendingComplaints: pendingComplaintCount ?? 0,
+          totalStaff: staff?.length ?? 0,
+          totalComplaints: complaints?.length ?? 0,
         }}
         students={students ?? []}
         complaints={complaints ?? []}
