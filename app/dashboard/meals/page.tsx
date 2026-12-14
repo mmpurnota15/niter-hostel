@@ -104,6 +104,7 @@ export default async function MealSystemPage({
 
         <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
           <Link href="/dashboard/meals" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Daily Meal Records</Link>
+          <Link href="/dashboard/meals/reports" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Monthly Report</Link>
           <Link href="/dashboard/payments" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Meal Payments</Link>
         </nav>
 
