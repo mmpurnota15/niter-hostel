@@ -82,7 +82,7 @@ export async function issueMealQrToken(mealType: MealType) {
 export async function redeemMealQrToken(rawToken: string, mealType: MealType) {
   await requireRole('staff')
   if (!rawToken || !/^[0-9a-f]{64}$/.test(rawToken) || (mealType !== 'Lunch' && mealType !== 'Dinner')) {
-    return { error: 'Invalid QR code.' }
+    return { success: false, error: 'Invalid QR code.', collection: null }
   }
 
   const tokenHash = createHash('sha256').update(rawToken).digest('hex')
@@ -98,14 +98,14 @@ export async function redeemMealQrToken(rawToken: string, mealType: MealType) {
   revalidatePath('/dashboard/payments')
 
   if (error) {
-    if (error.message.includes('MEAL_QR_ALREADY_USED') || error.message.includes('MEAL_ALREADY_RECORDED')) return { error: 'This meal token has already been used.' }
-    if (error.message.includes('MEAL_QR_EXPIRED')) return { error: 'This QR code has expired. Ask the student to refresh it.' }
-    if (error.message.includes('WRONG_MEAL_SESSION')) return { error: 'This QR is for a different meal session.' }
-    if (error.message.includes('INSUFFICIENT_MEAL_CREDITS')) return { error: 'This student has no available meal credits.' }
-    if (error.message.includes('NOT_AUTHORIZED')) return { error: 'Only Kitchen staff can scan meal tokens.' }
+    if (error.message.includes('MEAL_QR_ALREADY_USED') || error.message.includes('MEAL_ALREADY_RECORDED')) return { success: false, error: 'This meal token has already been used.', collection: null }
+    if (error.message.includes('MEAL_QR_EXPIRED')) return { success: false, error: 'This QR code has expired. Ask the student to refresh it.', collection: null }
+    if (error.message.includes('WRONG_MEAL_SESSION')) return { success: false, error: 'This QR is for a different meal session.', collection: null }
+    if (error.message.includes('INSUFFICIENT_MEAL_CREDITS')) return { success: false, error: 'This student has no available meal credits.', collection: null }
+    if (error.message.includes('NOT_AUTHORIZED')) return { success: false, error: 'Only Kitchen staff can scan meal tokens.', collection: null }
     console.error('Meal QR redemption failed:', error.message)
-    return { error: 'Could not redeem this QR code. Please try again.' }
+    return { success: false, error: 'Could not redeem this QR code. Please try again.', collection: null }
   }
 
-  return { success: true, collection: data as { student_name: string; university_id: string; meal_type: MealType } }
+  return { success: true, error: null, collection: data as { student_name: string; university_id: string; meal_type: MealType } }
 }
