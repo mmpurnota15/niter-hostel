@@ -38,8 +38,7 @@ export default async function DashboardPage() {
     supabase
       .from('complaints')
       .select('complaint_id, issue_description, status, date_filed, assigned_staff_id, students(full_name)')
-      .order('date_filed', { ascending: false })
-      .limit(8),
+      .order('date_filed', { ascending: false }),
     supabase.from('staff').select('staff_id, staff_name, staff_code, sector, role').order('staff_name'),
   ])
 
