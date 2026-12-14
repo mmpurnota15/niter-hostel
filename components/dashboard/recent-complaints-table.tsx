@@ -1,4 +1,5 @@
 import { ComplaintStatusBadge } from '@/components/dashboard/complaint-status-badge'
+import { ResolvedComplaintsToggle } from '@/components/dashboard/resolved-complaints-toggle'
 import { assignComplaint } from '@/app/dashboard/complaints/actions'
 import {
   Card,
@@ -80,11 +81,8 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
           </Table>
         </section>
 
-        <section className="space-y-3 border-t pt-6">
-          <div className="px-6">
-            <h3 className="font-semibold">Resolved Complaints</h3>
-            <p className="text-xs text-muted-foreground">Recently completed complaints retained for reference.</p>
-          </div>
+        <ResolvedComplaintsToggle count={resolvedComplaints.length}>
+          <div className="space-y-3">
           <Table>
             <TableHeader>
               <TableRow>
@@ -112,7 +110,8 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
               })}
             </TableBody>
           </Table>
-        </section>
+          </div>
+        </ResolvedComplaintsToggle>
       </CardContent>
 
       <CardFooter>
