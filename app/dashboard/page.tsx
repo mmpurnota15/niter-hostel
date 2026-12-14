@@ -20,14 +20,12 @@ export default async function DashboardPage() {
   const [
     { count: studentCount, error: studentCountError },
     { count: roomCount, error: roomCountError },
-    { count: availableRoomCount, error: availableRoomCountError },
     { data: students, error: studentsError },
     { data: complaints, error: complaintsError },
     { data: staff, error: staffError },
   ] = await Promise.all([
     supabase.from('students').select('*', { count: 'exact', head: true }),
     supabase.from('rooms').select('*', { count: 'exact', head: true }),
-    supabase.from('rooms').select('*', { count: 'exact', head: true }).eq('is_full', false),
     supabase
       .from('students')
       .select('student_id, university_id, full_name, email, department, batch, room_id')
@@ -42,7 +40,6 @@ export default async function DashboardPage() {
   const queryError =
     studentCountError ||
     roomCountError ||
-    availableRoomCountError ||
     studentsError ||
     complaintsError ||
     staffError
