@@ -1,0 +1,102 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { requireRole } from '@/utils/supabase/require-role'
+import { createClient } from '@/utils/supabase/server'
+import { recordMealCollection } from './actions'
+
+export const dynamic = 'force-dynamic'
+export const metadata: Metadata = { title: 'Meal Collection | NITER Girls Hostel' }
+
+type RosterRow = {
+  student_id: number
+  university_id: string
+  full_name: string
+  room_number: string | null
+  lunch_collected: boolean
+  dinner_collected: boolean
+}
+
+function localDate() {
+  const now = new Date()
+  const offset = now.getTimezoneOffset()
+  return new Date(now.getTime() - offset * 60_000).toISOString().slice(0, 10)
+}
+
+export default async function MealCollectionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ date?: string; saved?: string; error?: string }>
+}) {
+  await requireRole('staff')
+  const params = await searchParams
+  const selectedDate = params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : localDate()
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc('get_kitchen_meal_roster', { p_meal_date: selectedDate })
+  if (error) {
+    if (error.message.includes('NOT_AUTHORIZED')) {
+      return <main className="min-h-dvh bg-background px-4 py-10"><div className="mx-auto max-w-3xl rounded-xl border p-6"><h1 className="text-xl font-semibold">Kitchen staff only</h1><p className="mt-2 text-sm text-muted-foreground">Meal collection can only be recorded by staff assigned to the Kitchen sector.</p><Link className="mt-4 inline-block text-sm underline" href="/staff-portal">Back to Staff Portal</Link></div></main>
+    }
+    throw new Error('Could not load the meal collection roster.')
+  }
+  const rows = (data ?? []) as RosterRow[]
+  const collectedLunch = rows.filter((row) => row.lunch_collected).length
+  const collectedDinner = rows.filter((row) => row.dinner_collected).length
+
+  const messages: Record<string, string> = {
+    invalid: 'Invalid student or meal details.',
+    duplicate: 'This meal has already been recorded for this student and date.',
+    unauthorized: 'Only kitchen staff can record meal collection.',
+    failed: 'Could not save this meal record. Please try again.',
+  }
+
+  return (
+    <main className="min-h-dvh bg-background px-4 py-8">
+      <div className="mx-auto max-w-5xl space-y-6">
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p className="text-sm text-muted-foreground">NITER Girls Hostel · Kitchen Staff</p>
+            <h1 className="mt-1 text-2xl font-semibold">Meal Collection</h1>
+            <p className="mt-1 text-sm text-muted-foreground">Record each student's lunch and dinner collection.</p>
+          </div>
+          <Link href="/staff-portal" className="rounded-lg border px-4 py-2 text-sm">Back to Staff Portal</Link>
+        </header>
+
+        <section className="flex flex-wrap items-end justify-between gap-4 rounded-xl border bg-card p-4">
+          <form method="get" className="flex flex-wrap items-end gap-3">
+            <label className="grid gap-1 text-sm font-medium">Meal date
+              <input type="date" name="date" value={selectedDate} max={localDate()} className="h-10 rounded-md border bg-background px-3" />
+            </label>
+            <button className="h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">View date</button>
+          </form>
+          <div className="flex gap-5 text-sm">
+            <p><span className="font-semibold">{collectedLunch}/{rows.length}</span><br /><span className="text-muted-foreground">Lunch collected</span></p>
+            <p><span className="font-semibold">{collectedDinner}/{rows.length}</span><br /><span className="text-muted-foreground">Dinner collected</span></p>
+          </div>
+        </section>
+
+        {params.saved === '1' && <p role="status" className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">Meal collection recorded successfully.</p>}
+        {params.error && messages[params.error] && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{messages[params.error]}</p>}
+
+        <section className="overflow-hidden rounded-xl border bg-card">
+          <div className="border-b p-4"><h2 className="font-semibold">Student roster</h2><p className="text-sm text-muted-foreground">Students are listed by University ID. Each meal can be recorded only once per day.</p></div>
+          {rows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No student records found.</p> : <div className="divide-y">
+            {rows.map((student) => (
+              <article key={student.student_id} className="grid gap-3 p-4 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center">
+                <div className="min-w-0">
+                  <p className="font-medium">{student.full_name}</p>
+                  <p className="text-sm text-muted-foreground">{student.university_id} · Room {student.room_number ?? 'Not assigned'}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  {student.lunch_collected ? <span className="rounded-md bg-emerald-100 px-3 py-2 text-xs font-medium text-emerald-800">Lunch recorded</span> : <form action={recordMealCollection}><input type="hidden" name="student_id" value={student.student_id} /><input type="hidden" name="meal_date" value={selectedDate} /><button name="meal_type" value="Lunch" className="h-9 rounded-md border px-3 text-sm hover:bg-muted">Mark Lunch</button></form>}
+                </div>
+                <div className="flex items-center gap-2">
+                  {student.dinner_collected ? <span className="rounded-md bg-emerald-100 px-3 py-2 text-xs font-medium text-emerald-800">Dinner recorded</span> : <form action={recordMealCollection}><input type="hidden" name="student_id" value={student.student_id} /><input type="hidden" name="meal_date" value={selectedDate} /><button name="meal_type" value="Dinner" className="h-9 rounded-md border px-3 text-sm hover:bg-muted">Mark Dinner</button></form>}
+                </div>
+              </article>
+            ))}
+          </div>}
+        </section>
+      </div>
+    </main>
+  )
+}
