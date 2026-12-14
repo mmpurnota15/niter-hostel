@@ -12,6 +12,15 @@ type Collection = {
   meal_type: 'Lunch' | 'Dinner'
   collected_at: string
 }
+type Payment = {
+  payment_id: number
+  covered_month: string
+  amount_paid: number
+  credits_granted: number
+  credits_remaining: number
+  paid_at: string
+  expires_on: string
+}
 
 function dhakaDate() {
   return new Intl.DateTimeFormat('en-CA', {
@@ -20,6 +29,14 @@ function dhakaDate() {
     month: '2-digit',
     day: '2-digit',
   }).format(new Date())
+}
+
+function monthLabel(value: string) {
+  return new Intl.DateTimeFormat('en-BD', {
+    timeZone: 'UTC',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(`${value.slice(0, 7)}-01T12:00:00Z`))
 }
 
 function dateLabel(value: string) {
@@ -63,24 +80,37 @@ export default async function StudentMealsPage() {
     throw new Error('Your student profile could not be found.')
   }
 
-  const { data: collections, error: collectionsError } = await supabase
-    .from('meal_collections')
-    .select('collection_id, meal_date, meal_type, collected_at')
-    .eq('student_id', student.student_id)
-    .order('meal_date', { ascending: false })
-    .order('collected_at', { ascending: false })
-    .limit(60)
+  const [{ data: collections, error: collectionsError }, { data: payments, error: paymentsError }] = await Promise.all([
+    supabase
+      .from('meal_collections')
+      .select('collection_id, meal_date, meal_type, collected_at')
+      .eq('student_id', student.student_id)
+      .order('meal_date', { ascending: false })
+      .order('collected_at', { ascending: false })
+      .limit(60),
+    supabase
+      .from('meal_payments')
+      .select('payment_id, covered_month, amount_paid, credits_granted, credits_remaining, paid_at, expires_on')
+      .eq('student_id', student.student_id)
+      .order('covered_month', { ascending: false }),
+  ])
 
-  if (collectionsError) {
-    console.error('Student meal history query failed:', collectionsError.message)
-    throw new Error('Could not load your meal records.')
+  if (collectionsError || paymentsError) {
+    console.error('Student meal data query failed:', collectionsError?.message, paymentsError?.message)
+    throw new Error('Could not load your meal information.')
   }
 
   const records = (collections ?? []) as Collection[]
+  const paymentRecords = (payments ?? []) as Payment[]
   const today = dhakaDate()
   const todayRecords = records.filter((record) => record.meal_date === today)
   const lunchCollected = todayRecords.some((record) => record.meal_type === 'Lunch')
   const dinnerCollected = todayRecords.some((record) => record.meal_type === 'Dinner')
+  const currentMonth = `${today.slice(0, 7)}-01`
+  const currentMonthPaid = paymentRecords.some((payment) => payment.covered_month === currentMonth)
+  const availableCredits = paymentRecords
+    .filter((payment) => payment.covered_month <= currentMonth && payment.expires_on >= today)
+    .reduce((sum, payment) => sum + payment.credits_remaining, 0)
 
   return (
     <main className="min-h-dvh bg-background px-4 py-8">
@@ -107,9 +137,43 @@ export default async function StudentMealsPage() {
           </article>
         </section>
 
-        <section className="rounded-xl border bg-card p-5">
-          <h2 className="font-semibold">Meal balance and payments</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Your meal-credit balance and payment history will appear here after the Warden's payment records are enabled. No estimated balance is shown.</p>
+        <section className="space-y-4 rounded-xl border bg-card p-5">
+          <div>
+            <h2 className="font-semibold">Meal balance and payment status</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Credits remaining from paid months, including eligible carry-forward credits.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="rounded-lg bg-muted/50 p-4">
+              <p className="text-sm text-muted-foreground">Available meal credits</p>
+              <p className="mt-1 text-3xl font-semibold tabular-nums">{availableCredits}</p>
+            </div>
+            <div className="rounded-lg bg-muted/50 p-4">
+              <p className="text-sm text-muted-foreground">This month's payment</p>
+              <p className="mt-1 text-lg font-semibold">{currentMonthPaid ? 'Recorded' : 'Not recorded'}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{monthLabel(currentMonth)}</p>
+            </div>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold">Payment history</h3>
+            {paymentRecords.length === 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">No monthly payments have been recorded for your account yet.</p>
+            ) : (
+              <div className="mt-2 divide-y rounded-lg border">
+                {paymentRecords.map((payment) => (
+                  <div key={payment.payment_id} className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm">
+                    <div>
+                      <p className="font-medium">{monthLabel(payment.covered_month)}</p>
+                      <p className="text-xs text-muted-foreground">Paid {dateLabel(payment.paid_at.slice(0, 10))} · Expires {dateLabel(payment.expires_on)}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-medium">৳{Number(payment.amount_paid).toLocaleString('en-BD')}</p>
+                      <p className="text-xs text-muted-foreground">{payment.credits_remaining} / {payment.credits_granted} credits left</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </section>
 
         <section className="overflow-hidden rounded-xl border bg-card">
