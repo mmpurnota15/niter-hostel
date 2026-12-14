@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
+import { ResolvedComplaintsToggle } from '@/components/dashboard/resolved-complaints-toggle'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 import { assignComplaint } from './actions'
@@ -90,17 +91,15 @@ export default async function ComplaintsPage() {
           )}
         </section>
 
-        <section className="space-y-4 border-t pt-6">
-          <div>
-            <h2 className="text-lg font-semibold">Resolved Complaints</h2>
-            <p className="text-sm text-muted-foreground">Completed complaints are retained here for future reference and follow-up.</p>
-          </div>
+        <ResolvedComplaintsToggle count={resolvedRows.length}>
+          <div className="space-y-4">
           {resolvedRows.length === 0 ? (
             <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No resolved complaints yet.</div>
           ) : (
             <div className="space-y-4">{resolvedRows.map((complaint) => <ComplaintCard key={complaint.complaint_id} complaint={complaint} />)}</div>
           )}
-        </section>
+          </div>
+        </ResolvedComplaintsToggle>
       </div>
     </DashboardShell>
   )
