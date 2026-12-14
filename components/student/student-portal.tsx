@@ -6,11 +6,16 @@ import { StudentStatusCards } from '@/components/student/student-status-cards'
 import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
 import { HostelLogo } from '@/components/hostel-logo'
 import { buttonVariants } from '@/components/ui/button'
-import { currentStudent, hostel } from '@/lib/hostel-data'
+import { hostel } from '@/lib/hostel-data'
 import { cn } from '@/lib/utils'
 
-export function StudentPortal() {
-  const firstName = currentStudent.name.split(' ')[0]
+type StudentPortalProps = {
+  studentName: string
+  roomNo: string
+}
+
+export function StudentPortal({ studentName, roomNo }: StudentPortalProps) {
+  const firstName = studentName.split(' ')[0]
 
   return (
     <div className="min-h-dvh bg-background">
@@ -25,7 +30,7 @@ export function StudentPortal() {
           </div>
 
           <div className="flex items-center gap-3 border-l border-border pl-4">
-            <InitialsAvatar name={currentStudent.name} className="size-9" />
+            <InitialsAvatar name={studentName} className="size-9" />
             <Link
               href="/login"
               className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground')}
@@ -48,8 +53,8 @@ export function StudentPortal() {
         </div>
 
         <StudentStatusCards
-          roomNo={currentStudent.roomNo}
-          rentStatus={currentStudent.rentStatus}
+          roomNo={roomNo}
+          rentStatus={null}
           mealHref="/student-portal/meals"
         />
 
