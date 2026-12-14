@@ -1,5 +1,6 @@
 import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
 import { CollapsibleSection } from '@/components/dashboard/collapsible-section'
+import { StudentRoomAssignment } from '@/components/dashboard/student-room-assignment'
 import { Card, CardContent } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
@@ -13,7 +14,17 @@ type DashboardStudent = {
   room_id: number | null
 }
 
-export function StudentsTable({ students }: { students: DashboardStudent[] }) {
+type RoomOption = { room_id: number; room_number: string; available_beds: number }
+
+export function StudentsTable({
+  students,
+  roomNumbers,
+  roomOptions,
+}: {
+  students: DashboardStudent[]
+  roomNumbers: Record<string, string>
+  roomOptions: RoomOption[]
+}) {
   return (
     <div id="active-students" className="scroll-mt-24">
       <CollapsibleSection
@@ -31,7 +42,7 @@ export function StudentsTable({ students }: { students: DashboardStudent[] }) {
                   <TableHead>University ID</TableHead>
                   <TableHead>Department</TableHead>
                   <TableHead>Batch</TableHead>
-                  <TableHead>Room ID</TableHead>
+                  <TableHead>Room</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -51,7 +62,13 @@ export function StudentsTable({ students }: { students: DashboardStudent[] }) {
                     <TableCell className="font-mono text-sm">{student.university_id}</TableCell>
                     <TableCell>{student.department || '—'}</TableCell>
                     <TableCell>{student.batch || '—'}</TableCell>
-                    <TableCell>{student.room_id ?? 'Not assigned'}</TableCell>
+                    <TableCell>
+                      {student.room_id !== null ? (
+                        <span className="text-sm font-medium">Room {roomNumbers[String(student.room_id)] ?? student.room_id}</span>
+                      ) : (
+                        <StudentRoomAssignment studentId={student.student_id} rooms={roomOptions} />
+                      )}
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
