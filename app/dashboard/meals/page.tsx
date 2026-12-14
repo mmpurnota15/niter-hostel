@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
@@ -100,6 +101,11 @@ export default async function MealSystemPage({
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Meal System</h1>
           <p className="mt-1 text-sm text-muted-foreground">Monitor daily lunch and dinner collection records entered by Kitchen staff.</p>
         </header>
+
+        <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
+          <Link href="/dashboard/meals" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Daily Meal Records</Link>
+          <Link href="/dashboard/payments" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Meal Payments</Link>
+        </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p></div>
