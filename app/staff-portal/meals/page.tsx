@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 import { recordMealCollection } from './actions'
+import { MealQrScanner } from '@/components/staff/meal-qr-scanner'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Meal Collection | NITER Girls Hostel' }
@@ -86,6 +87,8 @@ export default async function MealCollectionPage({
 
         {params.saved === '1' && <p role="status" className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">Meal collection recorded successfully.</p>}
         {params.error && messages[params.error] && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{messages[params.error]}</p>}
+
+        <MealQrScanner />
 
         <section className="overflow-hidden rounded-xl border bg-card">
           <div className="border-b p-4"><h2 className="font-semibold">Student roster</h2><p className="text-sm text-muted-foreground">Students are listed by University ID. Each meal can be recorded only once per day.</p></div>
