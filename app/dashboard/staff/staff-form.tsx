@@ -42,6 +42,17 @@ export function StaffForm() {
           <input name="salary" type="number" min="0" step="0.01" placeholder="e.g. 18000" className="h-10 w-full rounded-lg border border-input bg-background px-3 font-normal" />
         </label>
       </div>
+      <div className="space-y-3 rounded-lg border border-border bg-muted/30 p-4">
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input type="checkbox" name="create_login_account" className="size-4 accent-primary" />
+          Create login account now
+        </label>
+        <label className="block space-y-1.5 text-sm font-medium">
+          <span>Initial password <span className="font-normal text-muted-foreground">— required only if creating an account</span></span>
+          <input name="initial_password" type="password" minLength={8} autoComplete="new-password" placeholder="At least 8 characters" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" />
+        </label>
+        <p className="text-xs text-muted-foreground">The staff member can sign in using their Staff Code and this password. Share it privately.</p>
+      </div>
       {state.error && <p role="alert" className="text-sm text-destructive">{state.error}</p>}
       {state.success && <p role="status" className="text-sm text-green-700">{state.success}</p>}
       <button disabled={pending} className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground disabled:opacity-60">{pending ? 'Saving...' : 'Add staff member'}</button>
