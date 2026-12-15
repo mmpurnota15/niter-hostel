@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
@@ -56,7 +57,7 @@ export default async function StaffPage() {
                 <tbody className="divide-y divide-border">
                   {rows.map((member) => (
                     <tr key={member.staff_id}>
-                      <td className="px-4 py-3"><p className="font-medium">{member.staff_name}</p><p className="text-xs text-muted-foreground">{member.email}</p></td>
+                      <td className="px-4 py-3"><Link href={`/dashboard/staff/${member.staff_id}`} className="font-medium hover:text-primary hover:underline">{member.staff_name}</Link><p className="text-xs text-muted-foreground">{member.email}</p></td>
                       <td className="px-4 py-3 font-mono text-xs">{member.staff_code}</td>
                       <td className="px-4 py-3">{member.role}</td>
                       <td className="px-4 py-3">{member.sector ?? '—'}</td>
