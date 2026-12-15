@@ -51,3 +51,47 @@ export async function createStudent(_previousState: StudentFormState, formData: 
   revalidatePath('/dashboard/accounts')
   return { success: message }
 }
+
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { requireRole } from '@/utils/supabase/require-role'
+import { createClient } from '@/utils/supabase/server'
+
+export type EditStudentState = { error?: string; success?: string }
+
+export async function updateStudent(studentId: number, _state: EditStudentState, formData: FormData): Promise<EditStudentState> {
+  await requireRole('admin')
+  if (!Number.isSafeInteger(studentId) || studentId <= 0) return { error: 'Invalid student record.' }
+
+  const student = {
+    full_name: String(formData.get('full_name') ?? '').trim(),
+    phone: String(formData.get('phone') ?? '').trim(),
+    guardian_name: String(formData.get('guardian_name') ?? '').trim(),
+    guardian_phone: String(formData.get('guardian_phone') ?? '').trim(),
+    department: String(formData.get('department') ?? '').trim(),
+    batch: String(formData.get('batch') ?? '').trim(),
+    blood_group: String(formData.get('blood_group') ?? '').trim(),
+  }
+  if ([student.full_name, student.phone, student.guardian_name, student.guardian_phone, student.department, student.batch].some((value) => !value)) {
+    return { error: 'Complete all required fields.' }
+  }
+
+  const supabase = await createClient()
+  const { error } = await supabase.from('students').update({
+    ...student,
+    blood_group: student.blood_group || null,
+  }).eq('student_id', studentId)
+
+  if (error?.code === '23505') return { error: 'That phone number is already registered to another student.' }
+  if (error) {
+    console.error('Student update failed:', error.message)
+    return { error: 'Could not update this student. Please check the details.' }
+  }
+
+  revalidatePath('/dashboard')
+  revalidatePath('/dashboard/students')
+  revalidatePath(`/dashboard/students/${studentId}`)
+  revalidatePath(`/dashboard/students/${studentId}/edit`)
+  return { success: 'Student details updated successfully.' }
+}
