@@ -128,6 +128,7 @@ export default async function StudentProfilePage({
             <h1 className="text-2xl font-semibold tracking-tight">{student.full_name}</h1>
             <p className="mt-1 font-mono text-sm text-muted-foreground">{student.university_id}</p>
           </div>
+          <Link href={`/dashboard/students/${student.student_id}/edit`} className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-medium hover:bg-muted">Edit details</Link>
           <span className={`rounded-full px-3 py-1.5 text-xs font-medium ${account ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-muted text-muted-foreground'}`}>
             {account ? 'Login account created' : 'No login account'}
           </span>
