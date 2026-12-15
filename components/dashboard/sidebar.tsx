@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   KeyRound,
   MessageSquareWarning,
+  Megaphone,
   UtensilsCrossed,
   Users,
   UserRoundCog,
@@ -32,6 +33,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Login Accounts', href: '/dashboard/accounts', icon: KeyRound },
   { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
   { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
+  { label: 'Notice Board', href: '/dashboard/announcements', icon: Megaphone },
 ]
 
 type SidebarProps = { className?: string; onClose?: () => void }
