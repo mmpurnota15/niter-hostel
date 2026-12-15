@@ -52,12 +52,6 @@ export async function createStudent(_previousState: StudentFormState, formData: 
   return { success: message }
 }
 
-'use server'
-
-import { revalidatePath } from 'next/cache'
-import { requireRole } from '@/utils/supabase/require-role'
-import { createClient } from '@/utils/supabase/server'
-
 export type EditStudentState = { error?: string; success?: string }
 
 export async function updateStudent(studentId: number, _state: EditStudentState, formData: FormData): Promise<EditStudentState> {
