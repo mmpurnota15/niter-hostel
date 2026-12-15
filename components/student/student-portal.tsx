@@ -31,6 +31,7 @@ export function StudentPortal({ studentName, roomNo }: StudentPortalProps) {
 
           <div className="flex items-center gap-3 border-l border-border pl-4">
             <InitialsAvatar name={studentName} className="size-9" />
+            <Link href="/account-settings" className="text-xs text-muted-foreground hover:text-foreground">Account settings</Link>
             <Link
               href="/login"
               className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground')}
