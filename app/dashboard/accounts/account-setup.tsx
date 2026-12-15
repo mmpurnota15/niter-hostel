@@ -1,7 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
-import { createLoginAccount, type AccountSetupState } from './actions'
+import { createLoginAccount, resetLoginPassword, type AccountSetupState } from './actions'
 
 const initialState: AccountSetupState = {}
 
@@ -16,6 +16,7 @@ type AccountRow = {
 
 function AccountCard({ account }: { account: AccountRow }) {
   const [state, action, pending] = useActionState(createLoginAccount, initialState)
+  const [resetState, resetAction, resetPending] = useActionState(resetLoginPassword, initialState)
   return (
     <article className="rounded-xl border border-border bg-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -42,7 +43,20 @@ function AccountCard({ account }: { account: AccountRow }) {
           <button type="submit" disabled={pending} className="h-9 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground disabled:opacity-60">{pending ? 'Creating account...' : 'Create login account'}</button>
         </form>
       )}
-      {account.linked && <p className="mt-3 text-sm text-muted-foreground">This record is connected to an Auth user and has a role assigned.</p>}
+      {account.linked && (
+        <form action={resetAction} className="mt-4 space-y-3 border-t border-border pt-4">
+          <input type="hidden" name="role" value={account.role} />
+          <input type="hidden" name="identifier" value={account.identifier} />
+          <p className="text-sm text-muted-foreground">Forgotten password? Set a new temporary password for this account. The existing password cannot be viewed.</p>
+          <label className="block space-y-1.5 text-sm font-medium">
+            <span>New password</span>
+            <input name="password" type="password" minLength={8} autoComplete="new-password" required placeholder="At least 8 characters" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" />
+          </label>
+          {resetState.error && <p role="alert" className="text-sm text-destructive">{resetState.error}</p>}
+          {resetState.success && <p role="status" className="text-sm text-green-700">{resetState.success}</p>}
+          <button type="submit" disabled={resetPending} className="h-9 rounded-lg border border-input px-4 text-sm font-medium disabled:opacity-60">{resetPending ? 'Resetting password...' : 'Reset password'}</button>
+        </form>
+      )}
       {account.conflict && <p className="mt-3 text-sm text-destructive">The ID is already connected under a different role. Review the user_roles table before changing it.</p>}
     </article>
   )
