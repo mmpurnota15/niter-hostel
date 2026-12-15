@@ -55,7 +55,7 @@ export default async function StaffProfilePage({
     { data: complaints, error: complaintsError },
   ] = await Promise.all([
     supabase.from('user_roles').select('user_id').eq('university_id', member.staff_code).eq('role', 'staff').maybeSingle(),
-    supabase.from('complaints').select('complaint_id, issue_description, status, date_filed, student:students(full_name, university_id)').eq('assigned_staff_id', member.staff_id).order('date_filed', { ascending: false }).limit(20),
+    supabase.from('complaints').select('complaint_id, issue_description, status, date_filed, students(full_name, university_id)').eq('assigned_staff_id', member.staff_id).order('date_filed', { ascending: false }).limit(20),
   ])
 
   if (accountError || complaintsError) {
@@ -123,7 +123,7 @@ export default async function StaffProfilePage({
           {complaintRows.length === 0 ? <p className="text-sm text-muted-foreground">No complaints assigned to this staff member.</p> : (
             <div className="space-y-3">
               {complaintRows.map((complaint) => {
-                const student = Array.isArray(complaint.student) ? complaint.student[0] : complaint.student
+                const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
                 return (
                   <article key={complaint.complaint_id} className="rounded-lg border p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
