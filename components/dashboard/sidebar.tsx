@@ -7,7 +7,6 @@ import {
   UtensilsCrossed,
   Users,
   UserRoundCog,
-  CalendarDays,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -33,7 +32,6 @@ const navigationItems: NavigationItem[] = [
   { label: 'Login Accounts', href: '/dashboard/accounts', icon: KeyRound },
   { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
   { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
-  { label: 'Leave & Outpass', href: '/dashboard/leaves', icon: CalendarDays },
 ]
 
 type SidebarProps = { className?: string; onClose?: () => void }
