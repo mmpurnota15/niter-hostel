@@ -1,19 +1,22 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { PasswordChangeForm } from '@/components/auth/password-change-form'
-import { requireRole } from '@/utils/supabase/require-role'
+import { createClient } from '@/utils/supabase/server'
 
 export const dynamic = 'force-dynamic'
 
 export default async function AccountSettingsPage() {
-  const user = await (async () => {
-    try { return await requireRole('student') } catch { return await requireRole('staff') }
-  })()
+  const supabase = await createClient()
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user) redirect('/login')
 
-  const { data: roleRecord } = await (await import('@/utils/supabase/server')).createClient()
-    .then((client) => client.from('user_roles').select('role').eq('user_id', user.id).maybeSingle())
+  const { data: roleRecord, error } = await supabase
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', user.id)
+    .maybeSingle()
 
-  if (roleRecord?.role !== 'student' && roleRecord?.role !== 'staff') redirect('/login')
+  if (error || (roleRecord?.role !== 'student' && roleRecord?.role !== 'staff')) redirect('/login')
 
   const backHref = roleRecord.role === 'student' ? '/student-portal' : '/staff-portal'
   return (
