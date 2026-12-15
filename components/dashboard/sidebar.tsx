@@ -7,6 +7,7 @@ import {
   UtensilsCrossed,
   Users,
   UserRoundCog,
+  CalendarDays,
   X,
   type LucideIcon,
 } from 'lucide-react'
@@ -32,58 +33,22 @@ const navigationItems: NavigationItem[] = [
   { label: 'Login Accounts', href: '/dashboard/accounts', icon: KeyRound },
   { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
   { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
+  { label: 'Leave & Outpass', href: '/dashboard/leaves', icon: CalendarDays },
 ]
 
-type SidebarProps = {
-  className?: string
-  onClose?: () => void
-}
+type SidebarProps = { className?: string; onClose?: () => void }
 
 export function Sidebar({ className, onClose }: SidebarProps) {
   return (
-    <aside
-      className={cn(
-        'flex h-full w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar',
-        className,
-      )}
-    >
+    <aside className={cn('flex h-full w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar', className)}>
       <div className="flex h-16 items-center justify-between gap-3 border-b border-sidebar-border px-5">
-        <div className="flex items-center gap-3">
-          <HostelLogo />
-          <div className="leading-tight">
-            <p className="text-sm font-semibold text-sidebar-foreground">{hostel.name}</p>
-            <p className="text-xs text-muted-foreground">{hostel.tagline}</p>
-          </div>
-        </div>
-        {onClose && (
-          <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close navigation">
-            <X />
-          </Button>
-        )}
+        <div className="flex items-center gap-3"><HostelLogo /><div className="leading-tight"><p className="text-sm font-semibold text-sidebar-foreground">{hostel.name}</p><p className="text-xs text-muted-foreground">{hostel.tagline}</p></div></div>
+        {onClose && <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close navigation"><X /></Button>}
       </div>
-
       <nav aria-label="Main navigation" className="flex-1 space-y-1 p-3">
-        {navigationItems.map(({ label, href, icon: Icon, current }) => (
-          <Link
-            key={label}
-            href={href}
-            aria-current={current ? 'page' : undefined}
-            className={cn(
-              'flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-              current
-                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-            )}
-          >
-            <Icon aria-hidden="true" className="size-4 shrink-0" />
-            {label}
-          </Link>
-        ))}
+        {navigationItems.map(({ label, href, icon: Icon, current }) => <Link key={label} href={href} aria-current={current ? 'page' : undefined} className={cn('flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors', current ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground')}><Icon aria-hidden="true" className="size-4 shrink-0" />{label}</Link>)}
       </nav>
-
-      <div className="border-t border-sidebar-border p-3">
-        <SignOutButton />
-      </div>
+      <div className="border-t border-sidebar-border p-3"><SignOutButton /></div>
     </aside>
   )
 }
