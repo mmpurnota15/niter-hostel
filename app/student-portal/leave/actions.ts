@@ -7,7 +7,7 @@ import { createClient } from '@/utils/supabase/server'
 
 function readDate(value: FormDataEntryValue | null) {
   const raw = String(value ?? '')
-  const date = new Date(raw)
+  const date = new Date(`${raw}+06:00`)
   return Number.isNaN(date.getTime()) ? null : date
 }
 
