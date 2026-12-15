@@ -128,7 +128,7 @@ export default async function StudentProfilePage({
             <h1 className="text-2xl font-semibold tracking-tight">{student.full_name}</h1>
             <p className="mt-1 font-mono text-sm text-muted-foreground">{student.university_id}</p>
           </div>
-          <Link href={`/dashboard/students/${student.student_id}/edit`} className="inline-flex h-9 items-center rounded-lg border px-4 text-sm font-medium hover:bg-muted">Edit details</Link>
+          <Link href={`/dashboard/students/${student.student_id}/edit`} className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:opacity-90">Edit student details</Link>
           <span className={`rounded-full px-3 py-1.5 text-xs font-medium ${account ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-muted text-muted-foreground'}`}>
             {account ? 'Login account created' : 'No login account'}
           </span>
@@ -168,18 +168,23 @@ export default async function StudentProfilePage({
               <Detail label="Department" value={student.department} />
               <Detail label="Batch" value={student.batch} />
               <Detail label="Blood group" value={student.blood_group} />
+              <Detail label="Room number" value={room?.room_number ? `Room ${room.room_number}` : 'Not assigned'} />
             </div>
           </article>
 
           <article className="space-y-4 rounded-xl border bg-card p-5">
-            <div><h2 className="font-semibold">Guardian and room information</h2><p className="text-sm text-muted-foreground">Emergency contact and accommodation</p></div>
+            <div><h2 className="font-semibold">Guardian information</h2><p className="text-sm text-muted-foreground">Emergency contact details</p></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Detail label="Guardian name" value={student.guardian_name} />
               <Detail label="Guardian phone" value={student.guardian_phone} />
-              <Detail label="Room number" value={room?.room_number ? `Room ${room.room_number}` : 'Not assigned'} />
-              <Detail label="Room type" value={room?.room_type} />
-              <Detail label="Annual room rent" value={room ? `৳${Number(room.annual_rent).toLocaleString('en-BD')}` : null} />
-              <Detail label="Room capacity" value={room?.total_beds} />
+            </div>
+            <div className="border-t pt-4">
+              <h3 className="mb-3 text-sm font-semibold">Room information</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Detail label="Room type" value={room?.room_type} />
+                <Detail label="Annual room rent" value={room ? `৳${Number(room.annual_rent).toLocaleString('en-BD')}` : null} />
+                <Detail label="Room capacity" value={room?.total_beds} />
+              </div>
             </div>
           </article>
         </section>
