@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { CollapsibleSection } from '@/components/dashboard/collapsible-section'
 import { Card, CardContent } from '@/components/ui/card'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -35,7 +36,7 @@ export function StaffTable({ staff }: { staff: DashboardStaff[] }) {
                   <TableRow><TableCell colSpan={4} className="h-24 text-center text-muted-foreground">No staff records yet.</TableCell></TableRow>
                 ) : staff.map((member) => (
                   <TableRow key={member.staff_id}>
-                    <TableCell className="font-medium">{member.staff_name}</TableCell>
+                    <TableCell><Link href={`/dashboard/staff/${member.staff_id}`} className="font-medium hover:text-primary hover:underline">{member.staff_name}</Link></TableCell>
                     <TableCell className="font-mono text-sm">{member.staff_code}</TableCell>
                     <TableCell>{member.sector ?? '—'}</TableCell>
                     <TableCell>{member.role ?? '—'}</TableCell>
