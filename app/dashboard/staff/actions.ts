@@ -50,3 +50,52 @@ export async function createStaff(_state: StaffActionState, formData: FormData):
   revalidatePath('/dashboard/accounts')
   return { success: message }
 }
+
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { requireRole } from '@/utils/supabase/require-role'
+import { createClient } from '@/utils/supabase/server'
+
+export type EditStaffState = { error?: string; success?: string }
+
+const sectors = ['Kitchen', 'Security', 'Maintenance'] as const
+
+export async function updateStaff(staffId: number, _state: EditStaffState, formData: FormData): Promise<EditStaffState> {
+  await requireRole('admin')
+  if (!Number.isSafeInteger(staffId) || staffId <= 0) return { error: 'Invalid staff record.' }
+
+  const staff = {
+    staff_name: String(formData.get('staff_name') ?? '').trim(),
+    phone: String(formData.get('phone') ?? '').trim(),
+    role: String(formData.get('role') ?? '').trim(),
+    sector: String(formData.get('sector') ?? '').trim(),
+    salaryValue: String(formData.get('salary') ?? '').trim(),
+  }
+  if (!staff.staff_name || !staff.role || !staff.sector) return { error: 'Complete all required fields.' }
+  if (!sectors.includes(staff.sector as (typeof sectors)[number])) return { error: 'Choose a valid sector.' }
+  const salary = staff.salaryValue === '' ? null : Number(staff.salaryValue)
+  if (salary !== null && (!Number.isFinite(salary) || salary < 0)) return { error: 'Salary must be zero or more.' }
+
+  const supabase = await createClient()
+  const { error } = await supabase.from('staff').update({
+    staff_name: staff.staff_name,
+    phone: staff.phone || null,
+    role: staff.role,
+    sector: staff.sector,
+    salary,
+  }).eq('staff_id', staffId)
+
+  if (error) {
+    console.error('Staff update failed:', error.message)
+    return { error: 'Could not update this staff record. Please check the details.' }
+  }
+
+  revalidatePath('/dashboard')
+  revalidatePath('/dashboard/staff')
+  revalidatePath(`/dashboard/staff/${staffId}`)
+  revalidatePath(`/dashboard/staff/${staffId}/edit`)
+  revalidatePath('/staff-portal')
+  revalidatePath('/staff-portal/meals')
+  return { success: 'Staff details updated successfully.' }
+}
