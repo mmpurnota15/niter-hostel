@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SignOutButton } from '@/components/auth/sign-out-button'
+import { AnnouncementList } from '@/components/student/announcement-list'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 import { updateAssignedComplaintStatus } from './actions'
@@ -21,6 +22,17 @@ export default async function StaffPortalPage() {
   if (error) throw new Error('Could not load assigned complaints.')
   const rows = complaints ?? []
 
+  const { data: announcements, error: announcementsError } = await supabase
+    .from('announcements')
+    .select('announcement_id, title, content, created_at, expires_at')
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+
+  if (announcementsError) {
+    console.error('Staff announcements query failed:', announcementsError.message)
+    throw new Error('Could not load hostel notices.')
+  }
+
   return (
     <main className="min-h-dvh bg-background px-4 py-8">
       <div className="mx-auto max-w-4xl space-y-6">
@@ -28,6 +40,7 @@ export default async function StaffPortalPage() {
           <div><p className="text-sm text-muted-foreground">NITER Girls Hostel · Staff Portal</p><h1 className="mt-1 text-2xl font-semibold">{member?.staff_name ?? 'Staff Portal'}</h1><p className="text-sm text-muted-foreground">{member ? `${member.role} · ${member.sector ?? 'General'} · ${member.staff_code}` : 'Your staff login is not linked to a staff record yet.'}</p></div>
           <div className="flex items-center gap-2"><Link href="/account-settings" className="rounded-lg border px-3 py-2 text-sm">Account settings</Link>{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="rounded-lg border px-3 py-2 text-sm">Meal Collection</Link>}<div className="w-28"><SignOutButton /></div></div>
         </header>
+        <AnnouncementList announcements={announcements ?? []} />
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold">Assigned complaints</h2><p className="text-sm text-muted-foreground">Update the progress of issues assigned to you.</p></div>
           {rows.length === 0 ? <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No complaints are assigned to you right now.</div> : rows.map((complaint) => {
