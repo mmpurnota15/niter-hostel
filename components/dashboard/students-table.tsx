@@ -1,4 +1,4 @@
-import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
+import Link from 'next/link'\nimport { InitialsAvatar } from '@/components/dashboard/initials-avatar'
 import { CollapsibleSection } from '@/components/dashboard/collapsible-section'
 import { StudentRoomAssignment } from '@/components/dashboard/student-room-assignment'
 import { Card, CardContent } from '@/components/ui/card'
@@ -54,7 +54,7 @@ export function StudentsTable({
                       <div className="flex items-center gap-3">
                         <InitialsAvatar name={student.full_name} />
                         <div className="min-w-0">
-                          <p className="font-medium">{student.full_name}</p>
+                          <Link href={`/dashboard/students/${student.student_id}`} className="font-medium hover:text-primary hover:underline">{student.full_name}</Link>
                           <p className="max-w-48 truncate text-xs text-muted-foreground">{student.email}</p>
                         </div>
                       </div>
