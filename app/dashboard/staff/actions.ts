@@ -51,15 +51,7 @@ export async function createStaff(_state: StaffActionState, formData: FormData):
   return { success: message }
 }
 
-'use server'
-
-import { revalidatePath } from 'next/cache'
-import { requireRole } from '@/utils/supabase/require-role'
-import { createClient } from '@/utils/supabase/server'
-
 export type EditStaffState = { error?: string; success?: string }
-
-const sectors = ['Kitchen', 'Security', 'Maintenance'] as const
 
 export async function updateStaff(staffId: number, _state: EditStaffState, formData: FormData): Promise<EditStaffState> {
   await requireRole('admin')
