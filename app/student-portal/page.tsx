@@ -50,5 +50,16 @@ export default async function StudentPortalPage() {
     roomNo = room?.room_number ?? 'Not assigned'
   }
 
-  return <StudentPortal studentName={student.full_name} roomNo={roomNo} />
+  const { data: announcements, error: announcementsError } = await supabase
+    .from('announcements')
+    .select('announcement_id, title, content, created_at, expires_at')
+    .eq('is_published', true)
+    .order('created_at', { ascending: false })
+
+  if (announcementsError) {
+    console.error('Student announcements query failed:', announcementsError.message)
+    throw new Error('Could not load hostel notices.')
+  }
+
+  return <StudentPortal studentName={student.full_name} roomNo={roomNo} announcements={announcements ?? []} />
 }
