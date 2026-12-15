@@ -1,4 +1,5 @@
-import Link from 'next/link'\nimport { InitialsAvatar } from '@/components/dashboard/initials-avatar'
+import Link from 'next/link'
+import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
 import { CollapsibleSection } from '@/components/dashboard/collapsible-section'
 import { StudentRoomAssignment } from '@/components/dashboard/student-room-assignment'
 import { Card, CardContent } from '@/components/ui/card'
