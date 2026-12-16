@@ -2,6 +2,7 @@ import Link from 'next/link'
 import {
   DoorOpen,
   LayoutDashboard,
+  History,
   KeyRound,
   MessageSquareWarning,
   ShieldCheck,
@@ -36,6 +37,7 @@ const navigationItems: NavigationItem[] = [
   { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
   { label: 'Notice Board', href: '/dashboard/announcements', icon: Megaphone },
   { label: 'Security Records', href: '/dashboard/security', icon: ShieldCheck },
+  { label: 'Activity Log', href: '/dashboard/activity-log', icon: History },
 ]
 
 type SidebarProps = { className?: string; onClose?: () => void }
