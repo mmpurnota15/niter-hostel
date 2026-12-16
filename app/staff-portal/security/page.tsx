@@ -5,6 +5,7 @@ import { AnnouncementList } from '@/components/student/announcement-list'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 import { addVisitor, markVisitorExit, submitIncidentReport } from './actions'
+import { IncidentSubmitButton } from './incident-submit-button'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Security Portal | NITER Girls Hostel' }
@@ -81,7 +82,7 @@ export default async function SecurityPortalPage() {
             <label className="grid gap-1 text-sm sm:col-span-2">Report title *<input name="title" required minLength={3} maxLength={150} className="h-10 rounded-lg border bg-background px-3" /></label>
             <label className="grid gap-1 text-sm sm:col-span-2">Description *<textarea name="description" required minLength={10} maxLength={5000} rows={4} className="rounded-lg border bg-background px-3 py-2" /></label>
             <label className="grid gap-1 text-sm sm:col-span-2">Related person (optional)<input name="related_person" maxLength={120} className="h-10 rounded-lg border bg-background px-3" /></label>
-            <div className="sm:col-span-2"><button className="h-10 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">Submit incident report</button></div>
+            <div className="sm:col-span-2"><IncidentSubmitButton /></div>
           </form>
         </section>
 
