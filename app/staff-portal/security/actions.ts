@@ -66,8 +66,11 @@ export async function submitIncidentReport(formData: FormData) {
   const description = String(formData.get('description') ?? '').trim()
   const location = String(formData.get('location') ?? '').trim()
   const relatedPerson = String(formData.get('related_person') ?? '').trim()
-  if (!['Suspicious Activity', 'Dispute or Disturbance', 'Property Damage', 'Safety Concern', 'Other'].includes(category) || title.length < 3 || description.length < 10) {
+  if (!['Suspicious Activity', 'Dispute or Disturbance', 'Property Damage', 'Safety Concern', 'Other'].includes(category) || title.length < 3 || title.length > 150 || description.length < 10 || description.length > 5000) {
     throw new Error('Please complete the incident report correctly.')
+  }
+  if (location.length > 150 || relatedPerson.length > 120) {
+    throw new Error('One or more incident details are too long.')
   }
   const { error } = await supabase.from('security_incident_reports').insert({
     category, title, description, location: location || null,
