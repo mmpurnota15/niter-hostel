@@ -12,8 +12,8 @@ const initialState: ComplaintFormState = {}
 export function ComplaintForm() {
   const [state, action, pending] = useActionState(submitComplaint, initialState)
   return (
-    <Card>
-      <CardHeader>
+    <Card className="rounded-2xl shadow-sm">
+      <CardHeader className="border-b bg-muted/20">
         <CardTitle>Submit a Complaint</CardTitle>
         <CardDescription>Describe the issue. Your complaint will be saved and sent to the warden for review.</CardDescription>
       </CardHeader>
