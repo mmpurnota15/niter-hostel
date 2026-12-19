@@ -6,14 +6,14 @@ import { recentVisitorLogs } from '@/lib/hostel-data'
 
 export function RecentVisitorLogs() {
   return (
-    <Card>
+    <Card className="rounded-2xl border-[#e0e8df] shadow-[0_8px_26px_rgba(24,55,39,.05)]">
       <CardHeader>
         <CardTitle>Visitor Logs</CardTitle>
         <CardDescription>Latest check-ins at the front desk</CardDescription>
       </CardHeader>
 
       <CardContent>
-        <ol className="divide-y divide-border">
+        <ol className="divide-y divide-[#edf1eb]">
           {recentVisitorLogs.map((visitor) => (
             <li key={visitor.id} className="flex items-start gap-3 py-4 first:pt-0 last:pb-0">
               <InitialsAvatar name={visitor.name} className="size-9 text-xs" />
