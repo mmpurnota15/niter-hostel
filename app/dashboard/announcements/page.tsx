@@ -38,12 +38,12 @@ export default async function AnnouncementsPage() {
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Total notices</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
+          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total notices</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Currently published</p><p className="mt-1 text-2xl font-semibold">{publishedCount}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Drafts / expired</p><p className="mt-1 text-2xl font-semibold">{rows.length - publishedCount}</p></div>
         </div>
 
-        <section className="rounded-xl border bg-card p-5 sm:p-6">
+        <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
           <div className="mb-5"><h2 className="text-lg font-semibold">Create a notice</h2><p className="text-sm text-muted-foreground">Add an announcement, then publish it now or keep it as a draft.</p></div>
           <AnnouncementForm />
         </section>
@@ -55,7 +55,7 @@ export default async function AnnouncementsPage() {
           ) : rows.map((item) => {
             const expired = item.expires_at ? new Date(item.expires_at).getTime() <= Date.now() : false
             return (
-              <article key={item.announcement_id} className="space-y-4 rounded-xl border bg-card p-5">
+              <article key={item.announcement_id} className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0"><h3 className="font-semibold">{item.title}</h3><p className="mt-1 text-xs text-muted-foreground">Created {new Date(item.created_at).toLocaleString('en-BD', { timeZone: 'Asia/Dhaka' })}{item.expires_at ? ` · Expires ${new Date(item.expires_at).toLocaleDateString('en-BD', { timeZone: 'Asia/Dhaka' })}` : ''}</p></div>
                   <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{item.is_published && !expired ? 'Published' : item.is_published && expired ? 'Expired' : 'Draft'}</span>
