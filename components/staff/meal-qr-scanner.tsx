@@ -21,6 +21,7 @@ export function MealQrScanner() {
   const [cameraSupported, setCameraSupported] = useState(true)
   const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null)
   const [manualToken, setManualToken] = useState('')
+  const [redeeming, setRedeeming] = useState(false)
 
   function stopCamera() {
     if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current)
@@ -39,22 +40,28 @@ export function MealQrScanner() {
     }
 
     busyRef.current = true
+    setRedeeming(true)
     lastTokenRef.current = token
     setMessage(null)
-    const result = await redeemMealQrToken(token, mealType)
-    if (result.error) {
-      setMessage({ kind: 'error', text: result.error })
-    } else if (result.success && result.collection) {
-      setMessage({
-        kind: 'success',
-        text: `${result.collection.student_name} · ${result.collection.university_id} · ${result.collection.meal_type} accepted. 1 credit deducted.`,
-      })
-      router.refresh()
+    try {
+      const result = await redeemMealQrToken(token, mealType)
+      if (result.error) {
+        setMessage({ kind: 'error', text: result.error })
+      } else if (result.success && result.collection) {
+        setMessage({
+          kind: 'success',
+          text: `${result.collection.student_name} · ${result.collection.university_id} · ${result.collection.meal_type} accepted. 1 credit deducted.`,
+        })
+        router.refresh()
+      }
+    } catch {
+      setMessage({ kind: 'error', text: 'The meal token could not be processed. Please try again.' })
+    } finally {
+      busyRef.current = false
+      setRedeeming(false)
+      setManualToken('')
     }
-    busyRef.current = false
-    setManualToken('')
   }
-
   async function startCamera() {
     setMessage(null)
     const DetectorClass = (window as unknown as { BarcodeDetector?: DetectorConstructor }).BarcodeDetector
@@ -136,7 +143,7 @@ export function MealQrScanner() {
           <form onSubmit={(event) => { event.preventDefault(); void submitToken(manualToken) }} className="space-y-2">
             <label htmlFor="manual-meal-token" className="text-sm font-medium">Manual token fallback</label>
             <input id="manual-meal-token" value={manualToken} onChange={(event) => setManualToken(event.target.value)} placeholder="Paste 64-character token" autoComplete="off" className="h-11 w-full rounded-xl border border-[#dfe8df] bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a88a]" />
-            <button type="submit" disabled={!manualToken.trim() || busyRef.current} className="h-11 w-full rounded-xl border border-[#dfe8df] bg-white px-3 text-sm font-semibold text-[#245b3d] hover:bg-[#f3f7f2] disabled:opacity-50">Redeem token</button>
+            <button type="submit" disabled={!manualToken.trim() || redeeming} className="h-11 w-full rounded-xl border border-[#dfe8df] bg-white px-3 text-sm font-semibold text-[#245b3d] hover:bg-[#f3f7f2] disabled:opacity-50">{redeeming ? 'Redeeming…' : 'Redeem token'}</button>
           </form>
           {!cameraSupported && <p className="text-xs text-muted-foreground">Camera scanning needs a supported browser and camera permission. The page is served over HTTPS.</p>}
         </div>
