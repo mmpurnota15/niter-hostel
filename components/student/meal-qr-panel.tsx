@@ -54,7 +54,7 @@ export function MealQrPanel({
   }
 
   return (
-    <section className="space-y-4 rounded-xl border bg-card p-5">
+    <section className="space-y-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
       <div>
         <h2 className="font-semibold">Digital Meal Token</h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -63,7 +63,7 @@ export function MealQrPanel({
       </div>
 
       {!hasCredits && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <p className="rounded-xl border border-amber-300/80 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
           You have no available meal credits. Contact the Warden about your payment.
         </p>
       )}
@@ -74,7 +74,7 @@ export function MealQrPanel({
             type="button"
             disabled={!hasCredits || !lunchAvailable}
             onClick={() => openMeal('Lunch')}
-            className="h-11 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {lunchAvailable ? 'Show Lunch QR' : 'Lunch already collected'}
           </button>
@@ -88,10 +88,10 @@ export function MealQrPanel({
           </button>
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-xl bg-muted/40 p-5 text-center">
+        <div className="flex flex-col items-center gap-4 rounded-2xl border border-border/60 bg-gradient-to-b from-secondary/50 to-muted/30 p-5 text-center sm:p-6">
           <p className="font-semibold">{activeMeal} token</p>
           {token ? (
-            <div className="rounded-xl bg-white p-3">
+            <div className="rounded-2xl bg-white p-3 shadow-md ring-1 ring-black/5">
               <QRCodeSVG value={token} size={220} level="M" includeMargin />
             </div>
           ) : (
@@ -102,7 +102,7 @@ export function MealQrPanel({
           <p className="text-xs text-muted-foreground">
             This QR refreshes automatically every 30 seconds and expires after 60 seconds.
           </p>
-          <button type="button" onClick={() => setActiveMeal(null)} className="rounded-lg border px-4 py-2 text-sm">
+          <button type="button" onClick={() => setActiveMeal(null)} className="rounded-xl border border-border bg-card px-4 py-2 text-sm font-medium transition hover:bg-secondary">
             Close QR
           </button>
         </div>
