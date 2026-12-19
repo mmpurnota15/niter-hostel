@@ -54,6 +54,7 @@ export default async function StudentPortalPage() {
     .from('announcements')
     .select('announcement_id, title, content, created_at, expires_at')
     .eq('is_published', true)
+    .or(`expires_at.is.null,expires_at.gte.${new Date().toISOString()}`)
     .order('created_at', { ascending: false })
 
   if (announcementsError) {
