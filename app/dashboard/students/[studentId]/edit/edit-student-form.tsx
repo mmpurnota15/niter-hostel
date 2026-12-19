@@ -13,15 +13,15 @@ export function EditStudentForm({ student }: {
   const [state, action, pending] = useActionState(actionForStudent, initialState)
 
   return (
-    <form action={action} className="space-y-5 rounded-xl border bg-card p-5">
+    <form action={action} className="space-y-5 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
       <div>
         <h1 className="text-xl font-semibold">Edit student details</h1>
         <p className="mt-1 text-sm text-muted-foreground">University ID and login email are kept unchanged so the student's sign-in remains connected.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="space-y-1.5 text-sm font-medium">University ID<input value={student.university_id} readOnly className="h-10 w-full rounded-lg border bg-muted px-3 text-sm font-normal" /></label>
+        <label className="space-y-1.5 text-sm font-medium">University ID<input value={student.university_id} readOnly className="h-11 w-full rounded-xl border bg-muted px-3 text-sm font-normal" /></label>
         <label className="space-y-1.5 text-sm font-medium">Login email<input value={student.email} readOnly className="h-10 w-full rounded-lg border bg-muted px-3 text-sm font-normal" /></label>
-        <label className="space-y-1.5 text-sm font-medium">Full name<input name="full_name" required defaultValue={student.full_name} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" /></label>
+        <label className="space-y-1.5 text-sm font-medium">Full name<input name="full_name" required defaultValue={student.full_name} className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm font-normal transition-colors focus-visible:ring-2 focus-visible:ring-ring" /></label>
         <label className="space-y-1.5 text-sm font-medium">Phone<input name="phone" required defaultValue={student.phone ?? ''} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" /></label>
         <label className="space-y-1.5 text-sm font-medium">Guardian name<input name="guardian_name" required defaultValue={student.guardian_name} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" /></label>
         <label className="space-y-1.5 text-sm font-medium">Guardian phone<input name="guardian_phone" required defaultValue={student.guardian_phone} className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" /></label>
