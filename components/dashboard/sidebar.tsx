@@ -1,4 +1,7 @@
-'use client'\n\nimport Link from 'next/link'\nimport { usePathname } from 'next/navigation'
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
   DoorOpen, LayoutDashboard, History, KeyRound, MessageSquareWarning,
   ShieldCheck, Megaphone, UtensilsCrossed, Users, UserRoundCog, X,
@@ -50,7 +53,9 @@ export function Sidebar({ className, onClose }: SidebarProps) {
           <div key={title} className="mb-3">
             <p className="px-3 pb-2 pt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{title}</p>
             <div className="space-y-1">
-              {items.map(({ label, href, icon: Icon }) => {\n                const current = href === '/dashboard' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)\n                return (
+              {items.map(({ label, href, icon: Icon }) => {
+                const current = href === '/dashboard' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
+                return (
                 <Link key={label} href={href} aria-current={current ? 'page' : undefined}
                   className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150',
                     current ? 'bg-[#c5e7d2] text-[#123f34] shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
