@@ -13,8 +13,8 @@ export function MealPlanProgress({ mealsLeft, mealPlanTotal }: MealPlanProgressP
   const isLowBalance = remaining <= LOW_BALANCE_THRESHOLD
 
   return (
-    <div className="w-40 space-y-2">
-      <p className="text-sm font-medium tabular-nums">
+    <div className="w-44 space-y-2.5">
+      <p className="text-sm font-semibold tracking-tight text-[#244b36] tabular-nums">
         {`${mealsLeft}/${mealPlanTotal} Meals Left`}
       </p>
       <div
@@ -24,10 +24,10 @@ export function MealPlanProgress({ mealsLeft, mealPlanTotal }: MealPlanProgressP
         aria-valuemax={mealPlanTotal}
         aria-valuenow={mealsLeft}
         aria-valuetext={`${mealsLeft} of ${mealPlanTotal} meals left`}
-        className="h-1.5 overflow-hidden rounded-full bg-muted"
+        className="h-2 overflow-hidden rounded-full bg-[#e8eee7]"
       >
         <div
-          className={cn('h-full rounded-full transition-all', isLowBalance ? 'bg-destructive' : 'bg-primary')}
+          className={cn('h-full rounded-full transition-all duration-300', isLowBalance ? 'bg-destructive' : 'bg-primary')}
           style={{ width: `${percentage}%` }}
         />
       </div>
