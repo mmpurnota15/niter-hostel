@@ -114,9 +114,9 @@ export default async function StudentMealsPage() {
     .reduce((sum, payment) => sum + payment.credits_remaining, 0)
 
   return (
-    <main className="min-h-dvh bg-background px-4 py-8">
+    <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-4xl space-y-6">
-        <header className="flex flex-wrap items-start justify-between gap-4">
+        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
           <div>
             <p className="text-sm text-muted-foreground">NITER Girls Hostel · Student Portal</p>
             <h1 className="mt-1 text-2xl font-semibold">My Meals</h1>
@@ -126,7 +126,7 @@ export default async function StudentMealsPage() {
         </header>
 
         <section className="grid gap-4 sm:grid-cols-2">
-          <article className="rounded-xl border bg-card p-5">
+          <article className="rounded-2xl border bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">Today's Lunch</p>
             <p className="mt-2 text-xl font-semibold">{lunchCollected ? 'Collected' : 'Not collected'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
@@ -146,7 +146,7 @@ export default async function StudentMealsPage() {
             <p className="mt-1 text-sm text-muted-foreground">Credits remaining from paid months, including eligible carry-forward credits.</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg bg-muted/50 p-4">
+            <div className="rounded-xl border border-border/70 bg-muted/40 p-4">
               <p className="text-sm text-muted-foreground">Available meal credits</p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">{availableCredits}</p>
             </div>
@@ -179,8 +179,8 @@ export default async function StudentMealsPage() {
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-xl border bg-card">
-          <div className="border-b p-4">
+        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <div className="border-b bg-muted/30 p-4">
             <h2 className="font-semibold">Recent meal history</h2>
             <p className="text-sm text-muted-foreground">The latest 60 recorded meal collections.</p>
           </div>
