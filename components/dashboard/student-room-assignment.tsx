@@ -19,25 +19,25 @@ export function StudentRoomAssignment({
   const availableRooms = rooms.filter((room) => room.available_beds > 0)
 
   return (
-    <div className="min-w-40 space-y-2">
+    <div className="min-w-40 space-y-2 rounded-xl">
       {!open ? (
         <button
           type="button"
           onClick={() => setOpen(true)}
           disabled={availableRooms.length === 0}
-          className="text-sm font-medium text-primary underline underline-offset-4 disabled:cursor-not-allowed disabled:text-muted-foreground"
+          className="inline-flex min-h-9 items-center rounded-lg border border-primary/20 bg-primary/5 px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground"
         >
           {availableRooms.length ? 'Assign room' : 'No beds available'}
         </button>
       ) : (
-        <form action={action} className="flex flex-wrap items-center gap-2">
+        <form action={action} className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 bg-muted/20 p-2">
           <input type="hidden" name="student_id" value={studentId} />
           <select
             name="room_id"
             required
             defaultValue=""
             aria-label="Choose room"
-            className="h-9 max-w-44 rounded-md border border-input bg-background px-2 text-sm"
+            className="h-10 max-w-44 rounded-lg border border-input bg-background px-3 text-sm shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="" disabled>Choose room</option>
             {availableRooms.map((room) => (
@@ -49,17 +49,17 @@ export function StudentRoomAssignment({
           <button
             type="submit"
             disabled={pending || availableRooms.length === 0}
-            className="h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground disabled:opacity-60"
+            className="h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
           >
             {pending ? 'Saving…' : 'Save'}
           </button>
-          <button type="button" onClick={() => setOpen(false)} className="text-xs text-muted-foreground underline">
+          <button type="button" onClick={() => setOpen(false)} className="rounded-md px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             Cancel
           </button>
         </form>
       )}
-      {state.error && <p role="alert" className="text-xs text-destructive">{state.error}</p>}
-      {state.success && <p role="status" className="text-xs text-green-700">{state.success}</p>}
+      {state.error && <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-2 text-xs text-destructive">{state.error}</p>}
+      {state.success && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">{state.success}</p>}
     </div>
   )
 }
