@@ -64,7 +64,7 @@ export default async function RoomsPage() {
                   <article key={room.room_id} className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
                       <div><h3 className="text-lg font-semibold">Room {room.room_number}</h3><p className="text-sm text-muted-foreground">{room.room_type} · ৳{Number(room.annual_rent).toLocaleString('en-BD')} / year</p></div>
-                      <span className={available === 0 ? 'rounded-full bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive' : 'rounded-full bg-green-600/10 px-3 py-1 text-xs font-medium text-green-700'}>{available === 0 ? 'Full' : 'Available'}</span>
+                      <span className={available <= 0 ? 'rounded-full bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive' : 'rounded-full bg-green-600/10 px-3 py-1 text-xs font-medium text-green-700'}>{available <= 0 ? 'Full' : 'Available'}</span>
                     </div>
                     <div className="flex items-center justify-between text-sm"><span className="text-muted-foreground">Occupancy</span><strong>{occupants.length} / {room.total_beds} beds</strong></div>
                     <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (occupants.length / room.total_beds) * 100)}%` }} /></div>
