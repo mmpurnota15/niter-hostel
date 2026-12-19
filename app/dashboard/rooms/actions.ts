@@ -44,7 +44,7 @@ export async function assignStudent(_state: RoomActionState, formData: FormData)
   const { data: student, error: studentError } = await supabase
     .from('students').select('student_id, room_id').eq('student_id', studentId).maybeSingle()
   if (studentError || !student) return { error: 'Student record not found.' }
-  if (student.room_id === roomId) return { error: 'This student is already assigned to that room.' }
+  if (student.room_id !== null) return { error: 'This student already has a room. Remove the current assignment before moving them.' }
 
   const { error } = await supabase.from('students').update({ room_id: roomId }).eq('student_id', studentId)
   if (error?.message.includes('ROOM_CAPACITY_REACHED')) return { error: 'That room is full. Choose another room.' }
