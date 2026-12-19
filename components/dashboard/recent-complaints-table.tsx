@@ -34,7 +34,7 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
   const inProgressCount = activeComplaints.filter((complaint) => complaint.status?.toLowerCase() === 'in progress').length
 
   return (
-    <Card id="recent-complaints" className="min-w-0 scroll-mt-24">
+    <Card id="recent-complaints" className="min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border-[#e0e8df] shadow-[0_8px_26px_rgba(24,55,39,.05)]">
       <CardHeader>
         <CardTitle>Complaint Overview</CardTitle>
         <CardDescription>Active issues need attention; resolved issues remain visible as history.</CardDescription>
@@ -68,11 +68,11 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
                   <TableCell className="min-w-64">
                     <form action={assignComplaint} className="flex items-center gap-2">
                       <input type="hidden" name="complaint_id" value={complaint.complaint_id} />
-                      <select name="staff_id" required defaultValue={complaint.assigned_staff_id?.toString() ?? ''} className="h-9 min-w-36 rounded-md border border-input bg-background px-2 text-xs">
+                      <select name="staff_id" required defaultValue={complaint.assigned_staff_id?.toString() ?? ''} className="h-9 min-w-36 rounded-xl border border-[#dfe8df] bg-white px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a88a]">
                         <option value="" disabled>Choose staff</option>
                         {staff.map((member) => <option key={member.staff_id} value={member.staff_id}>{member.staff_name} · {member.sector ?? member.role ?? 'Staff'}</option>)}
                       </select>
-                      <button disabled={staff.length === 0} className="h-9 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground disabled:opacity-50">{complaint.assigned_staff_id ? 'Update' : 'Assign'}</button>
+                      <button disabled={staff.length === 0} className="h-9 rounded-xl bg-[#245b3d] px-3 text-xs font-semibold text-white shadow-sm hover:bg-[#1b4930] disabled:opacity-50">{complaint.assigned_staff_id ? 'Update' : 'Assign'}</button>
                     </form>
                   </TableCell>
                 </TableRow>
