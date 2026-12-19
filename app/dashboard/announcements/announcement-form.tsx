@@ -19,14 +19,14 @@ export function AnnouncementForm({ announcement, compact = false }: { announceme
   const [state, formAction, pending] = useActionState(action, initialState)
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form action={formAction} className="space-y-5 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
       <div className="space-y-2">
         <label htmlFor={`announcement-title-${announcement?.announcement_id ?? 'new'}`} className="text-sm font-medium">Title</label>
-        <input id={`announcement-title-${announcement?.announcement_id ?? 'new'}`} name="title" required minLength={3} maxLength={150} defaultValue={announcement?.title ?? ''} placeholder="e.g. Monthly meal payment deadline" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm" />
+        <input id={`announcement-title-${announcement?.announcement_id ?? 'new'}`} name="title" required minLength={3} maxLength={150} defaultValue={announcement?.title ?? ''} placeholder="e.g. Monthly meal payment deadline" className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring" />
       </div>
       <div className="space-y-2">
         <label htmlFor={`announcement-content-${announcement?.announcement_id ?? 'new'}`} className="text-sm font-medium">Announcement details</label>
-        <textarea id={`announcement-content-${announcement?.announcement_id ?? 'new'}`} name="content" required minLength={5} maxLength={5000} rows={compact ? 4 : 5} defaultValue={announcement?.content ?? ''} placeholder="Write the notice clearly. Students will see this in their portal." className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm leading-6" />
+        <textarea id={`announcement-content-${announcement?.announcement_id ?? 'new'}`} name="content" required minLength={5} maxLength={5000} rows={compact ? 4 : 5} defaultValue={announcement?.content ?? ''} placeholder="Write the notice clearly. Students will see this in their portal." className="w-full rounded-xl border border-input bg-background px-3 py-3 text-sm leading-6 transition-colors focus-visible:ring-2 focus-visible:ring-ring" />
         <p className="text-xs text-muted-foreground">Maximum 5,000 characters.</p>
       </div>
       <div className="space-y-2">
