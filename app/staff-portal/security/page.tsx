@@ -26,7 +26,7 @@ export default async function SecurityPortalPage() {
   const [{ data: visitors, error: visitorError }, { data: incidents, error: incidentError }, { data: announcements, error: noticeError }] = await Promise.all([
     supabase.from('visitor_register').select('visitor_id, visitor_name, visitor_phone, purpose, visiting_student_name, visiting_student_university_id, room_number, notes, entry_at, exit_at').order('entry_at', { ascending: false }).limit(100),
     supabase.from('security_incident_reports').select('incident_id, category, title, description, location, related_person, incident_at, status, created_at').order('created_at', { ascending: false }).limit(50),
-    supabase.from('announcements').select('announcement_id, title, content, created_at, expires_at').eq('is_published', true).order('created_at', { ascending: false }),
+    supabase.from('announcements').select('announcement_id, title, content, created_at, expires_at').eq('is_published', true).or(`expires_at.is.null,expires_at.gte.${new Date().toISOString()}`).order('created_at', { ascending: false }),
   ])
   if (visitorError || incidentError || noticeError) throw new Error('Could not load Security Portal records.')
   const visitorRows = visitors ?? []
