@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { LogOut, Sparkles } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
+import { SignOutButton } from '@/components/auth/sign-out-button'
 
 import { ComplaintForm } from '@/components/student/complaint-form'
 import { AnnouncementList } from '@/components/student/announcement-list'
@@ -23,7 +24,7 @@ export function StudentPortal({ studentName, roomNo, announcements }: StudentPor
             <InitialsAvatar name={studentName} className="size-9 ring-2 ring-secondary" />
             <Link href="/student-portal" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex">Notices</Link>
             <Link href="/account-settings" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex">Account settings</Link>
-            <Link href="/login" className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'rounded-lg border-border bg-card')}><LogOut aria-hidden="true" className="size-4" /><span className="hidden sm:inline">Sign out</span></Link>
+            <div className="rounded-lg border border-border bg-card px-1"><SignOutButton /></div>
           </div>
         </div>
       </header>
