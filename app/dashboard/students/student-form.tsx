@@ -22,7 +22,7 @@ export function StudentForm() {
   const [state, action, pending] = useActionState(createStudent, initialState)
 
   return (
-    <form action={action} className="space-y-5 rounded-xl border border-border bg-card p-5">
+    <form action={action} className="space-y-5 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <div>
         <h2 className="text-lg font-semibold">Add a student</h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -39,13 +39,13 @@ export function StudentForm() {
               type={'type' in field ? field.type : 'text'}
               placeholder={field.placeholder}
               required={'required' in field ? field.required : false}
-              className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm font-normal transition-colors focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
         ))}
       </div>
 
-      <div className="space-y-3 rounded-lg border border-border bg-muted/30 p-4">
+      <div className="space-y-3 rounded-xl border border-border bg-muted/30 p-4">
         <label className="flex items-center gap-2 text-sm font-medium">
           <input type="checkbox" name="create_login_account" className="size-4 accent-primary" />
           Create login account now
