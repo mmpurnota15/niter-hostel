@@ -18,7 +18,7 @@ export default async function StaffPortalPage() {
     ? await supabase.from('staff').select('staff_id, staff_name, staff_code, sector, role').eq('staff_code', roleRecord.university_id).maybeSingle()
     : { data: null }
   const { data: complaints, error } = member
-    ? await supabase.from('complaints').select('complaint_id, issue_description, status, date_filed, students(full_name)').eq('assigned_staff_id', member.staff_id).order('date_filed', { ascending: false })
+    ? await supabase.from('complaints').select('complaint_id, student_id, issue_description, status, date_filed, students(full_name)').eq('assigned_staff_id', member.staff_id).order('date_filed', { ascending: false })
     : { data: [], error: null }
   if (error) throw new Error('Could not load assigned complaints.')
   const rows = complaints ?? []
@@ -58,7 +58,7 @@ export default async function StaffPortalPage() {
             const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
             return <article key={complaint.complaint_id} className="space-y-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
               <div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">Complaint #{complaint.complaint_id}</p><span className="rounded-full border border-border/60 bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">{complaint.status}</span></div>
-              <p className="text-sm text-muted-foreground">Submitted by {student?.full_name ?? 'Student'} · {complaint.date_filed ? new Date(complaint.date_filed).toLocaleString('en-BD') : '—'}</p>
+              <p className="text-sm text-muted-foreground">Submitted by {student?.full_name ?? `resident record #${complaint.student_id}`} · {complaint.date_filed ? new Date(complaint.date_filed).toLocaleString('en-BD') : '—'}</p>
               <p className="whitespace-pre-wrap text-sm leading-6">{complaint.issue_description}</p>
               {complaint.status?.toLowerCase() !== 'resolved' && <form action={updateAssignedComplaintStatus} className="flex flex-wrap gap-2 border-t border-border pt-4"><input type="hidden" name="complaint_id" value={complaint.complaint_id} /><button name="status" value="In Progress" className="h-9 rounded-lg border border-border bg-card px-3 text-sm font-medium transition hover:bg-secondary">Mark in progress</button><button name="status" value="Resolved" className="h-9 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90">Mark resolved</button></form>}
             </article>
