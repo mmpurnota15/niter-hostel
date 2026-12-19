@@ -74,7 +74,7 @@ export default async function StaffProfilePage({
           <span aria-hidden="true">←</span> Back to Dashboard
         </Link>
 
-        <header className="flex flex-wrap items-center gap-4 rounded-xl border bg-card p-5 sm:p-6">
+        <header className="flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
           <InitialsAvatar name={member.staff_name} />
           <div className="min-w-0 flex-1">
             <p className="text-sm text-muted-foreground">Staff profile</p>
@@ -88,7 +88,7 @@ export default async function StaffProfilePage({
         </header>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <article className="rounded-xl border bg-card p-4">
+          <article className="rounded-2xl border bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">Assigned complaints</p>
             <p className="mt-1 text-2xl font-semibold tabular-nums">{complaintRows.length}</p>
             <p className="mt-1 text-xs text-muted-foreground">Latest 20 assignments</p>
@@ -119,14 +119,14 @@ export default async function StaffProfilePage({
           </div>
         </section>
 
-        <section className="space-y-3 rounded-xl border bg-card p-5">
+        <section className="space-y-3 rounded-2xl border bg-card p-5 shadow-sm">
           <div><h2 className="font-semibold">Assigned complaint history</h2><p className="text-sm text-muted-foreground">Latest 20 complaints assigned to this staff member</p></div>
           {complaintRows.length === 0 ? <p className="text-sm text-muted-foreground">No complaints assigned to this staff member.</p> : (
             <div className="space-y-3">
               {complaintRows.map((complaint) => {
                 const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
                 return (
-                  <article key={complaint.complaint_id} className="rounded-lg border p-4">
+                  <article key={complaint.complaint_id} className="rounded-xl border p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="text-sm font-medium">Complaint #{complaint.complaint_id}</p>
                       <span className="rounded-full bg-muted px-2.5 py-1 text-xs">{complaint.status ?? 'Pending'}</span>
