@@ -14,14 +14,15 @@ function dateTime(value: string) {
 export default async function SecurityRecordsPage() {
   await requireRole('admin')
   const supabase = await createClient()
-  const [{ data: visitors, error: visitorError }, { data: incidents, error: incidentError }] = await Promise.all([
+  const [{ data: visitors, error: visitorError }, { data: incidents, error: incidentError }, { count: insideCount, error: insideError }] = await Promise.all([
     supabase.from('visitor_register').select('visitor_id, visitor_name, visitor_phone, purpose, visiting_student_name, visiting_student_university_id, room_number, entry_at, exit_at').order('entry_at', { ascending: false }).limit(250),
     supabase.from('security_incident_reports').select('incident_id, category, title, description, location, related_person, incident_at, status, resolution_notes, created_at').order('created_at', { ascending: false }),
+    supabase.from('visitor_register').select('visitor_id', { count: 'exact', head: true }).is('exit_at', null),
   ])
-  if (visitorError || incidentError) throw new Error('Could not load security records.')
+  if (visitorError || incidentError || insideError) throw new Error('Could not load security records.')
   const visitorRows = visitors ?? []
   const incidentRows = incidents ?? []
-  const inside = visitorRows.filter((row) => !row.exit_at).length
+  const inside = insideCount ?? 0
 
   return (
     <DashboardShell>
