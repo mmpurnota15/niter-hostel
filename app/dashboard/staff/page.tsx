@@ -38,7 +38,7 @@ export default async function StaffPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">Total staff</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total staff</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
           {counts.map((item) => <div key={item.name} className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">{item.name}</p><p className="mt-1 text-2xl font-semibold">{item.count}</p></div>)}
         </div>
 
@@ -49,7 +49,7 @@ export default async function StaffPage() {
           {rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">No staff members registered yet. Use the form above to add the first staff record.</div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-border bg-card">
+            <div className="overflow-x-auto rounded-2xl border border-border bg-card shadow-sm">
               <table className="w-full min-w-[760px] text-left text-sm">
                 <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
                   <tr><th className="px-4 py-3 font-medium">Staff member</th><th className="px-4 py-3 font-medium">Staff code</th><th className="px-4 py-3 font-medium">Job title</th><th className="px-4 py-3 font-medium">Sector</th><th className="px-4 py-3 font-medium">Phone</th><th className="px-4 py-3 font-medium">Monthly salary</th></tr>
