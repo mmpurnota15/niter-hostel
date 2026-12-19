@@ -28,7 +28,7 @@ export function CollapsibleSection({
           type="button"
           onClick={() => setOpen((current) => !current)}
           aria-expanded={open}
-          className="rounded-md border px-3 py-2 text-sm font-medium hover:bg-muted"
+          className="rounded-xl border border-[#d7e5da] bg-[#f5f9f5] px-4 py-2.5 text-sm font-semibold text-[#285b3e] shadow-sm transition-colors hover:bg-[#eaf3ec] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4e9a68]"
         >
           {open ? `Hide ${itemLabel}` : `View ${itemLabel} (${count})`}
         </button>
