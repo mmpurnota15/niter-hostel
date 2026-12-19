@@ -33,6 +33,8 @@ const navigationGroups: NavigationGroup[] = [
 type SidebarProps = { className?: string; onClose?: () => void }
 
 export function Sidebar({ className, onClose }: SidebarProps) {
+  const pathname = usePathname()
+
   return (
     <aside className={cn('flex h-full w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground', className)}>
       <div className="flex min-h-28 flex-col items-center justify-center gap-2 border-b border-sidebar-border px-5 py-5 text-center">
