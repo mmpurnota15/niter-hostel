@@ -81,7 +81,7 @@ export default async function MonthlyMealReportPage({
 
   return (
     <DashboardShell>
-      <div className="space-y-6">
+      <div className="space-y-7">
         <header>
           <p className="text-sm text-muted-foreground">NITER Girls Hostel · Warden</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">Monthly Meal Report</h1>
@@ -94,7 +94,7 @@ export default async function MonthlyMealReportPage({
           <Link href="/dashboard/payments" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted">Meal Payments</Link>
         </nav>
 
-        <section className="rounded-xl border bg-card p-4">
+        <section className="rounded-2xl border border-border/70 bg-card p-4">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="grid gap-1 text-sm font-medium">Report month
               <input type="month" name="month" max={currentMonth} defaultValue={selectedMonth} className="h-10 rounded-md border bg-background px-3 font-normal" />
@@ -117,8 +117,8 @@ export default async function MonthlyMealReportPage({
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Students without payment</p><p className="mt-1 text-2xl font-semibold tabular-nums">{unpaidStudents}</p><p className="mt-1 text-xs text-muted-foreground">No payment record found for this selected month.</p></div>
         </section>
 
-        <section className="overflow-hidden rounded-xl border bg-card">
-          <div className="border-b p-4">
+        <section className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+          <div className="border-b border-border/70 p-4">
             <h2 className="font-semibold">Student-wise meal summary</h2>
             <p className="text-sm text-muted-foreground">Collection counts and payment status for {monthLabel(selectedMonth)}. Remaining credits show the student's currently valid balance as of {today}.</p>
           </div>
@@ -126,10 +126,10 @@ export default async function MonthlyMealReportPage({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[850px] text-left text-sm">
                 <thead className="bg-muted/50 text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Student</th><th className="px-4 py-3 font-medium">Lunch</th><th className="px-4 py-3 font-medium">Dinner</th><th className="px-4 py-3 font-medium">Total meals</th><th className="px-4 py-3 font-medium">Payment</th><th className="px-4 py-3 font-medium">Current credits</th></tr></thead>
-                <tbody className="divide-y">
+                <tbody className="divide-y divide-border/70">
                   {studentRows.map((student) => {
                     const count = totals.get(student.student_id) ?? { lunch: 0, dinner: 0 }
-                    return <tr key={student.student_id}>
+                    return <tr key={student.student_id} className="transition-colors even:bg-muted/15 hover:bg-secondary/30">
                       <td className="px-4 py-3"><p className="font-medium">{student.full_name}</p><p className="text-xs text-muted-foreground">{student.university_id}</p></td>
                       <td className="px-4 py-3 tabular-nums">{count.lunch}</td>
                       <td className="px-4 py-3 tabular-nums">{count.dinner}</td>
