@@ -17,8 +17,10 @@ function readAnnouncement(formData: FormData) {
   let expires_at: string | null = null
   if (expiryDate) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(expiryDate)) return { error: 'Choose a valid expiry date.' } as const
+    const [year, month, day] = expiryDate.split('-').map(Number)
+    const calendarDate = new Date(Date.UTC(year, month - 1, day))
+    if (calendarDate.toISOString().slice(0, 10) !== expiryDate) return { error: 'Choose a valid expiry date.' } as const
     const parsed = new Date(`${expiryDate}T23:59:59+06:00`)
-    if (Number.isNaN(parsed.getTime())) return { error: 'Choose a valid expiry date.' } as const
     expires_at = parsed.toISOString()
   }
 
