@@ -109,7 +109,7 @@ export default async function MealSystemPage({
         </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p></div>
+          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Lunch collected</p><p className="mt-1 text-2xl font-semibold">{lunchCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Dinner collected</p><p className="mt-1 text-2xl font-semibold">{dinnerCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
         </section>
@@ -128,8 +128,8 @@ export default async function MealSystemPage({
           <p className="mt-3 text-xs text-muted-foreground">Collection records for {selectedDate}. Times are shown in Bangladesh time.</p>
         </section>
 
-        <section className="overflow-hidden rounded-xl border bg-card">
-          <div className="border-b p-4">
+        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <div className="border-b bg-muted/30 p-4">
             <h2 className="font-semibold">Daily collection roster</h2>
             <p className="text-sm text-muted-foreground">A student is marked collected only after Kitchen staff records that meal.</p>
           </div>
