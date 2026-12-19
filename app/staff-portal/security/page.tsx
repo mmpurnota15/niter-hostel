@@ -36,18 +36,18 @@ export default async function SecurityPortalPage() {
   return (
     <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-7">
-        <header className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+        <header className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
           <div><p className="text-sm text-muted-foreground">NITER Girls Hostel · Security Portal</p><h1 className="mt-1 text-2xl font-semibold">{member.staff_name}</h1><p className="text-sm text-muted-foreground">{member.role} · {member.staff_code}</p></div>
-          <div className="flex gap-2"><Link href="/account-settings" className="rounded-lg border px-3 py-2 text-sm">Account settings</Link><Link href="/staff-portal" className="rounded-lg border px-3 py-2 text-sm">Staff home</Link></div>
+          <div className="flex gap-2"><Link href="/account-settings" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Account settings</Link><Link href="/staff-portal" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Staff home</Link></div>
         </header>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Visitors currently inside</p><p className="mt-1 text-2xl font-semibold">{openVisitors}</p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Recent visitor records</p><p className="mt-1 text-2xl font-semibold">{visitorRows.length}</p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Incident reports</p><p className="mt-1 text-2xl font-semibold">{incidentRows.length}</p></div>
+          <div className="rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/70 to-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Visitors currently inside</p><p className="mt-1 text-2xl font-semibold">{openVisitors}</p></div>
+          <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Recent visitor records</p><p className="mt-1 text-2xl font-semibold">{visitorRows.length}</p></div>
+          <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Incident reports</p><p className="mt-1 text-2xl font-semibold">{incidentRows.length}</p></div>
         </div>
 
-        <section className="rounded-2xl border bg-card p-5 shadow-sm space-y-4">
+        <section className="space-y-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
           <div><h2 className="text-lg font-semibold">New visitor entry</h2><p className="text-sm text-muted-foreground">Entry time is recorded automatically. Keep the visitor's signature in the physical register.</p></div>
           <form action={addVisitor} className="grid gap-3 sm:grid-cols-2">
             <label className="grid gap-1 text-sm">Visitor name *<input name="visitor_name" required minLength={2} maxLength={120} className="h-10 rounded-lg border bg-background px-3" /></label>
@@ -74,7 +74,7 @@ export default async function SecurityPortalPage() {
           ))}
         </section>
 
-        <section className="rounded-xl border bg-card p-5 space-y-4">
+        <section className="space-y-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
           <div><h2 className="text-lg font-semibold">Submit incident report</h2><p className="text-sm text-muted-foreground">The Warden can review and update the report status.</p></div>
           <form action={submitIncidentReport} className="grid gap-3 sm:grid-cols-2">
             <label className="grid gap-1 text-sm">Category *<select name="category" required className="h-10 rounded-lg border bg-background px-3"><option value="">Select category</option>{['Suspicious Activity','Dispute or Disturbance','Property Damage','Safety Concern','Other'].map((item) => <option key={item}>{item}</option>)}</select></label>
