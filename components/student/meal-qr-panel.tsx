@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
 import { issueMealQrToken } from '@/app/student-portal/meals/actions'
 
@@ -19,26 +19,37 @@ export function MealQrPanel({
   const [token, setToken] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const requestInFlightRef = useRef(false)
 
   useEffect(() => {
     if (!activeMeal) return
 
     let cancelled = false
     const refreshToken = async () => {
+      if (requestInFlightRef.current) return
+      requestInFlightRef.current = true
       setLoading(true)
-      const result = await issueMealQrToken(activeMeal)
-      if (cancelled) return
-      if (result.error) {
-        setToken(null)
-        setError(result.error)
-        setActiveMeal(null)
-      } else {
-        setToken(result.token ?? null)
-        setError(null)
+      try {
+        const result = await issueMealQrToken(activeMeal)
+        if (cancelled) return
+        if (result.error) {
+          setToken(null)
+          setError(result.error)
+          setActiveMeal(null)
+        } else {
+          setToken(result.token ?? null)
+          setError(null)
+        }
+      } catch {
+        if (!cancelled) {
+          setToken(null)
+          setError('Could not refresh your meal QR. Please try again.')
+        }
+      } finally {
+        requestInFlightRef.current = false
+        if (!cancelled) setLoading(false)
       }
-      setLoading(false)
     }
-
     void refreshToken()
     const interval = window.setInterval(() => void refreshToken(), 30_000)
     return () => {
