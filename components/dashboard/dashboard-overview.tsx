@@ -65,7 +65,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
         </aside>
         <aside className="rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6">
           <SectionHeading icon={ShieldCheck} title="Quick Access" subtitle="Jump to everyday management tasks"/>
-          <div className="space-y-2"><Link href="/dashboard/rooms" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><BedDouble className="size-4"/> Manage rooms</span><ArrowRight className="size-4"/></Link><Link href="/dashboard/announcements" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><Bell className="size-4"/> Publish notice</span><ArrowRight className="size-4"/></Link></div>
+          <div className="space-y-2"><Link href="/dashboard/rooms" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><BedDouble className="size-4"/> Manage rooms</span><ArrowRight className="size-4"/></Link></div>
         </aside>
       </div>
 
