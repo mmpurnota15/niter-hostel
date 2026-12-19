@@ -90,16 +90,16 @@ export default async function MealPaymentsPage({
         </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Configured monthly fee</p><p className="mt-1 text-2xl font-semibold">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p></div>
+          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Configured monthly fee</p><p className="mt-1 text-2xl font-semibold">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Payments recorded</p><p className="mt-1 text-2xl font-semibold">{paymentRows.length}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Remaining credits in latest 100 payments</p><p className="mt-1 text-2xl font-semibold">{totalRemaining}</p></div>
         </section>
 
         <section className="grid gap-6 lg:grid-cols-2">
-          <form action={updateMealSettings} className="space-y-4 rounded-xl border bg-card p-5">
+          <form action={updateMealSettings} className="space-y-5 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
             <div><h2 className="font-semibold">Meal plan settings</h2><p className="mt-1 text-sm text-muted-foreground">The fee is not pre-filled because the hostel's actual amount still needs confirmation.</p></div>
             <label className="grid gap-1.5 text-sm font-medium">Full monthly fee (৳)
-              <input name="monthly_fee" type="number" min="0.01" step="0.01" required defaultValue={currentFee ?? ''} placeholder="Enter confirmed monthly fee" className="h-10 rounded-md border bg-background px-3 font-normal" />
+              <input name="monthly_fee" type="number" min="0.01" step="0.01" required defaultValue={currentFee ?? ''} placeholder="Enter confirmed monthly fee" className="h-11 rounded-xl border bg-background px-3 font-normal transition-colors focus-visible:ring-2 focus-visible:ring-ring" />
             </label>
             <label className="grid gap-1.5 text-sm font-medium">Carry-forward validity
               <select name="carry_forward_months" defaultValue={String(settings?.carry_forward_months ?? 1)} className="h-10 rounded-md border bg-background px-3 font-normal">
@@ -129,8 +129,8 @@ export default async function MealPaymentsPage({
           </form>
         </section>
 
-        <section className="overflow-hidden rounded-xl border bg-card">
-          <div className="border-b p-4"><h2 className="font-semibold">Payment history</h2><p className="text-sm text-muted-foreground">Latest 100 monthly payments, including remaining and expiry details.</p></div>
+        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+          <div className="border-b bg-muted/30 p-4"><h2 className="font-semibold">Payment history</h2><p className="text-sm text-muted-foreground">Latest 100 monthly payments, including remaining and expiry details.</p></div>
           {paymentRows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No meal payments recorded yet.</p> : <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
               <thead className="bg-muted/50 text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Student</th><th className="px-4 py-3 font-medium">Month covered</th><th className="px-4 py-3 font-medium">Amount</th><th className="px-4 py-3 font-medium">Credits</th><th className="px-4 py-3 font-medium">Remaining</th><th className="px-4 py-3 font-medium">Paid at</th><th className="px-4 py-3 font-medium">Expires</th></tr></thead>
