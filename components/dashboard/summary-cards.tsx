@@ -13,13 +13,13 @@ export function SummaryCards({ metrics }: { metrics: { totalStudents: number; to
   return (
     <section aria-label="Hostel totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map(({ label, value, icon: Icon, color, wash, href, note }) => (
-        <Link key={label} href={href} className="group relative block overflow-hidden rounded-2xl border border-[#e5e9e3] bg-white p-5 shadow-[0_4px_20px_rgba(24,55,39,.045)] transition-all hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(24,55,39,.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-          <div className="flex items-start justify-between">
+        <Link key={label} href={href} className="group relative block overflow-hidden rounded-[22px] border border-[#e5e9e3] bg-white p-5 shadow-[0_5px_22px_rgba(24,55,39,.055)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(24,55,39,.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <div className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundColor: color }} />\n          <div className="flex items-start justify-between pt-1">
             <div><p className="text-[13px] font-medium text-[#738078]">{label}</p><p className="mt-2 text-4xl font-bold tracking-tight text-[#183c2c] tabular-nums">{value}</p></div>
-            <span className="flex size-12 items-center justify-center rounded-2xl" style={{ backgroundColor: wash, color }}><Icon className="size-6" /></span>
+            <span className="flex size-12 items-center justify-center rounded-2xl shadow-sm transition-transform duration-200 group-hover:scale-105" style={{ backgroundColor: wash, color }}><Icon className="size-6" /></span>
           </div>
-          <div className="mt-5 flex items-center justify-between border-t border-[#f0f2ee] pt-3"><span className="text-xs text-[#7b877f]">{note}</span><ArrowUpRight className="size-4 text-[#8a978e] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div>
-          <span className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 transition-transform group-hover:scale-x-100" style={{ backgroundColor: color }} />
+          <div className="mt-5 flex items-center justify-between border-t border-[#f0f2ee] pt-3.5"><span className="text-xs text-[#7b877f]">{note}</span><ArrowUpRight className="size-4 text-[#8a978e] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div>
+          
         </Link>
       ))}
     </section>
