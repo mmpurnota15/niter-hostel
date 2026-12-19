@@ -5,10 +5,10 @@ type Stat = { label: string; value: number; icon: LucideIcon; color: string; was
 
 export function SummaryCards({ metrics }: { metrics: { totalStudents: number; totalRooms: number; totalStaff: number; totalComplaints: number } }) {
   const stats: Stat[] = [
-    { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#28664b', wash: '#e5f3e9', href: '#active-students', note: 'Resident directory' },
+    { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#28664b', wash: '#e5f3e9', href: '/dashboard/students', note: 'Resident directory' },
     { label: 'Hostel Rooms', value: metrics.totalRooms, icon: BedDouble, color: '#3267a5', wash: '#e8f0fc', href: '/dashboard/rooms', note: 'Room allocation' },
-    { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#8a5a20', wash: '#fff1d9', href: '#staff-directory', note: 'Team & sectors' },
-    { label: 'Active Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, color: '#a3423d', wash: '#ffebe7', href: '#recent-complaints', note: 'Needs attention' },
+    { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#8a5a20', wash: '#fff1d9', href: '/dashboard/staff', note: 'Team & sectors' },
+    { label: 'Active Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, color: '#a3423d', wash: '#ffebe7', href: '/dashboard/complaints', note: 'Needs attention' },
   ]
   return (
     <section aria-label="Hostel totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
