@@ -18,7 +18,7 @@ function AccountCard({ account }: { account: AccountRow }) {
   const [state, action, pending] = useActionState(createLoginAccount, initialState)
   const [resetState, resetAction, resetPending] = useActionState(resetLoginPassword, initialState)
   return (
-    <article className="rounded-xl border border-border bg-card p-4">
+    <article className="rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="font-semibold">{account.name}</p>
@@ -35,7 +35,7 @@ function AccountCard({ account }: { account: AccountRow }) {
           <input type="hidden" name="identifier" value={account.identifier} />
           <label className="block space-y-1.5 text-sm font-medium">
             <span>Set initial password</span>
-            <input name="password" type="password" minLength={8} autoComplete="new-password" required placeholder="At least 8 characters" className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal" />
+            <input name="password" type="password" minLength={8} autoComplete="new-password" required placeholder="At least 8 characters" className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm font-normal transition-colors focus-visible:ring-2 focus-visible:ring-ring" />
           </label>
           <p className="text-xs text-muted-foreground">Share this password privately with the account holder. They can sign in using this ID and password.</p>
           {state.error && <p role="alert" className="text-sm text-destructive">{state.error}</p>}
