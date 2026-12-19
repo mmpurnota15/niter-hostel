@@ -115,8 +115,8 @@ export default async function StudentMealsPage() {
 
   return (
     <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
-      <div className="mx-auto max-w-4xl space-y-6">
-        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+      <div className="mx-auto max-w-4xl space-y-7">
+        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
           <div>
             <p className="text-sm text-muted-foreground">NITER Girls Hostel · Student Portal</p>
             <h1 className="mt-1 text-2xl font-semibold">My Meals</h1>
@@ -131,7 +131,7 @@ export default async function StudentMealsPage() {
             <p className="mt-2 text-xl font-semibold">{lunchCollected ? 'Collected' : 'Not collected'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
           </article>
-          <article className="rounded-xl border bg-card p-5">
+          <article className="rounded-2xl border border-border/70 bg-card p-5">
             <p className="text-sm text-muted-foreground">Today's Dinner</p>
             <p className="mt-2 text-xl font-semibold">{dinnerCollected ? 'Collected' : 'Not collected'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
@@ -150,7 +150,7 @@ export default async function StudentMealsPage() {
               <p className="text-sm text-muted-foreground">Available meal credits</p>
               <p className="mt-1 text-3xl font-semibold tabular-nums">{availableCredits}</p>
             </div>
-            <div className="rounded-lg bg-muted/50 p-4">
+            <div className="rounded-xl border border-border/70 bg-muted/35 p-4">
               <p className="text-sm text-muted-foreground">This month's payment</p>
               <p className="mt-1 text-lg font-semibold">{currentMonthPaid ? 'Recorded' : 'Not recorded'}</p>
               <p className="mt-1 text-xs text-muted-foreground">{monthLabel(currentMonth)}</p>
@@ -161,7 +161,7 @@ export default async function StudentMealsPage() {
             {paymentRecords.length === 0 ? (
               <p className="mt-2 text-sm text-muted-foreground">No monthly payments have been recorded for your account yet.</p>
             ) : (
-              <div className="mt-2 divide-y rounded-lg border">
+              <div className="mt-3 divide-y divide-border/70 overflow-hidden rounded-xl border border-border/70">
                 {paymentRecords.map((payment) => (
                   <div key={payment.payment_id} className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm">
                     <div>
@@ -179,17 +179,17 @@ export default async function StudentMealsPage() {
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-          <div className="border-b bg-muted/30 p-4">
+        <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
+          <div className="border-b border-border/70 bg-muted/30 p-4">
             <h2 className="font-semibold">Recent meal history</h2>
             <p className="text-sm text-muted-foreground">The latest 60 recorded meal collections.</p>
           </div>
           {records.length === 0 ? (
             <p className="p-8 text-center text-sm text-muted-foreground">No meals have been recorded for your account yet.</p>
           ) : (
-            <div className="divide-y">
+            <div className="divide-y divide-border/70">
               {records.map((record) => (
-                <article key={record.collection_id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+                <article key={record.collection_id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 transition-colors hover:bg-secondary/25 sm:px-5">
                   <div>
                     <p className="font-medium">{record.meal_type}</p>
                     <p className="text-sm text-muted-foreground">{dateLabel(record.meal_date)}</p>
