@@ -17,7 +17,7 @@ export function LoginScreen() {
             priority
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-primary/85" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#123f34]/85 via-[#145342]/70 to-[#0b2b23]/90" />
           <div className="absolute inset-x-0 bottom-0 p-12 text-primary-foreground">
             <p className="text-xs font-medium tracking-widest uppercase opacity-80">
               {hostel.tagline}
@@ -30,12 +30,12 @@ export function LoginScreen() {
             </p>
           </div>
         </div>
-        <div className="min-w-0 bg-muted" />
+        <div className="min-w-0 bg-gradient-to-br from-[#e8efe7] via-[#f7f7f3] to-[#dce9df]" />
       </div>
 
       <section
         aria-labelledby="login-title"
-        className="relative w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl sm:p-8"
+        className="relative w-full max-w-md rounded-3xl border border-border/80 bg-card/95 p-6 shadow-2xl shadow-[#123f34]/15 backdrop-blur-sm sm:p-8"
       >
         <div className="flex flex-col items-center text-center">
           <HostelLogo className="size-12 [&_svg]:size-6" />
