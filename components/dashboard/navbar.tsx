@@ -11,7 +11,7 @@ type NavbarProps = {
 
 export function Navbar({ onOpenNav }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6">
+    <header className="sticky top-0 z-30 flex h-[72px] items-center gap-3 border-b border-[#e2e9e2] bg-[#fffefa]/90 px-4 shadow-[0_3px_14px_rgba(24,55,39,.035)] backdrop-blur-xl sm:px-6">
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={onOpenNav} aria-label="Open navigation">
         <Menu />
       </Button>
@@ -25,12 +25,12 @@ export function Navbar({ onOpenNav }: NavbarProps) {
           type="search"
           placeholder="Search students, rooms, visitors..."
           aria-label="Search students, rooms and visitors"
-          className="h-10 pl-9"
+          className="h-10 rounded-xl border-[#e2e9e2] bg-[#f7f9f6] pl-9 text-sm shadow-none placeholder:text-[#8b978e] focus-visible:bg-white"
         />
       </div>
 
       <div className="ml-auto flex items-center gap-2 sm:gap-4">
-        <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
+        <Button variant="ghost" size="icon" className="relative rounded-xl text-[#587361] hover:bg-[#edf4ee] hover:text-[#245b3d]" aria-label="Notifications">
           <Bell />
           <span
             aria-hidden="true"
@@ -38,11 +38,11 @@ export function Navbar({ onOpenNav }: NavbarProps) {
           />
         </Button>
 
-        <div className="flex items-center gap-3 border-l border-border pl-4">
+        <div className="flex items-center gap-3 border-l border-[#e2e9e2] pl-4">
           <InitialsAvatar name={warden.name} className="size-9" />
           <div className="sr-only leading-tight sm:not-sr-only">
-            <p className="text-sm font-medium">{warden.name}</p>
-            <p className="text-xs text-muted-foreground">{warden.role}</p>
+            <p className="text-sm font-semibold text-[#234333]">{warden.name}</p>
+            <p className="text-xs text-[#7b887f]">{warden.role}</p>
           </div>
         </div>
       </div>
