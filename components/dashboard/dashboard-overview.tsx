@@ -48,13 +48,27 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1.65fr)_minmax(290px,1fr)]">
         <section className="rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6">
           <div className="mb-6 flex items-start justify-between"><div><h2 className="text-base font-bold text-[#234333]">Accommodation Overview</h2><p className="mt-1 text-xs text-[#7b887f]">Room occupancy and available capacity</p></div><span className="rounded-xl bg-[#e8f3eb] p-2 text-[#2c6a4c]"><BedDouble className="size-5"/></span></div>
-          <div className="flex items-end justify-between gap-4"><div><p className="text-4xl font-bold tracking-tight text-[#245b3d]">{occupancy}<span className="text-xl">%</span></p><p className="mt-1 text-sm text-[#718078]">Occupancy rate</p></div><div className="text-right"><p className="text-sm font-semibold text-[#31523e]">{occupiedBeds} / {totalBeds}</p><p className="text-xs text-[#849087]">Beds occupied</p></div></div>
-          <div className="mt-5 h-3 overflow-hidden rounded-full bg-[#edf1ec]"><div className="h-full rounded-full bg-gradient-to-r from-[#4b9366] to-[#246344] transition-all" style={{width: occupancy + '%'}}/></div>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#738078]"><span className="flex items-center gap-2"><i className="size-2 rounded-full bg-[#34794f]"/> {occupiedBeds} occupied</span><span className="flex items-center gap-2"><i className="size-2 rounded-full bg-[#d8e5d9]"/> {availableBeds} available</span><span>{metrics.totalRooms} rooms in hostel</span></div>
+          <div className="mt-2 flex items-center gap-6">
+            <div className="relative grid size-32 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(#34794f ${occupancy}%, #e2ece3 ${occupancy}% 100%)` }}>
+              <div className="grid size-24 place-items-center rounded-full bg-white"><div className="text-center"><p className="text-2xl font-bold tracking-tight text-[#245b3d]">{occupancy}%</p><p className="text-[10px] text-[#718078]">Occupied</p></div></div>
+            </div>
+            <div className="min-w-0 space-y-3 text-sm">
+              <div><p className="font-bold text-[#31523e]">{occupiedBeds} / {totalBeds}</p><p className="text-xs text-[#849087]">Beds occupied</p></div>
+              <div className="flex items-center gap-2 text-xs text-[#738078]"><i className="size-2.5 rounded-full bg-[#34794f]"/> {occupiedBeds} occupied</div>
+              <div className="flex items-center gap-2 text-xs text-[#738078]"><i className="size-2.5 rounded-full bg-[#e2ece3]"/> {availableBeds} available</div>
+              <p className="text-xs text-[#849087]">{metrics.totalRooms} rooms in hostel</p>
+            </div>
+          </div>
         </section>
         <section className="rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6">
           <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold text-[#234333]">Complaint Overview</h2><p className="mt-1 text-xs text-[#7b887f]">Reported issues and resolution</p></div><span className="rounded-xl bg-[#fff0e7] p-2 text-[#a4512f]"><MessageSquareWarning className="size-5"/></span></div>
-          <div className="grid grid-cols-2 gap-3"><div className="rounded-xl bg-[#fff4e4] p-4"><p className="text-xs font-medium text-[#916322]">Open / active</p><p className="mt-2 text-3xl font-bold text-[#8a5b1c]">{unresolved}</p><p className="mt-1 text-[11px] text-[#a07b48]">Needs follow-up</p></div><div className="rounded-xl bg-[#eaf4ec] p-4"><p className="text-xs font-medium text-[#39704c]">Resolved</p><p className="mt-2 text-3xl font-bold text-[#2e6543]">{resolved}</p><p className="mt-1 text-[11px] text-[#6c9278]">Completed records</p></div></div>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between text-xs"><span className="font-medium text-[#916322]">Open / active</span><span className="font-bold tabular-nums text-[#8a5b1c]">{unresolved}</span></div>
+            <div className="h-3 overflow-hidden rounded-full bg-[#f2e8d8]"><div className="h-full rounded-full bg-[#d99a3c]" style={{ width: complaints.length ? `${(unresolved / complaints.length) * 100}%` : '0%' }}/></div>
+            <div className="flex items-center justify-between text-xs"><span className="font-medium text-[#39704c]">Resolved</span><span className="font-bold tabular-nums text-[#2e6543]">{resolved}</span></div>
+            <div className="h-3 overflow-hidden rounded-full bg-[#eaf1e9]"><div className="h-full rounded-full bg-[#5d9b70]" style={{ width: complaints.length ? `${(resolved / complaints.length) * 100}%` : '0%' }}/></div>
+            <p className="text-[11px] text-[#849087]">{complaints.length} total complaint records</p>
+          </div>
           <Link href="#recent-complaints" className="mt-4 flex items-center justify-between rounded-lg border border-[#e8eee8] px-3.5 py-3 text-xs font-semibold text-[#356747] transition-colors hover:bg-[#f4f8f4]">Review complaint records <ArrowRight className="size-4"/></Link>
         </section>
         <aside className="rounded-2xl border border-[#dce8de] bg-gradient-to-br from-[#f0f7f1] to-[#e8f2e9] p-5 sm:p-6">
