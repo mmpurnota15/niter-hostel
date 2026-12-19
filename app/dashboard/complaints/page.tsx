@@ -74,7 +74,7 @@ export default async function ComplaintsPage() {
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Total complaints</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
+          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total complaints</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Active complaints</p><p className="mt-1 text-2xl font-semibold">{activeRows.length}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Resolved · history</p><p className="mt-1 text-2xl font-semibold">{resolvedRows.length}</p></div>
         </div>
