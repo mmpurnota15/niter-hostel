@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { AnnouncementList } from '@/components/student/announcement-list'
+import { SignOutButton } from '@/components/auth/sign-out-button'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 import { addVisitor, markVisitorExit, submitIncidentReport } from './actions'
@@ -38,7 +39,7 @@ export default async function SecurityPortalPage() {
       <div className="mx-auto max-w-5xl space-y-7">
         <header className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
           <div><p className="text-sm text-muted-foreground">NITER Girls Hostel · Security Portal</p><h1 className="mt-1 text-2xl font-semibold">{member.staff_name}</h1><p className="text-sm text-muted-foreground">{member.role} · {member.staff_code}</p></div>
-          <div className="flex gap-2"><Link href="/account-settings" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Account settings</Link><Link href="/staff-portal" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Staff home</Link></div>
+          <div className="flex flex-wrap items-center gap-2"><Link href="/account-settings" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Account settings</Link><Link href="/staff-portal" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Staff home</Link><SignOutButton /></div>
         </header>
 
         <div className="grid gap-3 sm:grid-cols-3">
