@@ -39,7 +39,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar onOpenNav={() => setIsNavOpen(true)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 bg-[radial-gradient(ellipse_at_top_left,rgba(220,239,225,.24),transparent_42%)] p-4 sm:p-6 lg:p-8"><div className="mx-auto w-full max-w-[1600px]">{children}</div></main>
       </div>
     </div>
   )
