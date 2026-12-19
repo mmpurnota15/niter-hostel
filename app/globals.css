@@ -89,5 +89,24 @@
 
 @layer base {
   * { @apply border-border outline-ring/50; }
+  html { scroll-behavior: smooth; }
   body { @apply bg-background font-sans text-foreground; }
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--ring) 78%, white);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #c5e7d2;
+    color: #123f34;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
