@@ -8,14 +8,14 @@ const emptyState: RoomActionState = {}
 export function CreateRoomForm() {
   const [state, action, pending] = useActionState(createRoom, emptyState)
   return (
-    <form action={action} className="space-y-4 rounded-xl border border-border bg-card p-5">
+    <form action={action} className="space-y-4 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <div>
         <h2 className="text-lg font-semibold">Add a room</h2>
         <p className="mt-1 text-sm text-muted-foreground">Create a room and set its annual rent and bed capacity.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="space-y-1.5 text-sm font-medium">Room number
-          <input name="room_number" required placeholder="e.g. 201" className="h-10 w-full rounded-lg border border-input bg-background px-3 font-normal" />
+          <input name="room_number" required placeholder="e.g. 201" className="h-11 w-full rounded-xl border border-input bg-background px-3 font-normal transition-colors focus-visible:ring-2 focus-visible:ring-ring" />
         </label>
         <label className="space-y-1.5 text-sm font-medium">Room type
           <select name="room_type" required defaultValue="" className="h-10 w-full rounded-lg border border-input bg-background px-3 font-normal">
