@@ -34,7 +34,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
       </div>
 
       <section aria-label="Hostel banner" className="relative isolate min-h-[220px] overflow-hidden rounded-[26px] bg-[#123c2c] shadow-[0_14px_35px_rgba(19,60,43,.16)] sm:min-h-[250px]">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(140,190,145,.35),transparent_35%),linear-gradient(110deg,#123c2c_0%,#20563d_58%,#376e4d_100%)]"/>
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(https://niter.edu.bd/static/images/public/resources/niter.girls-hostel.4c8af37e8a35.webp?v=1796552321)" }} aria-hidden="true"/><div className="absolute inset-0 bg-gradient-to-r from-[#123c2c]/95 via-[#20563d]/80 to-[#20563d]/30" aria-hidden="true"/>
         <div className="absolute -right-14 -top-24 size-[360px] rounded-full border border-white/10"/><div className="absolute -right-2 -top-12 size-[260px] rounded-full border border-white/10"/><div className="absolute right-10 top-10 hidden rotate-6 text-white/[0.08] sm:block"><Building2 className="size-56"/></div>
         <div className="relative flex min-h-[220px] flex-col justify-center px-7 py-8 text-white sm:min-h-[250px] sm:px-10">
           <div className="mb-4 flex items-center gap-2"><span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#d6eadb]">NITER • Hostel Management</span><ShieldCheck className="size-4 text-[#c6e3ce]"/></div>
