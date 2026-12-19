@@ -34,20 +34,20 @@ export default async function SecurityPortalPage() {
   const openVisitors = visitorRows.filter((row) => !row.exit_at).length
 
   return (
-    <main className="min-h-dvh bg-background px-4 py-8">
+    <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-7">
-        <header className="flex flex-wrap items-start justify-between gap-3">
+        <header className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
           <div><p className="text-sm text-muted-foreground">NITER Girls Hostel · Security Portal</p><h1 className="mt-1 text-2xl font-semibold">{member.staff_name}</h1><p className="text-sm text-muted-foreground">{member.role} · {member.staff_code}</p></div>
           <div className="flex gap-2"><Link href="/account-settings" className="rounded-lg border px-3 py-2 text-sm">Account settings</Link><Link href="/staff-portal" className="rounded-lg border px-3 py-2 text-sm">Staff home</Link></div>
         </header>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Visitors currently inside</p><p className="mt-1 text-2xl font-semibold">{openVisitors}</p></div>
+          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Visitors currently inside</p><p className="mt-1 text-2xl font-semibold">{openVisitors}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Recent visitor records</p><p className="mt-1 text-2xl font-semibold">{visitorRows.length}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Incident reports</p><p className="mt-1 text-2xl font-semibold">{incidentRows.length}</p></div>
         </div>
 
-        <section className="rounded-xl border bg-card p-5 space-y-4">
+        <section className="rounded-2xl border bg-card p-5 shadow-sm space-y-4">
           <div><h2 className="text-lg font-semibold">New visitor entry</h2><p className="text-sm text-muted-foreground">Entry time is recorded automatically. Keep the visitor's signature in the physical register.</p></div>
           <form action={addVisitor} className="grid gap-3 sm:grid-cols-2">
             <label className="grid gap-1 text-sm">Visitor name *<input name="visitor_name" required minLength={2} maxLength={120} className="h-10 rounded-lg border bg-background px-3" /></label>
@@ -64,7 +64,7 @@ export default async function SecurityPortalPage() {
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold">Visitor register</h2><p className="text-sm text-muted-foreground">Latest 100 records. Use Mark Exit when a visitor leaves.</p></div>
           {visitorRows.length === 0 ? <div className="rounded-xl border border-dashed p-7 text-center text-sm text-muted-foreground">No visitor records yet.</div> : visitorRows.map((row) => (
-            <article key={row.visitor_id} className="space-y-3 rounded-xl border bg-card p-4">
+            <article key={row.visitor_id} className="space-y-3 rounded-2xl border bg-card p-4 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-2"><div><h3 className="font-semibold">{row.visitor_name}</h3><p className="text-sm text-muted-foreground">{row.visitor_phone || 'No phone recorded'} · {row.purpose}</p></div><span className="rounded-full bg-muted px-3 py-1 text-xs">{row.exit_at ? 'Exited' : 'Currently inside'}</span></div>
               <p className="text-sm">Visiting: {row.visiting_student_name}{row.visiting_student_university_id ? ` · ${row.visiting_student_university_id}` : ''}{row.room_number ? ` · Room ${row.room_number}` : ''}</p>
               <p className="text-xs text-muted-foreground">Entry: {dateTime(row.entry_at)}{row.exit_at ? ` · Exit: ${dateTime(row.exit_at)}` : ''}</p>
@@ -88,7 +88,7 @@ export default async function SecurityPortalPage() {
 
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold">Incident report history</h2><p className="text-sm text-muted-foreground">Reports are visible to Security staff and the Warden.</p></div>
-          {incidentRows.length === 0 ? <div className="rounded-xl border border-dashed p-7 text-center text-sm text-muted-foreground">No incidents reported.</div> : incidentRows.map((row) => <article key={row.incident_id} className="space-y-2 rounded-xl border bg-card p-4"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">#{row.incident_id} · {row.title}</h3><span className="rounded-full bg-muted px-3 py-1 text-xs">{row.status}</span></div><p className="text-xs text-muted-foreground">{row.category} · {row.location || 'Location not specified'} · {dateTime(row.incident_at)}</p><p className="whitespace-pre-wrap text-sm">{row.description}</p>{row.related_person && <p className="text-sm text-muted-foreground">Related person: {row.related_person}</p>}</article>)}
+          {incidentRows.length === 0 ? <div className="rounded-xl border border-dashed p-7 text-center text-sm text-muted-foreground">No incidents reported.</div> : incidentRows.map((row) => <article key={row.incident_id} className="space-y-2 rounded-2xl border bg-card p-4 shadow-sm"><div className="flex flex-wrap justify-between gap-2"><h3 className="font-semibold">#{row.incident_id} · {row.title}</h3><span className="rounded-full bg-muted px-3 py-1 text-xs">{row.status}</span></div><p className="text-xs text-muted-foreground">{row.category} · {row.location || 'Location not specified'} · {dateTime(row.incident_at)}</p><p className="whitespace-pre-wrap text-sm">{row.description}</p>{row.related_person && <p className="text-sm text-muted-foreground">Related person: {row.related_person}</p>}</article>)}
         </section>
 
         <section className="space-y-3"><h2 className="text-lg font-semibold">Hostel notices</h2><AnnouncementList announcements={announcements ?? []} /></section>
