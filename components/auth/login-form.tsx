@@ -120,7 +120,7 @@ export function LoginForm() {
       <div
         role="group"
         aria-label="Sign in as"
-        className="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1"
+        className="grid grid-cols-3 gap-1.5 rounded-xl border border-border/70 bg-muted/60 p-1.5"
       >
         {loginRoles.map((option) => {
           const isSelected = selectedRole.value === option.value
@@ -132,10 +132,10 @@ export function LoginForm() {
               aria-pressed={isSelected}
               onClick={() => setSelectedRole(option)}
               className={cn(
-                'h-9 rounded-md text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50',
+                'h-10 rounded-lg text-sm font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
                 isSelected
-                  ? 'bg-card text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
+                  ? 'bg-card text-primary shadow-sm ring-1 ring-border/60'
+                  : 'text-muted-foreground hover:bg-background/70 hover:text-foreground',
               )}
             >
               {option.label}
@@ -157,7 +157,7 @@ export function LoginForm() {
           required
           value={identifier}
           onChange={(event) => setIdentifier(event.target.value)}
-          className="h-11 px-3"
+          className="h-12 rounded-xl px-3 shadow-sm transition focus-visible:ring-2 focus-visible:ring-ring"
         />
       </div>
 
@@ -178,12 +178,12 @@ export function LoginForm() {
       </div>
 
       {errorMessage && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="rounded-xl border border-destructive/20 bg-destructive/5 px-3 py-2.5 text-sm text-destructive">
           {errorMessage}
         </p>
       )}
 
-      <Button type="submit" size="lg" disabled={isSubmitting} className="h-11 w-full text-sm">
+      <Button type="submit" size="lg" disabled={isSubmitting} className="h-12 w-full rounded-xl text-sm font-semibold shadow-md shadow-primary/15 transition hover:brightness-105">
         {isSubmitting ? 'Logging in...' : 'Login'}
       </Button>
     </form>
