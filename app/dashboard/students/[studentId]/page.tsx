@@ -121,7 +121,7 @@ export default async function StudentProfilePage({
           <span aria-hidden="true">←</span> Back to Student Management
         </Link>
 
-        <header className="flex flex-wrap items-center gap-4 rounded-xl border bg-card p-5 sm:p-6">
+        <header className="flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
           <InitialsAvatar name={student.full_name} />
           <div className="min-w-0 flex-1">
             <p className="text-sm text-muted-foreground">Student profile</p>
@@ -135,7 +135,7 @@ export default async function StudentProfilePage({
         </header>
 
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <article className="rounded-xl border bg-card p-4">
+          <article className="rounded-2xl border bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">Room</p>
             <p className="mt-1 text-2xl font-semibold">{room?.room_number ? `Room ${room.room_number}` : 'Not assigned'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{room?.room_type ?? 'Room allocation'}</p>
@@ -158,7 +158,7 @@ export default async function StudentProfilePage({
         </section>
 
         <section className="grid gap-6 lg:grid-cols-2">
-          <article className="space-y-4 rounded-xl border bg-card p-5">
+          <article className="space-y-4 rounded-2xl border bg-card p-5 shadow-sm">
             <div><h2 className="font-semibold">Personal information</h2><p className="text-sm text-muted-foreground">Student's registered details</p></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Detail label="Full name" value={student.full_name} />
@@ -189,7 +189,7 @@ export default async function StudentProfilePage({
           </article>
         </section>
 
-        <section className="space-y-3 rounded-xl border bg-card p-5">
+        <section className="space-y-3 rounded-2xl border bg-card p-5 shadow-sm">
           <div><h2 className="font-semibold">Meal payment history</h2><p className="text-sm text-muted-foreground">Latest 10 payment records</p></div>
           {paymentRows.length === 0 ? <p className="text-sm text-muted-foreground">No meal payments recorded.</p> : (
             <div className="overflow-x-auto">
@@ -230,7 +230,7 @@ export default async function StudentProfilePage({
             <div className="space-y-3">
               {complaintRows.map((complaint) => {
                 const assignedStaff = one(complaint.staff)
-                return <article key={complaint.complaint_id} className="rounded-lg border p-4">
+                return <article key={complaint.complaint_id} className="rounded-xl border p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-sm font-medium">Complaint #{complaint.complaint_id}</p>
                     <span className="rounded-full bg-muted px-2.5 py-1 text-xs">{complaint.status ?? 'Pending'}</span>
