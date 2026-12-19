@@ -25,15 +25,16 @@ export default async function SecurityPortalPage() {
     : { data: null }
   if (member?.sector !== 'Security') redirect('/staff-portal')
 
-  const [{ data: visitors, error: visitorError }, { data: incidents, error: incidentError }, { data: announcements, error: noticeError }] = await Promise.all([
+  const [{ data: visitors, error: visitorError }, { data: incidents, error: incidentError }, { data: announcements, error: noticeError }, { count: openVisitorCount, error: openVisitorError }] = await Promise.all([
     supabase.from('visitor_register').select('visitor_id, visitor_name, visitor_phone, purpose, visiting_student_name, visiting_student_university_id, room_number, notes, entry_at, exit_at').order('entry_at', { ascending: false }).limit(100),
     supabase.from('security_incident_reports').select('incident_id, category, title, description, location, related_person, incident_at, status, created_at').order('created_at', { ascending: false }).limit(50),
     supabase.from('announcements').select('announcement_id, title, content, created_at, expires_at').eq('is_published', true).or(`expires_at.is.null,expires_at.gte.${new Date().toISOString()}`).order('created_at', { ascending: false }),
+    supabase.from('visitor_register').select('visitor_id', { count: 'exact', head: true }).is('exit_at', null),
   ])
-  if (visitorError || incidentError || noticeError) throw new Error('Could not load Security Portal records.')
+  if (visitorError || incidentError || noticeError || openVisitorError) throw new Error('Could not load Security Portal records.')
   const visitorRows = visitors ?? []
   const incidentRows = incidents ?? []
-  const openVisitors = visitorRows.filter((row) => !row.exit_at).length
+  const openVisitors = openVisitorCount ?? 0
 
   return (
     <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
