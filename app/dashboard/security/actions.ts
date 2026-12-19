@@ -10,6 +10,7 @@ export async function updateIncidentStatus(formData: FormData) {
   const status = String(formData.get('status') ?? '')
   const resolutionNotes = String(formData.get('resolution_notes') ?? '').trim()
   if (!Number.isSafeInteger(incidentId) || incidentId < 1 || !['Submitted', 'Under Review', 'Resolved'].includes(status)) throw new Error('Invalid incident update.')
+  if (resolutionNotes.length > 2000) throw new Error('Warden notes must be 2,000 characters or fewer.')
   const supabase = await createClient()
   const { error } = await supabase.from('security_incident_reports').update({
     status,
