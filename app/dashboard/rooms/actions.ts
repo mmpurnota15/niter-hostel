@@ -10,10 +10,12 @@ export async function createRoom(_state: RoomActionState, formData: FormData): P
   await requireRole('admin')
   const room_number = String(formData.get('room_number') ?? '').trim()
   const room_type = String(formData.get('room_type') ?? '').trim()
+  const allowedRoomTypes = ['Single', 'Double', 'Triple', 'Shared']
   const annual_rent = Number(formData.get('annual_rent'))
   const total_beds = Number(formData.get('total_beds'))
 
-  if (!room_number || !room_type) return { error: 'Enter a room number and room type.' }
+  if (!room_number || !allowedRoomTypes.includes(room_type)) return { error: 'Enter a room number and choose a valid room type.' }
+  if (room_number.length > 30) return { error: 'Room number must be 30 characters or fewer.' }
   if (!Number.isFinite(annual_rent) || annual_rent < 0) return { error: 'Annual rent must be zero or more.' }
   if (!Number.isInteger(total_beds) || total_beds < 1 || total_beds > 20) return { error: 'Bed capacity must be between 1 and 20.' }
 
