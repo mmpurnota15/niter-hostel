@@ -23,7 +23,8 @@ export async function addVisitor(formData: FormData) {
   const studentId = String(formData.get('visiting_student_university_id') ?? '').trim()
   const roomNumber = String(formData.get('room_number') ?? '').trim()
   const notes = String(formData.get('notes') ?? '').trim()
-  if (visitorName.length < 2 || purpose.length < 3 || studentName.length < 2) throw new Error('Please complete the required visitor details.')
+  if (visitorName.length < 2 || visitorName.length > 120 || purpose.length < 3 || purpose.length > 250 || studentName.length < 2 || studentName.length > 120) throw new Error('Please complete the required visitor details.')
+  if (visitorPhone.length > 30 || studentId.length > 40 || roomNumber.length > 30 || notes.length > 1000) throw new Error('One or more visitor details are too long.')
   const { error } = await supabase.from('visitor_register').insert({
     visitor_name: visitorName,
     visitor_phone: visitorPhone || null,
