@@ -20,7 +20,7 @@ export default async function AccountSettingsPage() {
 
   const backHref = roleRecord.role === 'student' ? '/student-portal' : '/staff-portal'
   return (
-    <main className="min-h-dvh bg-background px-4 py-10">
+    <main className="min-h-dvh bg-background px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-lg space-y-6">
         <div className="space-y-2">
           <Link href={backHref} className="text-sm text-muted-foreground hover:underline">← Back to portal</Link>
