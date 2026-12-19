@@ -43,7 +43,7 @@ export default async function RoomsPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">Total rooms</p><p className="mt-1 text-2xl font-semibold">{roomRows.length}</p></div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total rooms</p><p className="mt-1 text-2xl font-semibold">{roomRows.length}</p></div>
           <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">Occupied beds</p><p className="mt-1 text-2xl font-semibold">{occupiedBeds}</p></div>
           <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">Available beds</p><p className="mt-1 text-2xl font-semibold">{Math.max(0, totalBeds - occupiedBeds)}</p></div>
         </div>
@@ -61,7 +61,7 @@ export default async function RoomsPage() {
                 const occupants = studentRows.filter((student) => student.room_id === room.room_id)
                 const available = room.total_beds - occupants.length
                 return (
-                  <article key={room.room_id} className="space-y-3 rounded-xl border border-border bg-card p-5">
+                  <article key={room.room_id} className="space-y-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
                     <div className="flex items-start justify-between gap-3">
                       <div><h3 className="text-lg font-semibold">Room {room.room_number}</h3><p className="text-sm text-muted-foreground">{room.room_type} · ৳{Number(room.annual_rent).toLocaleString('en-BD')} / year</p></div>
                       <span className={available === 0 ? 'rounded-full bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive' : 'rounded-full bg-green-600/10 px-3 py-1 text-xs font-medium text-green-700'}>{available === 0 ? 'Full' : 'Available'}</span>
