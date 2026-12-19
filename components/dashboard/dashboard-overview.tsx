@@ -83,9 +83,9 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
         </aside>
       </div>
 
-      <section id="active-students" className="scroll-mt-6 rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6"><SectionHeading icon={Users} title="Student Directory" subtitle="Resident details and room assignments"/><StudentsTable students={students} roomNumbers={roomNumbers} roomOptions={roomOptions}/></section>
-      <section id="staff-directory" className="scroll-mt-6 rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6"><SectionHeading icon={UserRoundCog} title="Staff Directory" subtitle="Hostel staff and assigned sectors"/><StaffTable staff={staff}/></section>
-      <section id="recent-complaints" className="scroll-mt-6 rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6"><SectionHeading icon={MessageSquareWarning} title="Recent Complaints" subtitle="Track reported issues and assign staff" tint="orange"/><RecentComplaintsTable complaints={complaints} staff={staff}/></section>
+      <section className="scroll-mt-6 rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6"><SectionHeading icon={Users} title="Student Directory" subtitle="Resident details and room assignments"/><StudentsTable students={students} roomNumbers={roomNumbers} roomOptions={roomOptions}/></section>
+      <section className="scroll-mt-6 rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6"><SectionHeading icon={UserRoundCog} title="Staff Directory" subtitle="Hostel staff and assigned sectors"/><StaffTable staff={staff}/></section>
+      <section className="scroll-mt-6 rounded-2xl border border-[#e5eae4] bg-white p-5 shadow-[0_4px_18px_rgba(24,55,39,.04)] sm:p-6"><SectionHeading icon={MessageSquareWarning} title="Recent Complaints" subtitle="Track reported issues and assign staff" tint="orange"/><RecentComplaintsTable complaints={complaints} staff={staff}/></section>
     </div>
   )
 }
