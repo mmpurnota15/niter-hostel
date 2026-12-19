@@ -22,7 +22,7 @@ function CardIcon({ icon: Icon }: { icon: LucideIcon }) {
 export function StudentStatusCards({ roomNo, rentStatus, mealHref }: StudentStatusCardsProps) {
   return (
     <section aria-label="Your status" className="grid gap-4 md:grid-cols-3">
-      <Card>
+      <Card className="border-border/70 bg-card shadow-sm transition-shadow hover:shadow-md">
         <CardContent className="flex h-full flex-col gap-4">
           <div className="flex items-start justify-between gap-4">
             <p className="text-sm font-medium text-muted-foreground">Room Number</p>
