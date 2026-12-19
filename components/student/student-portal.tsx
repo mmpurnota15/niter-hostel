@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { LogOut } from 'lucide-react'
+import { LogOut, Sparkles } from 'lucide-react'
 
 import { ComplaintForm } from '@/components/student/complaint-form'
 import { AnnouncementList } from '@/components/student/announcement-list'
@@ -16,22 +16,38 @@ export function StudentPortal({ studentName, roomNo, announcements }: StudentPor
   const firstName = studentName.split(' ')[0]
   return (
     <div className="min-h-dvh bg-background">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3"><HostelLogo /><div className="leading-tight"><p className="text-sm font-semibold">{hostel.name}</p><p className="text-xs text-muted-foreground">Student Portal</p></div></div>
-          <div className="flex items-center gap-3 border-l border-border pl-4">
-            <InitialsAvatar name={studentName} className="size-9" />
-            <Link href="/student-portal" className="text-xs text-muted-foreground hover:text-foreground">Notices</Link>
-            <Link href="/account-settings" className="text-xs text-muted-foreground hover:text-foreground">Account settings</Link>
-            <Link href="/login" className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'text-muted-foreground')}><LogOut aria-hidden="true" />Sign out</Link>
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-card/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex items-center gap-3"><HostelLogo /><div className="leading-tight"><p className="text-sm font-bold tracking-tight">{hostel.name}</p><p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Student Portal</p></div></div>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <InitialsAvatar name={studentName} className="size-9 ring-2 ring-secondary" />
+            <Link href="/student-portal" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex">Notices</Link>
+            <Link href="/account-settings" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex">Account settings</Link>
+            <Link href="/login" className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'rounded-lg border-border bg-card')}><LogOut aria-hidden="true" className="size-4" /><span className="hidden sm:inline">Sign out</span></Link>
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 pb-28 sm:px-6 lg:py-10">
-        <div className="space-y-1"><h1 className="text-2xl font-semibold tracking-tight text-balance">Welcome, {firstName}</h1><p className="text-sm text-muted-foreground">Your room, yearly rent and monthly meal plan at a glance.</p></div>
-        <StudentStatusCards roomNo={roomNo} rentStatus={null} mealHref="/student-portal/meals" />
-        <AnnouncementList announcements={announcements} />
-        <ComplaintForm />
+      <main className="mx-auto max-w-5xl space-y-7 px-4 py-7 pb-28 sm:px-6 lg:py-10">
+        <section className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#123f34] via-[#1c624c] to-[#327b5c] px-6 py-7 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-9">
+          <div className="absolute -right-12 -top-16 -z-10 size-64 rounded-full border-[36px] border-white/5" />
+          <div className="absolute -bottom-20 right-24 -z-10 size-48 rounded-full bg-emerald-200/10 blur-2xl" />
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-100"><Sparkles className="size-4" /> Resident dashboard</div>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back, {firstName}!</h1>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-50/85">Your hostel essentials, meal updates and announcements—all in one place.</p>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"><span className="size-1.5 rounded-full bg-emerald-300" /> Resident account active</div>
+        </section>
+        <section className="space-y-3">
+          <div><h2 className="text-lg font-semibold tracking-tight">Your hostel overview</h2><p className="text-sm text-muted-foreground">Room, rent and meal details at a glance.</p></div>
+          <StudentStatusCards roomNo={roomNo} rentStatus={null} mealHref="/student-portal/meals" />
+        </section>
+        <section className="space-y-3">
+          <div><h2 className="text-lg font-semibold tracking-tight">Hostel notices</h2><p className="text-sm text-muted-foreground">Updates and announcements from the hostel administration.</p></div>
+          <AnnouncementList announcements={announcements} />
+        </section>
+        <section className="space-y-3">
+          <div><h2 className="text-lg font-semibold tracking-tight">Need assistance?</h2><p className="text-sm text-muted-foreground">Submit a complaint so the hostel team can follow up.</p></div>
+          <ComplaintForm />
+        </section>
       </main>
     </div>
   )
