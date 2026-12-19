@@ -47,8 +47,9 @@ export async function markVisitorExit(formData: FormData) {
   const { user, supabase } = await requireSecurityStaff()
   const visitorId = Number(formData.get('visitor_id'))
   if (!Number.isSafeInteger(visitorId) || visitorId < 1) throw new Error('Invalid visitor record.')
+  const exitedAt = new Date().toISOString()
   const { error } = await supabase.from('visitor_register')
-    .update({ exit_at: new Date().toISOString(), updated_at: new Date().toISOString(), last_updated_by: user.id })
+    .update({ exit_at: exitedAt, updated_at: exitedAt, last_updated_by: user.id })
     .eq('visitor_id', visitorId)
     .is('exit_at', null)
   if (error) {
