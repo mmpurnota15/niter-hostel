@@ -46,13 +46,20 @@ export async function assignStudent(_state: RoomActionState, formData: FormData)
   if (studentError || !student) return { error: 'Student record not found.' }
   if (student.room_id !== null) return { error: 'This student already has a room. Remove the current assignment before moving them.' }
 
-  const { error } = await supabase.from('students').update({ room_id: roomId }).eq('student_id', studentId)
+  const { data: assignedStudent, error } = await supabase
+    .from('students')
+    .update({ room_id: roomId })
+    .eq('student_id', studentId)
+    .is('room_id', null)
+    .select('student_id')
+    .maybeSingle()
   if (error?.message.includes('ROOM_CAPACITY_REACHED')) return { error: 'That room is full. Choose another room.' }
   if (error?.message.includes('ROOM_NOT_FOUND')) return { error: 'That room no longer exists. Refresh and try again.' }
   if (error) {
     console.error('Room assignment failed:', error.message)
     return { error: 'Could not assign the student. Please try again.' }
   }
+  if (!assignedStudent) return { error: 'This student has already been assigned a room. Refresh the page to see the latest allocation.' }
 
   revalidatePath('/dashboard')
   revalidatePath('/dashboard/rooms')
