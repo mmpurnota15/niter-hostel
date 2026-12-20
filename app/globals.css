@@ -51,53 +51,56 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f7f3;
-  --foreground: #102d25;
-  --card: #fffefa;
-  --card-foreground: #102d25;
-  --popover: #fffefa;
-  --popover-foreground: #102d25;
-  --primary: #145342;
-  --primary-foreground: #f5fff9;
-  --secondary: #e6efe8;
-  --secondary-foreground: #163e31;
-  --muted: #edf1ed;
-  --muted-foreground: #61736a;
-  --accent: #dcefe3;
-  --accent-foreground: #164b37;
+  --background: #f5f7f9;
+  --foreground: #182638;
+  --card: #ffffff;
+  --card-foreground: #182638;
+  --popover: #ffffff;
+  --popover-foreground: #182638;
+  --primary: #176548;
+  --primary-foreground: #ffffff;
+  --secondary: #edf3f0;
+  --secondary-foreground: #244b3b;
+  --muted: #f0f3f5;
+  --muted-foreground: #687785;
+  --accent: #e5f1e9;
+  --accent-foreground: #17583e;
   --destructive: #b83e31;
-  --success: #32835b;
+  --success: #28784f;
   --success-foreground: #ffffff;
-  --border: #dce4dc;
-  --input: #dce4dc;
-  --ring: #3b8062;
-  --chart-1: #145342;
-  --chart-2: #70a989;
-  --chart-3: #e7b54d;
-  --chart-4: #b83e31;
-  --chart-5: #8b9b91;
-  --radius: 0.85rem;
-  --sidebar: #123f34;
-  --sidebar-foreground: #f2faf5;
-  --sidebar-primary: #bfe5ce;
-  --sidebar-primary-foreground: #123f34;
-  --sidebar-accent: #c5e7d2;
-  --sidebar-accent-foreground: #123f34;
-  --sidebar-border: #2b5b4d;
-  --sidebar-ring: #a7d6b9;
+  --border: #dfe5ea;
+  --input: #d5dde4;
+  --ring: #43866a;
+  --chart-1: #176548;
+  --chart-2: #6a9d7d;
+  --chart-3: #d9a044;
+  --chart-4: #bf6258;
+  --chart-5: #8392a0;
+  --radius: 0.7rem;
+  --sidebar: #18372e;
+  --sidebar-foreground: #f5f8f6;
+  --sidebar-primary: #d9eee1;
+  --sidebar-primary-foreground: #18372e;
+  --sidebar-accent: #d9eee1;
+  --sidebar-accent-foreground: #18372e;
+  --sidebar-border: #2d4c41;
+  --sidebar-ring: #a9cfb6;
 }
 
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
-  body { @apply bg-background font-sans text-foreground; }
+  body { @apply bg-background font-sans text-foreground antialiased; }
   :focus-visible {
     outline: 3px solid color-mix(in srgb, var(--ring) 78%, white);
     outline-offset: 3px;
   }
-  ::selection {
-    background: #c5e7d2;
-    color: #123f34;
+  ::selection { background: #d9eee1; color: #18372e; }
+}
+
+@layer components {
+  .portal-panel {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
   }
 }
 

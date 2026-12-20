@@ -39,8 +39,8 @@ export function Sidebar({ className, onClose }: SidebarProps) {
   const pathname = usePathname()
 
   return (
-    <aside className={cn('flex h-full w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground', className)}>
-      <div className="flex min-h-28 flex-col items-center justify-center gap-2 border-b border-sidebar-border px-5 py-5 text-center">
+    <aside className={cn('flex h-full w-[252px] shrink-0 flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground', className)}>
+      <div className="flex min-h-[104px] flex-col items-center justify-center gap-2 border-b border-sidebar-border px-5 py-5 text-center">
         <HostelLogo className="size-12 rounded-xl bg-white/10 text-white" />
         <div className="leading-tight">
           <p className="text-lg font-bold tracking-wide">NITER</p>
@@ -51,14 +51,14 @@ export function Sidebar({ className, onClose }: SidebarProps) {
       <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 pb-3">
         {navigationGroups.map(({ title, items }) => (
           <div key={title} className="mb-3">
-            <p className="px-3 pb-2 pt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{title}</p>
+            <p className="px-3 pb-2 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{title}</p>
             <div className="space-y-1">
               {items.map(({ label, href, icon: Icon }) => {
                 const current = href === '/dashboard' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
                 return (
                   <Link key={label} href={href} aria-current={current ? 'page' : undefined}
-                    className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150',
-                      current ? 'bg-[#c5e7d2] text-[#123f34] shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
+                    className={cn('flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150',
+                      current ? 'bg-[#d9eee1] text-[#18372e] font-semibold' : 'text-white/75 hover:bg-white/[0.07] hover:text-white')}>
                     <Icon aria-hidden="true" className="size-[18px] shrink-0" />{label}
                   </Link>
                 )
