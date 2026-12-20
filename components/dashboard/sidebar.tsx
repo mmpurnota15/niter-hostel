@@ -56,12 +56,13 @@ export function Sidebar({ className, onClose }: SidebarProps) {
               {items.map(({ label, href, icon: Icon }) => {
                 const current = href === '/dashboard' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
                 return (
-                <Link key={label} href={href} aria-current={current ? 'page' : undefined}
-                  className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150',
-                    current ? 'bg-[#c5e7d2] text-[#123f34] shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
-                  <Icon aria-hidden="true" className="size-[18px] shrink-0" />{label}
-                </Link>
-              ))}
+                  <Link key={label} href={href} aria-current={current ? 'page' : undefined}
+                    className={cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-150',
+                      current ? 'bg-[#c5e7d2] text-[#123f34] shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white')}>
+                    <Icon aria-hidden="true" className="size-[18px] shrink-0" />{label}
+                  </Link>
+                )
+              })}
             </div>
           </div>
         ))}
