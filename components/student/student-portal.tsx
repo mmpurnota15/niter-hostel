@@ -29,13 +29,13 @@ export function StudentPortal({ studentName, roomNo, announcements }: StudentPor
         </div>
       </header>
       <main className="mx-auto max-w-5xl space-y-7 px-4 py-7 pb-28 sm:px-6 lg:py-10">
-        <section className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#123f34] via-[#1c624c] to-[#327b5c] px-6 py-7 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-9">
-          <div className="absolute -right-12 -top-16 -z-10 size-64 rounded-full border-[36px] border-white/5" />
-          <div className="absolute -bottom-20 right-24 -z-10 size-48 rounded-full bg-emerald-200/10 blur-2xl" />
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-100"><Sparkles className="size-4" /> Resident dashboard</div>
+        <section className="relative isolate overflow-hidden rounded-2xl bg-[#18372e] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+          
+          
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#cfe5d6]"><Sparkles className="size-4" /> Resident dashboard</div>
           <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back, {firstName}!</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-50/85">Your hostel essentials, meal updates and announcements—all in one place.</p>
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white"><span className="size-1.5 rounded-full bg-emerald-300" /> Resident account active</div>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75">Your hostel essentials, meal updates and announcements—all in one place.</p>
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5 text-xs font-medium text-white"><span className="size-1.5 rounded-full bg-emerald-300" /> Resident account active</div>
         </section>
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold tracking-tight">Your hostel overview</h2><p className="text-sm text-muted-foreground">Room, rent and meal details at a glance.</p></div>
