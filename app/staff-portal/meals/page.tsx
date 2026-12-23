@@ -85,7 +85,7 @@ export default async function MealCollectionPage({
           </div>
         </section>
 
-        {params.saved === '1' && <p role="status" className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-800">Meal collection recorded successfully.</p>}
+        {params.saved === '1' && <p role="status" className="rounded-lg border border-blue-300 bg-blue-50 p-3 text-sm text-blue-800">Meal collection recorded successfully.</p>}
         {params.error && messages[params.error] && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{messages[params.error]}</p>}
 
         <MealQrScanner />
@@ -100,10 +100,10 @@ export default async function MealCollectionPage({
                   <p className="text-sm text-muted-foreground">{student.university_id} · Room {student.room_number ?? 'Not assigned'}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {student.lunch_collected ? <span className="rounded-md bg-emerald-100 px-3 py-2 text-xs font-medium text-emerald-800">Lunch recorded</span> : <form action={recordMealCollection}><input type="hidden" name="student_id" value={student.student_id} /><input type="hidden" name="meal_date" value={selectedDate} /><button name="meal_type" value="Lunch" className="h-9 rounded-md border px-3 text-sm hover:bg-muted">Mark Lunch</button></form>}
+                  {student.lunch_collected ? <span className="rounded-md bg-blue-100 px-3 py-2 text-xs font-medium text-blue-800">Lunch recorded</span> : <form action={recordMealCollection}><input type="hidden" name="student_id" value={student.student_id} /><input type="hidden" name="meal_date" value={selectedDate} /><button name="meal_type" value="Lunch" className="h-9 rounded-md border px-3 text-sm hover:bg-muted">Mark Lunch</button></form>}
                 </div>
                 <div className="flex items-center gap-2">
-                  {student.dinner_collected ? <span className="rounded-md bg-emerald-100 px-3 py-2 text-xs font-medium text-emerald-800">Dinner recorded</span> : <form action={recordMealCollection}><input type="hidden" name="student_id" value={student.student_id} /><input type="hidden" name="meal_date" value={selectedDate} /><button name="meal_type" value="Dinner" className="h-9 rounded-md border px-3 text-sm hover:bg-muted">Mark Dinner</button></form>}
+                  {student.dinner_collected ? <span className="rounded-md bg-blue-100 px-3 py-2 text-xs font-medium text-blue-800">Dinner recorded</span> : <form action={recordMealCollection}><input type="hidden" name="student_id" value={student.student_id} /><input type="hidden" name="meal_date" value={selectedDate} /><button name="meal_type" value="Dinner" className="h-9 rounded-md border px-3 text-sm hover:bg-muted">Mark Dinner</button></form>}
                 </div>
               </article>
             ))}
