@@ -57,7 +57,7 @@
   --card-foreground: #182638;
   --popover: #ffffff;
   --popover-foreground: #182638;
-  --primary: #176548;
+  --primary: #0E6B48;
   --primary-foreground: #ffffff;
   --secondary: #edf3f0;
   --secondary-foreground: #244b3b;
@@ -71,18 +71,18 @@
   --border: #dfe5ea;
   --input: #d5dde4;
   --ring: #43866a;
-  --chart-1: #176548;
+  --chart-1: #0E6B48;
   --chart-2: #6a9d7d;
   --chart-3: #d9a044;
   --chart-4: #bf6258;
   --chart-5: #8392a0;
   --radius: 0.7rem;
-  --sidebar: #18372e;
+  --sidebar: #12382D;
   --sidebar-foreground: #f5f8f6;
   --sidebar-primary: #d9eee1;
-  --sidebar-primary-foreground: #18372e;
+  --sidebar-primary-foreground: #12382D;
   --sidebar-accent: #d9eee1;
-  --sidebar-accent-foreground: #18372e;
+  --sidebar-accent-foreground: #12382D;
   --sidebar-border: #2d4c41;
   --sidebar-ring: #a9cfb6;
 }
@@ -95,7 +95,7 @@
     outline: 3px solid color-mix(in srgb, var(--ring) 78%, white);
     outline-offset: 3px;
   }
-  ::selection { background: #d9eee1; color: #18372e; }
+  ::selection { background: #d9eee1; color: #12382D; }
 }
 
 @layer components {
