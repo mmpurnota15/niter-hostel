@@ -112,9 +112,9 @@ export function MealQrScanner() {
   }, [])
 
   return (
-    <section className="space-y-5 rounded-2xl border border-[#dfe8df] bg-white p-5 shadow-[0_8px_28px_rgba(24,55,39,.06)] sm:p-6">
+    <section className="space-y-5 rounded-2xl border border-[#dfe6ed] bg-white p-5 shadow-sm sm:p-6">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight text-[#183c2c]">Quick QR Meal Scanner</h2>
+        <h2 className="text-lg font-semibold tracking-tight text-[#173b5d]">Quick QR Meal Scanner</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Choose the current meal session once. Then scan students one after another; successful scans are recorded automatically.
         </p>
@@ -124,9 +124,9 @@ export function MealQrScanner() {
         <button type="button" onClick={() => { stopCamera(); setMealType('Lunch'); setMessage(null) }} aria-pressed={mealType === 'Lunch'} className={`rounded-lg px-4 py-2 text-sm font-medium ${mealType === 'Lunch' ? 'bg-primary text-primary-foreground' : 'border hover:bg-muted'}`}>Lunch session</button>
         <button type="button" onClick={() => { stopCamera(); setMealType('Dinner'); setMessage(null) }} aria-pressed={mealType === 'Dinner'} className={`rounded-lg px-4 py-2 text-sm font-medium ${mealType === 'Dinner' ? 'bg-primary text-primary-foreground' : 'border hover:bg-muted'}`}>Dinner session</button>
         {!scanning ? (
-          <button type="button" onClick={startCamera} className="rounded-xl bg-[#245b3d] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1b4930]">Start camera</button>
+          <button type="button" onClick={startCamera} className="rounded-xl bg-[#1b4c73] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#153d5d]">Start camera</button>
         ) : (
-          <button type="button" onClick={stopCamera} className="rounded-xl border border-[#dfe8df] bg-white px-4 py-2.5 text-sm font-semibold text-[#53665a] hover:bg-[#f3f7f2]">Stop camera</button>
+          <button type="button" onClick={stopCamera} className="rounded-xl border border-[#dfe6ed] bg-white px-4 py-2.5 text-sm font-semibold text-[#53665a] hover:bg-[#f3f7f2]">Stop camera</button>
         )}
       </div>
 
@@ -136,14 +136,14 @@ export function MealQrScanner() {
           {!scanning && <div className="flex aspect-video items-center justify-center bg-muted text-center text-sm text-muted-foreground">Camera is off. Select the meal session and start scanning.</div>}
         </div>
         <div className="space-y-3">
-          <div className="rounded-xl border border-[#dfe8df] bg-[#f8faf7] p-4">
+          <div className="rounded-xl border border-[#dfe6ed] bg-[#f6f8fa] p-4">
             <p className="text-sm font-medium">Scanner status</p>
             <p className="mt-1 text-sm text-muted-foreground">{scanning ? `Ready to scan ${mealType.toLowerCase()} tokens.` : 'Camera is not running.'}</p>
           </div>
           <form onSubmit={(event) => { event.preventDefault(); void submitToken(manualToken) }} className="space-y-2">
             <label htmlFor="manual-meal-token" className="text-sm font-medium">Manual token fallback</label>
-            <input id="manual-meal-token" value={manualToken} onChange={(event) => setManualToken(event.target.value)} placeholder="Paste 64-character token" autoComplete="off" className="h-11 w-full rounded-xl border border-[#dfe8df] bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a88a]" />
-            <button type="submit" disabled={!manualToken.trim() || redeeming} className="h-11 w-full rounded-xl border border-[#dfe8df] bg-white px-3 text-sm font-semibold text-[#245b3d] hover:bg-[#f3f7f2] disabled:opacity-50">{redeeming ? 'Redeeming…' : 'Redeem token'}</button>
+            <input id="manual-meal-token" value={manualToken} onChange={(event) => setManualToken(event.target.value)} placeholder="Paste 64-character token" autoComplete="off" className="h-11 w-full rounded-xl border border-[#dfe6ed] bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a88a]" />
+            <button type="submit" disabled={!manualToken.trim() || redeeming} className="h-11 w-full rounded-xl border border-[#dfe6ed] bg-white px-3 text-sm font-semibold text-[#245b3d] hover:bg-[#f3f7f2] disabled:opacity-50">{redeeming ? 'Redeeming…' : 'Redeem token'}</button>
           </form>
           {!cameraSupported && <p className="text-xs text-muted-foreground">Camera scanning needs a supported browser and camera permission. The page is served over HTTPS.</p>}
         </div>
