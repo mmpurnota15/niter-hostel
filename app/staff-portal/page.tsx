@@ -39,21 +39,21 @@ export default async function StaffPortalPage() {
   return (
     <main className="min-h-dvh bg-background px-4 py-7 sm:px-6 lg:py-10">
       <div className="mx-auto max-w-5xl space-y-7">
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#dfe6ed] bg-white px-5 py-4 shadow-sm sm:px-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-6">
           <div className="flex items-center gap-3"><HostelLogo /><div><p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">NITER Girls Hostel</p><p className="mt-1 text-sm font-bold">Staff Portal</p></div></div>
           <div className="flex items-center gap-2"><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><Settings className="size-4" /> Account settings</Link>{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><UtensilsCrossed className="size-4" /> Meal Collection</Link>}{member?.sector === 'Security' && <Link href="/staff-portal/security" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><ShieldCheck className="size-4" /> Security Portal</Link>}<div className="w-28"><SignOutButton /></div></div>
         </header>
-        <section className="relative isolate overflow-hidden rounded-2xl bg-[#173b5d] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+        <section className="relative isolate overflow-hidden rounded-2xl bg-[#18372e] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
           
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d8e7f2]">Staff workspace · {member?.sector ?? 'General'}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#cfe5d6]">Staff workspace · {member?.sector ?? 'General'}</p>
           <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome, {member?.staff_name ?? 'Staff member'}</h1>
           <p className="mt-2 text-sm leading-6 text-white/75">{member ? `${member.role} · ${member.sector ?? 'General'} · Staff ID ${member.staff_code}` : 'Your staff login is not linked to a staff record yet.'}</p>
         </section>
         <section className="grid gap-3 sm:grid-cols-2">
-          <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-[#dfe6ed] bg-white p-5 shadow-sm transition hover:border-[#bdcbd8] hover:shadow-md">
-            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#e8f0f6] text-[#1b4c73]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
+          <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
+            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#e5f1e9] text-[#176548]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
           </Link>
-          <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-[#dfe6ed] bg-white p-5 shadow-sm transition hover:border-[#bdcbd8] hover:shadow-md">
+          <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
             <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#edf2f8] text-[#486a91]"><ArrowRight className="size-5" /></span><div><p className="font-semibold">Hostel notices</p><p className="text-sm text-muted-foreground">See administration updates</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
           </Link>
         </section>
@@ -65,7 +65,7 @@ export default async function StaffPortalPage() {
           <div><h2 className="text-lg font-semibold tracking-tight">Assigned complaints</h2><p className="text-sm text-muted-foreground">Review reported issues and update their progress.</p></div>
           {rows.length === 0 ? <div className="rounded-xl border border-dashed border-border bg-card/70 p-10 text-center"><p className="font-medium">All clear for now</p><p className="mt-1 text-sm text-muted-foreground">No complaints are assigned to you right now.</p></div> : rows.map((complaint) => {
             const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
-            return <article key={complaint.complaint_id} className="space-y-3 rounded-xl border border-[#dfe6ed] bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+            return <article key={complaint.complaint_id} className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
               <div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">Complaint #{complaint.complaint_id}</p><span className="rounded-full border border-border/60 bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">{complaint.status}</span></div>
               <p className="text-sm text-muted-foreground">Submitted by {student?.full_name ?? `resident record #${complaint.student_id}`} · {complaint.date_filed ? new Date(complaint.date_filed).toLocaleString('en-BD') : '—'}</p>
               <p className="whitespace-pre-wrap text-sm leading-6">{complaint.issue_description}</p>
