@@ -28,14 +28,14 @@ export function StudentPortal({ studentName, roomNo, announcements }: StudentPor
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl space-y-7 px-4 py-7 pb-28 sm:px-6 lg:py-10">
-        <section className="relative isolate overflow-hidden rounded-2xl bg-[#173B5E] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+      <main className="mx-auto max-w-5xl space-y-8 px-4 py-8 pb-28 sm:px-6 lg:py-10">
+        <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#102B46] via-[#173B5E] to-[#245B86] px-6 py-8 text-white shadow-lg shadow-[#173B5E]/10 sm:px-9 sm:py-10">
           
           
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D8E8F5]"><Sparkles className="size-4" /> Resident dashboard</div>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back, {firstName}!</h1>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-[34px]">Welcome back, {firstName}!</h1>
           <p className="mt-2 max-w-xl text-sm leading-6 text-white/75">Your room information, meal balance, collection status and hostel notices—all in one place.</p>
-          <div className="mt-5 flex flex-wrap gap-2"><Link href="/student-portal/meals" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#173B5E] transition hover:bg-[#e8f2eb]"><UtensilsCrossed className="size-4" /> View meal balance <span aria-hidden="true">→</span></Link><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.14]"><Settings className="size-4" /> Account settings</Link></div>
+          <div className="mt-5 flex flex-wrap gap-2"><Link href="/student-portal/meals" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#173B5E] transition hover:bg-[#edf4fa]"><UtensilsCrossed className="size-4" /> View meal balance <span aria-hidden="true">→</span></Link><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.14]"><Settings className="size-4" /> Account settings</Link></div>
         </section>
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold tracking-tight">Your hostel overview</h2><p className="text-sm text-muted-foreground">Room, rent and meal details at a glance.</p></div>
