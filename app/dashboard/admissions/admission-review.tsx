@@ -104,6 +104,13 @@ function ApplicationCard({ application }: { application: Application }) {
                     <p className="text-xs text-muted-foreground">{formatDate(submission.submitted_at)}</p>
                   </div>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <Detail label="Name" value={submission.submission_data.full_name} />
+                    <Detail label="Email" value={submission.submission_data.email} />
+                    <Detail label="Phone" value={submission.submission_data.phone} />
+                    <Detail label="Department" value={submission.submission_data.department} />
+                    <Detail label="Batch / session" value={submission.submission_data.batch} />
+                    <Detail label="Guardian" value={submission.submission_data.guardian_name} />
+                    <Detail label="Guardian phone" value={submission.submission_data.guardian_phone} />
                     <Detail label="Date of birth" value={submission.submission_data.date_of_birth} />
                     <Detail label="Present address" value={submission.submission_data.present_address} />
                     <Detail label="Emergency contact" value={submission.submission_data.emergency_contact} />
@@ -143,6 +150,7 @@ function ApplicationCard({ application }: { application: Application }) {
               </label>
               {state.error && <p role="alert" className="text-xs text-destructive">{state.error}</p>}
               {state.success && <p role="status" className="text-xs text-emerald-700">{state.success}</p>}
+              <button name="decision" value="in_review" type="submit" disabled={pending} className="h-10 w-full rounded-lg border border-input px-4 text-sm font-medium disabled:opacity-60">Mark as in review</button>
               <button name="decision" value="approve" type="submit" disabled={pending} className="h-10 w-full rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-60">
                 {pending ? 'Saving decision...' : 'Approve & create student record'}
               </button>
