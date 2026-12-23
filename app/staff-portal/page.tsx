@@ -53,7 +53,7 @@ export default async function StaffPortalPage() {
           <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-all hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-[0_12px_28px_rgba(23,59,94,.09)]">
             <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#E8F0F7] text-[#245B86]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
           </Link>
-          <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
+          <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-all hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-[0_12px_28px_rgba(23,59,94,.09)]">
             <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#edf2f8] text-[#486a91]"><ArrowRight className="size-5" /></span><div><p className="font-semibold">Hostel notices</p><p className="text-sm text-muted-foreground">See administration updates</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
           </Link>
         </section>
@@ -63,9 +63,9 @@ export default async function StaffPortalPage() {
         </section>
         <section id="assigned-complaints" className="scroll-mt-24 space-y-3">
           <div><h2 className="text-lg font-semibold tracking-tight">Assigned complaints</h2><p className="text-sm text-muted-foreground">Review reported issues and update their progress.</p></div>
-          {rows.length === 0 ? <div className="rounded-xl border border-dashed border-border bg-card/70 p-10 text-center"><p className="font-medium">All clear for now</p><p className="mt-1 text-sm text-muted-foreground">No complaints are assigned to you right now.</p></div> : rows.map((complaint) => {
+          {rows.length === 0 ? <div className="rounded-2xl border border-dashed border-[#cbd9e5] bg-white/70 p-10 text-center"><p className="font-medium">All clear for now</p><p className="mt-1 text-sm text-muted-foreground">No complaints are assigned to you right now.</p></div> : rows.map((complaint) => {
             const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
-            return <article key={complaint.complaint_id} className="space-y-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:p-6">
+            return <article key={complaint.complaint_id} className="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-shadow hover:shadow-[0_12px_28px_rgba(23,59,94,.08)] sm:p-6">
               <div className="flex flex-wrap justify-between gap-2"><p className="font-semibold">Complaint #{complaint.complaint_id}</p><span className="rounded-full border border-border/60 bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">{complaint.status}</span></div>
               <p className="text-sm text-muted-foreground">Submitted by {student?.full_name ?? `resident record #${complaint.student_id}`} · {complaint.date_filed ? new Date(complaint.date_filed).toLocaleString('en-BD') : '—'}</p>
               <p className="whitespace-pre-wrap text-sm leading-6">{complaint.issue_description}</p>
