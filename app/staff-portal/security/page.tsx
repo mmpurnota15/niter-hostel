@@ -45,7 +45,7 @@ export default async function SecurityPortalPage() {
         </header>
 
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#d9e6ef] bg-gradient-to-br from-[#edf3f8] to-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Visitors currently inside</p><p className="mt-1 text-2xl font-semibold">{openVisitors}</p></div>
+          <div className="rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/70 to-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Visitors currently inside</p><p className="mt-1 text-2xl font-semibold">{openVisitors}</p></div>
           <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Recent visitor records</p><p className="mt-1 text-2xl font-semibold">{visitorRows.length}</p></div>
           <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Incident reports</p><p className="mt-1 text-2xl font-semibold">{incidentRows.length}</p></div>
         </div>
