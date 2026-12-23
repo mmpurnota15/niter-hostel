@@ -6,14 +6,14 @@ type Stat = { label: string; value: number; icon: LucideIcon; color: string; was
 export function SummaryCards({ metrics }: { metrics: { totalStudents: number; totalRooms: number; totalStaff: number; totalComplaints: number } }) {
   const stats: Stat[] = [
     { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#245B86', wash: '#E8F0F7', href: '/dashboard/students', note: 'Resident directory' },
-    { label: 'Hostel Rooms', value: metrics.totalRooms, icon: BedDouble, color: '#486a91', wash: '#edf2f8', href: '/dashboard/rooms', note: 'Room allocation' },
-    { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#8a6a35', wash: '#f7f1e5', href: '/dashboard/staff', note: 'Team & sectors' },
+    { label: 'Hostel Rooms', value: metrics.totalRooms, icon: BedDouble, color: '#3f7199', wash: '#edf3f8', href: '/dashboard/rooms', note: 'Room allocation' },
+    { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#587f9f', wash: '#edf3f8', href: '/dashboard/staff', note: 'Team & sectors' },
     { label: 'Active Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, color: '#a0524b', wash: '#f8ecea', href: '/dashboard/complaints', note: 'Needs attention' },
   ]
   return (
     <section aria-label="Hostel totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map(({ label, value, icon: Icon, color, wash, href, note }) => (
-        <Link key={label} href={href} className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <Link key={label} href={href} className="group relative block overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-[0_12px_28px_rgba(23,59,94,.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: color }} />
           <div className="flex items-start justify-between pt-1">
             <div><p className="text-[13px] font-medium text-slate-500">{label}</p><p className="mt-2 text-3xl font-semibold tracking-tight text-slate-800 tabular-nums">{value}</p></div>
