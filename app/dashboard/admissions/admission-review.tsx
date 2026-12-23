@@ -34,6 +34,7 @@ const statusStyles: Record<string, string> = {
   needs_correction: 'bg-orange-100 text-orange-800',
   rejected: 'bg-rose-100 text-rose-800',
   approved_awaiting_room: 'bg-emerald-100 text-emerald-800',
+  admitted: 'bg-green-100 text-green-800',
 }
 
 function formatStatus(status: string) {
@@ -159,7 +160,9 @@ function ApplicationCard({ application }: { application: Application }) {
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 {application.status === 'approved_awaiting_room'
                   ? 'The student record has been created. Assign a room when a bed becomes available, then create the login account from Login Accounts.'
-                  : 'This application is not currently awaiting a Warden decision.'}
+                  : application.status === 'admitted'
+                    ? 'A room has been assigned. Create the student login account from Login Accounts when ready.'
+                    : 'This application is not currently awaiting a Warden decision.'}
               </p>
               {state.success && <p role="status" className="mt-2 text-xs text-emerald-700">{state.success}</p>}
             </div>
