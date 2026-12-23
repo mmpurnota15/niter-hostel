@@ -43,7 +43,7 @@ export default async function StaffPortalPage() {
           <div className="flex items-center gap-3"><HostelLogo /><div><p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">NITER Girls Hostel</p><p className="mt-1 text-sm font-bold">Staff Portal</p></div></div>
           <div className="flex items-center gap-2"><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><Settings className="size-4" /> Account settings</Link>{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><UtensilsCrossed className="size-4" /> Meal Collection</Link>}{member?.sector === 'Security' && <Link href="/staff-portal/security" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><ShieldCheck className="size-4" /> Security Portal</Link>}<div className="w-28"><SignOutButton /></div></div>
         </header>
-        <section className="relative isolate overflow-hidden rounded-2xl bg-[#18372e] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+        <section className="relative isolate overflow-hidden rounded-2xl bg-[#12382D] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
           
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#cfe5d6]">Staff workspace · {member?.sector ?? 'General'}</p>
           <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome, {member?.staff_name ?? 'Staff member'}</h1>
@@ -51,7 +51,7 @@ export default async function StaffPortalPage() {
         </section>
         <section className="grid gap-3 sm:grid-cols-2">
           <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
-            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#e5f1e9] text-[#176548]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
+            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#e5f1e9] text-[#0E6B48]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
           </Link>
           <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
             <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#edf2f8] text-[#486a91]"><ArrowRight className="size-5" /></span><div><p className="font-semibold">Hostel notices</p><p className="text-sm text-muted-foreground">See administration updates</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
