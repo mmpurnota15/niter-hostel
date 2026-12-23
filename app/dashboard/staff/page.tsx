@@ -32,10 +32,11 @@ export default async function StaffPage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Staff Management</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Register hostel staff and organize them by sector.</p>
-        </div>
+        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Team directory · Warden workspace</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Staff Management</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Register hostel staff and organize them by sector.</p>
+        </header>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total staff</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
