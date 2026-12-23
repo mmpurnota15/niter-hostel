@@ -34,7 +34,7 @@ export function StudentsTable({
         count={students.length}
         itemLabel="Students"
       >
-        <Card className="overflow-hidden rounded-2xl border-[#e0e8df] shadow-[0_6px_22px_rgba(24,55,39,.045)]">
+        <Card className="overflow-hidden rounded-2xl border-[#dce6ef] shadow-[0_6px_22px_rgba(23,59,94,.045)]">
           <CardContent className="overflow-x-auto px-0 pt-2">
             <Table>
               <TableHeader>
@@ -55,7 +55,7 @@ export function StudentsTable({
                       <div className="flex items-center gap-3">
                         <InitialsAvatar name={student.full_name} />
                         <div className="min-w-0">
-                          <Link href={`/dashboard/students/${student.student_id}`} className="font-semibold text-[#244b36] transition-colors hover:text-primary hover:underline">{student.full_name}</Link>
+                          <Link href={`/dashboard/students/${student.student_id}`} className="font-semibold text-[#245B86] transition-colors hover:text-[#173B5E] hover:underline">{student.full_name}</Link>
                           <p className="max-w-48 truncate text-xs text-muted-foreground">{student.email}</p>
                         </div>
                       </div>
