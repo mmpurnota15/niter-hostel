@@ -5,15 +5,15 @@ type Stat = { label: string; value: number; icon: LucideIcon; color: string; was
 
 export function SummaryCards({ metrics }: { metrics: { totalStudents: number; totalRooms: number; totalStaff: number; totalComplaints: number } }) {
   const stats: Stat[] = [
-    { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#1b4c73', wash: '#e8f0f6', href: '/dashboard/students', note: 'Resident directory' },
-    { label: 'Hostel Rooms', value: metrics.totalRooms, icon: BedDouble, color: '#486a91', wash: '#edf2f8', href: '/dashboard/rooms', note: 'Room allocation' },
-    { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#8a6a35', wash: '#f7f1e5', href: '/dashboard/staff', note: 'Team & sectors' },
-    { label: 'Active Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, color: '#a0524b', wash: '#f8ecea', href: '/dashboard/complaints', note: 'Needs attention' },
+    { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#315f80', wash: '#eaf1f6', href: '/dashboard/students', note: 'Resident directory' },
+    { label: 'Hostel Rooms', value: metrics.totalRooms, icon: BedDouble, color: '#527c75', wash: '#e8f0eb', href: '/dashboard/rooms', note: 'Room allocation' },
+    { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#527c75', wash: '#e8f0eb', href: '/dashboard/staff', note: 'Team & sectors' },
+    { label: 'Active Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, color: '#9a6a42', wash: '#f7f0e6', href: '/dashboard/complaints', note: 'Needs attention' },
   ]
   return (
     <section aria-label="Hostel totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map(({ label, value, icon: Icon, color, wash, href, note }) => (
-        <Link key={label} href={href} className="group relative block overflow-hidden rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <Link key={label} href={href} className="group relative block overflow-hidden rounded-2xl border border-[#e0e7e8] bg-white p-5 shadow-[0_2px_10px_rgba(28,55,75,0.035)] transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: color }} />
           <div className="flex items-start justify-between pt-1">
             <div><p className="text-[13px] font-medium text-slate-500">{label}</p><p className="mt-2 text-3xl font-semibold tracking-tight text-slate-800 tabular-nums">{value}</p></div>
