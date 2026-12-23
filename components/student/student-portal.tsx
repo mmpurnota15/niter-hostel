@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Sparkles, UtensilsCrossed, Settings, LogOut } from 'lucide-react'
+import { Sparkles, UtensilsCrossed, Settings } from 'lucide-react'
 import { SignOutButton } from '@/components/auth/sign-out-button'
 
 import { ComplaintForm } from '@/components/student/complaint-form'
@@ -7,9 +7,7 @@ import { AnnouncementList } from '@/components/student/announcement-list'
 import { StudentStatusCards } from '@/components/student/student-status-cards'
 import { InitialsAvatar } from '@/components/dashboard/initials-avatar'
 import { HostelLogo } from '@/components/hostel-logo'
-import { buttonVariants } from '@/components/ui/button'
 import { hostel } from '@/lib/hostel-data'
-import { cn } from '@/lib/utils'
 
 type StudentPortalProps = { studentName: string; roomNo: string; announcements: { announcement_id: number; title: string; content: string; created_at: string; expires_at: string | null }[] }
 
