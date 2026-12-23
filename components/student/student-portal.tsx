@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Sparkles } from 'lucide-react'
+import { Sparkles, UtensilsCrossed, Settings, LogOut } from 'lucide-react'
 import { SignOutButton } from '@/components/auth/sign-out-button'
 
 import { ComplaintForm } from '@/components/student/complaint-form'
@@ -22,8 +22,8 @@ export function StudentPortal({ studentName, roomNo, announcements }: StudentPor
           <div className="flex items-center gap-3"><HostelLogo /><div className="leading-tight"><p className="text-sm font-bold tracking-tight">{hostel.name}</p><p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Student Portal</p></div></div>
           <div className="flex items-center gap-2 sm:gap-3">
             <InitialsAvatar name={studentName} className="size-9 ring-2 ring-secondary" />
-            <Link href="/student-portal" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex">Notices</Link>
-            <Link href="/account-settings" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex">Account settings</Link>
+            <Link href="/student-portal/meals" className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm font-medium text-foreground transition hover:bg-secondary"><UtensilsCrossed className="size-4" /> <span className="hidden sm:inline">My meals</span></Link>
+            <Link href="/account-settings" aria-label="Account settings" title="Account settings" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition hover:bg-secondary hover:text-foreground sm:inline-flex"><Settings className="mr-2 size-4" />Account settings</Link>
             <div className="rounded-lg border border-border bg-card px-1"><SignOutButton /></div>
           </div>
         </div>
@@ -34,8 +34,8 @@ export function StudentPortal({ studentName, roomNo, announcements }: StudentPor
           
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#cfe5d6]"><Sparkles className="size-4" /> Resident dashboard</div>
           <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome back, {firstName}!</h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75">Your hostel essentials, meal updates and announcements—all in one place.</p>
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1.5 text-xs font-medium text-white"><span className="size-1.5 rounded-full bg-emerald-300" /> Resident account active</div>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-white/75">Your room information, meal balance, collection status and hostel notices—all in one place.</p>
+          <div className="mt-5 flex flex-wrap gap-2"><Link href="/student-portal/meals" className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#18372e] transition hover:bg-[#e8f2eb]"><UtensilsCrossed className="size-4" /> View meal balance <span aria-hidden="true">→</span></Link><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/[0.08] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.14]"><Settings className="size-4" /> Account settings</Link></div>
         </section>
         <section className="space-y-3">
           <div><h2 className="text-lg font-semibold tracking-tight">Your hostel overview</h2><p className="text-sm text-muted-foreground">Room, rent and meal details at a glance.</p></div>
