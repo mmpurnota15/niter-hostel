@@ -11,16 +11,16 @@ export function LoginScreen() {
       <div className="absolute inset-0 grid w-full grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="relative hidden min-w-0 lg:block">
           <Image src="/images/login-hostel.png" alt="" fill sizes="50vw" priority className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#123f34]/85 via-[#145342]/70 to-[#0b2b23]/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#173B5E]/85 via-[#245B86]/70 to-[#102B46]/90" />
           <div className="absolute inset-x-0 bottom-0 p-12 text-primary-foreground">
             <p className="text-xs font-medium tracking-widest uppercase opacity-80">{hostel.tagline}</p>
             <h2 className="mt-3 max-w-md text-3xl font-semibold tracking-tight text-balance">Every resident, room and meal, managed in one place.</h2>
             <p className="mt-3 max-w-md text-sm opacity-80">Secure portal access for {hostel.name}.</p>
           </div>
         </div>
-        <div className="min-w-0 bg-gradient-to-br from-[#e8efe7] via-[#f7f7f3] to-[#dce9df]" />
+        <div className="min-w-0 bg-gradient-to-br from-[#E8F0F7] via-[#f7f7f3] to-[#DCEAF5]" />
       </div>
-      <section aria-labelledby="login-title" className="relative w-full max-w-md rounded-3xl border border-border/80 bg-card/95 p-6 shadow-2xl shadow-[#123f34]/15 backdrop-blur-sm sm:p-8">
+      <section aria-labelledby="login-title" className="relative w-full max-w-md rounded-3xl border border-border/80 bg-card/95 p-6 shadow-2xl shadow-[#173B5E]/15 backdrop-blur-sm sm:p-8">
         <div className="flex flex-col items-center text-center">
           <HostelLogo className="size-12 [&_svg]:size-6" />
           <h1 id="login-title" className="mt-4 text-2xl font-semibold tracking-tight text-balance">NITER Girls Hostel Portal</h1>
