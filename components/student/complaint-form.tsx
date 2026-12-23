@@ -25,7 +25,7 @@ export function ComplaintForm() {
             <p className="flex items-center justify-between text-xs text-muted-foreground">Maximum 500 characters.</p>
           </div>
           {state.error && <p role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-2 text-sm text-destructive">{state.error}</p>}
-          {state.success && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{state.success}</p>}
+          {state.success && <p role="status" className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800">{state.success}</p>}
           <div className="flex justify-end">
             <Button type="submit" disabled={pending}><Send aria-hidden="true" />{pending ? 'Submitting...' : 'Submit Complaint'}</Button>
           </div>
