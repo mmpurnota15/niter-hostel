@@ -68,9 +68,10 @@ export default async function ComplaintsPage() {
   return (
     <DashboardShell>
       <div className="space-y-8">
-        <header>
-          <h1 className="text-2xl font-semibold tracking-tight">Complaint Management</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Manage active issues and keep resolved complaints as a permanent history.</p>
+        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Resident support · Warden workspace</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Complaint Management</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Manage active issues and keep resolved complaints as a permanent history.</p>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
