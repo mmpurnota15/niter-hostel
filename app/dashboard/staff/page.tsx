@@ -40,7 +40,7 @@ export default async function StaffPage() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total staff</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
-          {counts.map((item) => <div key={item.name} className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">{item.name}</p><p className="mt-1 text-2xl font-semibold">{item.count}</p></div>)}
+          {counts.map((item) => <div key={item.name} className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">{item.name}</p><p className="mt-2 text-2xl font-semibold tabular-nums">{item.count}</p></div>)}
         </div>
 
         <StaffForm />
