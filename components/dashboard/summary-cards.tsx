@@ -5,7 +5,7 @@ type Stat = { label: string; value: number; icon: LucideIcon; color: string; was
 
 export function SummaryCards({ metrics }: { metrics: { totalStudents: number; totalRooms: number; totalStaff: number; totalComplaints: number } }) {
   const stats: Stat[] = [
-    { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#176548', wash: '#e5f1e9', href: '/dashboard/students', note: 'Resident directory' },
+    { label: 'Registered Students', value: metrics.totalStudents, icon: Users, color: '#1b4c73', wash: '#e8f0f6', href: '/dashboard/students', note: 'Resident directory' },
     { label: 'Hostel Rooms', value: metrics.totalRooms, icon: BedDouble, color: '#486a91', wash: '#edf2f8', href: '/dashboard/rooms', note: 'Room allocation' },
     { label: 'Hostel Staff', value: metrics.totalStaff, icon: UserRoundCog, color: '#8a6a35', wash: '#f7f1e5', href: '/dashboard/staff', note: 'Team & sectors' },
     { label: 'Active Complaints', value: metrics.totalComplaints, icon: MessageSquareWarning, color: '#a0524b', wash: '#f8ecea', href: '/dashboard/complaints', note: 'Needs attention' },
