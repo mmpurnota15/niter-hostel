@@ -38,19 +38,19 @@ export default async function StaffPortalPage() {
 
   return (
     <main className="min-h-dvh bg-background px-4 py-7 sm:px-6 lg:py-10">
-      <div className="mx-auto max-w-5xl space-y-7">
-        <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-6">
+      <div className="mx-auto max-w-5xl space-y-8">
+        <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/90 bg-white px-5 py-4 shadow-[0_6px_24px_rgba(23,59,94,.05)] sm:px-6">
           <div className="flex items-center gap-3"><HostelLogo /><div><p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">NITER Girls Hostel</p><p className="mt-1 text-sm font-bold">Staff Portal</p></div></div>
           <div className="flex items-center gap-2"><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><Settings className="size-4" /> Account settings</Link>{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><UtensilsCrossed className="size-4" /> Meal Collection</Link>}{member?.sector === 'Security' && <Link href="/staff-portal/security" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><ShieldCheck className="size-4" /> Security Portal</Link>}<div className="w-28"><SignOutButton /></div></div>
         </header>
-        <section className="relative isolate overflow-hidden rounded-2xl bg-[#173B5E] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
+        <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#102B46] via-[#173B5E] to-[#245B86] px-6 py-8 text-white shadow-lg shadow-[#173B5E]/10 sm:px-9 sm:py-10">
           
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#D8E8F5]">Staff workspace · {member?.sector ?? 'General'}</p>
-          <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome, {member?.staff_name ?? 'Staff member'}</h1>
+          <p className="inline-flex w-fit rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D8E8F5]">Staff workspace · {member?.sector ?? 'General'}</p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-[34px]">Welcome, {member?.staff_name ?? 'Staff member'}</h1>
           <p className="mt-2 text-sm leading-6 text-white/75">{member ? `${member.role} · ${member.sector ?? 'General'} · Staff ID ${member.staff_code}` : 'Your staff login is not linked to a staff record yet.'}</p>
         </section>
         <section className="grid gap-3 sm:grid-cols-2">
-          <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
+          <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-all hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-[0_12px_28px_rgba(23,59,94,.09)]">
             <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#E8F0F7] text-[#245B86]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
           </Link>
           <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
