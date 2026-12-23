@@ -59,7 +59,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
                   <Link key={label} href={href} aria-current={current ? 'page' : undefined}
                     onClick={onClose}
                     className={cn('flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150',
-                      current ? 'bg-[#d9eee1] text-[#18372e] font-semibold' : 'text-white/75 hover:bg-white/[0.07] hover:text-white')}>
+                      current ? 'bg-[#d9eee1] text-[#12382D] font-semibold' : 'text-white/75 hover:bg-white/[0.07] hover:text-white')}>
                     <Icon aria-hidden="true" className="size-[18px] shrink-0" />{label}
                   </Link>
                 )
