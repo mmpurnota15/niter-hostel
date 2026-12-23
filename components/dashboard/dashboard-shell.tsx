@@ -20,7 +20,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }, [isNavOpen])
 
   return (
-    <div className="flex min-h-dvh bg-[#f5f7fa]">
+    <div className="flex min-h-dvh bg-[#f5f7f9]">
       <div className="hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:shrink-0">
         <Sidebar />
       </div>
@@ -39,7 +39,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <Navbar onOpenNav={() => setIsNavOpen(true)} />
-        <main className="flex-1 bg-[#f5f7fa] p-4 sm:p-6 lg:p-8"><div className="mx-auto w-full max-w-[1600px]">{children}</div></main>
+        <main className="flex-1 bg-[#f5f7f9] p-4 sm:p-6 lg:p-8"><div className="mx-auto w-full max-w-[1600px]">{children}</div></main>
       </div>
     </div>
   )
