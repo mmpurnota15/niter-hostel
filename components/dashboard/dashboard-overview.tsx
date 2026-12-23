@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { Bell, CircleCheck, Users, BedDouble, UserRoundCog, MessageSquareWarning, ArrowRight, ShieldCheck, CalendarDays, Sparkles, ArrowUpRight, DoorOpen, Megaphone } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Users, BedDouble, UserRoundCog, MessageSquareWarning, ArrowRight, ShieldCheck, CalendarDays, Sparkles, ArrowUpRight, Megaphone } from 'lucide-react'
 import { RecentComplaintsTable } from '@/components/dashboard/recent-complaints-table'
 import { StaffTable } from '@/components/dashboard/staff-table'
 import { StudentsTable } from '@/components/dashboard/students-table'
@@ -23,7 +24,7 @@ function SectionHeading({ icon: Icon, title, subtitle, href }: { icon: typeof Us
   )
 }
 
-function Panel({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <section className={`rounded-2xl border border-[#e0e8ef] bg-white p-5 shadow-[0_5px_24px_rgba(23,59,94,.045)] sm:p-6 ${className}`}>{children}</section>
 }
 
