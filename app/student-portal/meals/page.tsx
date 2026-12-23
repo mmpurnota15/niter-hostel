@@ -195,7 +195,7 @@ export default async function StudentMealsPage() {
                     <p className="text-sm text-muted-foreground">{dateLabel(record.meal_date)}</p>
                   </div>
                   <div className="text-right">
-                    <span className="inline-flex rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-medium text-emerald-800">Collected</span>
+                    <span className="inline-flex rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800">Collected</span>
                     <p className="mt-1 text-xs text-muted-foreground">{timeLabel(record.collected_at)}</p>
                   </div>
                 </article>
