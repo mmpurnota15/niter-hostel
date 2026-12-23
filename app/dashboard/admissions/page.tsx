@@ -89,10 +89,11 @@ export default async function AdmissionsPage() {
           </div>
         </header>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Awaiting review</p><p className="mt-2 text-2xl font-semibold tabular-nums">{pendingCount}</p></div>
           <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Correction requested</p><p className="mt-2 text-2xl font-semibold tabular-nums">{correctionCount}</p></div>
           <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Approved · awaiting room</p><p className="mt-2 text-2xl font-semibold tabular-nums">{approvedCount}</p></div>
+          <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Room assigned</p><p className="mt-2 text-2xl font-semibold tabular-nums">{admittedCount}</p></div>
         </div>
 
         <AdmissionReviewList applications={result} />
