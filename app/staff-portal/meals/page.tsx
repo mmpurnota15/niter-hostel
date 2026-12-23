@@ -42,7 +42,7 @@ export default async function MealCollectionPage({
   const { data, error } = await supabase.rpc('get_kitchen_meal_roster', { p_meal_date: selectedDate })
   if (error) {
     if (error.message.includes('NOT_AUTHORIZED')) {
-      return <main className="min-h-dvh bg-background px-4 py-10"><div className="mx-auto max-w-3xl rounded-xl border border-border/70 bg-card p-6 shadow-sm"><h1 className="text-xl font-semibold">Kitchen staff only</h1><p className="mt-2 text-sm text-muted-foreground">Meal collection can only be recorded by staff assigned to the Kitchen sector.</p><Link className="mt-4 inline-block text-sm underline" href="/staff-portal">Back to Staff Portal</Link></div></main>
+      return <main className="min-h-dvh bg-background px-4 py-10"><div className="mx-auto max-w-3xl rounded-xl border p-6"><h1 className="text-xl font-semibold">Kitchen staff only</h1><p className="mt-2 text-sm text-muted-foreground">Meal collection can only be recorded by staff assigned to the Kitchen sector.</p><Link className="mt-4 inline-block text-sm underline" href="/staff-portal">Back to Staff Portal</Link></div></main>
     }
     throw new Error('Could not load the meal collection roster.')
   }
@@ -68,17 +68,17 @@ export default async function MealCollectionPage({
             <h1 className="mt-1 text-2xl font-semibold">Meal Collection</h1>
             <p className="mt-1 text-sm text-muted-foreground">Record each student's lunch and dinner collection.</p>
           </div>
-          <Link href="/staff-portal" className="rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium text-foreground transition hover:bg-secondary">Back to Staff Portal</Link>
+          <Link href="/staff-portal" className="rounded-lg border px-4 py-2 text-sm">Back to Staff Portal</Link>
         </header>
 
         <section className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="grid gap-1 text-sm font-medium">Meal date
-              <input type="date" name="date" value={selectedDate} max={localDate()} className="h-10 rounded-md border border-input bg-background px-3" />
+              <input type="date" name="date" value={selectedDate} max={localDate()} className="h-10 rounded-md border bg-background px-3" />
             </label>
             <button className="h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">View date</button>
           </form>
-          <Link href="/staff-portal/meals" className="h-10 rounded-md border border-border bg-white px-4 py-2 text-sm font-medium hover:bg-muted">Today</Link>
+          <Link href="/staff-portal/meals" className="h-10 rounded-md border px-4 py-2 text-sm hover:bg-muted">Today</Link>
           <div className="flex gap-5 text-sm">
             <p><span className="font-semibold">{collectedLunch}/{rows.length}</span><br /><span className="text-muted-foreground">Lunch collected</span></p>
             <p><span className="font-semibold">{collectedDinner}/{rows.length}</span><br /><span className="text-muted-foreground">Dinner collected</span></p>
