@@ -64,7 +64,7 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
                   <TableCell className="font-medium">{getStudentName(complaint.students)}</TableCell>
                   <TableCell className="whitespace-normal text-muted-foreground">{complaint.issue_description}</TableCell>
                   <TableCell className="whitespace-nowrap text-sm text-muted-foreground">{new Date(complaint.date_filed).toLocaleDateString()}</TableCell>
-                  <TableCell><ComplaintStatusBadge status={complaint.status?.toLowerCase() === 'in progress' ? 'in_progress' : 'pending'} /></TableCell>
+                  <TableCell><ComplaintStatusBadge status={complaint.status ?? ''} /></TableCell>
                   <TableCell className="min-w-64">
                     <form action={assignComplaint} className="flex items-center gap-2">
                       <input type="hidden" name="complaint_id" value={complaint.complaint_id} />
