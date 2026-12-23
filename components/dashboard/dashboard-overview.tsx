@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Building2, Bell, CircleCheck, Users, BedDouble, UserRoundCog, MessageSquareWarning, ArrowRight, ShieldCheck, CalendarDays, Sparkles } from 'lucide-react'
+import { Bell, CircleCheck, Users, BedDouble, UserRoundCog, MessageSquareWarning, ArrowRight, ShieldCheck, CalendarDays, Sparkles } from 'lucide-react'
 import { RecentComplaintsTable } from '@/components/dashboard/recent-complaints-table'
 import { StaffTable } from '@/components/dashboard/staff-table'
 import { StudentsTable } from '@/components/dashboard/students-table'
@@ -49,14 +49,14 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-6 flex items-start justify-between"><div><h2 className="text-base font-bold text-[#234333]">Accommodation Overview</h2><p className="mt-1 text-xs text-[#7b887f]">Room occupancy and available capacity</p></div><span className="rounded-xl bg-[#e8f3eb] p-2 text-[#2c6a4c]"><BedDouble className="size-5"/></span></div>
           <div className="mt-2 flex items-center gap-6">
-            <div className="relative grid size-32 shrink-0 place-items-center rounded-full" style={{ background: `conic-gradient(#34794f ${occupancy}%, #e2ece3 ${occupancy}% 100%)` }}>
-              <div className="grid size-24 place-items-center rounded-full bg-white"><div className="text-center"><p className="text-2xl font-bold tracking-tight text-[#245b3d]">{occupancy}%</p><p className="text-[10px] text-[#718078]">Occupied</p></div></div>
+            <div role="img" aria-label={totalBeds ? `${occupancy}% of hostel beds occupied` : "Room capacity is not available"} className="relative grid size-32 shrink-0 place-items-center rounded-full" style={{ background: totalBeds ? `conic-gradient(#34794f ${occupancy}%, #e2ece3 ${occupancy}% 100%)` : "#e2ece3" }}>
+              <div className="grid size-24 place-items-center rounded-full bg-white"><div className="text-center"><p className="text-2xl font-bold tracking-tight text-[#245b3d]">{totalBeds ? `${occupancy}%` : "—"}</p><p className="text-[10px] text-[#718078]">Occupied</p></div></div>
             </div>
             <div className="min-w-0 space-y-3 text-sm">
               <div><p className="font-bold text-[#31523e]">{occupiedBeds} / {totalBeds}</p><p className="text-xs text-slate-500">Beds occupied</p></div>
               <div className="flex items-center gap-2 text-xs text-slate-500"><i className="size-2.5 rounded-full bg-[#34794f]"/> {occupiedBeds} occupied</div>
               <div className="flex items-center gap-2 text-xs text-[#738078]"><i className="size-2.5 rounded-full bg-[#e2ece3]"/> {availableBeds} available</div>
-              <p className="text-xs text-[#849087]">{metrics.totalRooms} rooms in hostel</p>
+              <p className="text-xs text-[#849087]">{metrics.totalRooms} rooms in hostel</p>{!totalBeds && <p className="text-xs text-[#849087]">Add room capacity to see occupancy.</p>}
             </div>
           </div>
         </section>
@@ -79,7 +79,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
         </aside>
         <aside className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
           <SectionHeading icon={ShieldCheck} title="Quick Access" subtitle="Jump to everyday management tasks"/>
-          <div className="space-y-2"><Link href="/dashboard/rooms" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><BedDouble className="size-4"/> Manage rooms</span><ArrowRight className="size-4"/></Link></div>
+          <div className="space-y-2"><Link href="/dashboard/rooms" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] transition-colors hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><BedDouble className="size-4"/> Manage rooms</span><ArrowRight className="size-4"/></Link><Link href="/dashboard/students" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] transition-colors hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><Users className="size-4"/> Student directory</span><ArrowRight className="size-4"/></Link><Link href="/dashboard/staff" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] transition-colors hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><UserRoundCog className="size-4"/> Staff directory</span><ArrowRight className="size-4"/></Link><Link href="/dashboard/complaints" className="flex items-center justify-between rounded-xl bg-[#f6f8f5] px-3.5 py-3 text-sm font-medium text-[#42624d] transition-colors hover:bg-[#edf4ee]"><span className="flex items-center gap-2"><MessageSquareWarning className="size-4"/> Review complaints</span><ArrowRight className="size-4"/></Link></div>
         </aside>
       </div>
 
