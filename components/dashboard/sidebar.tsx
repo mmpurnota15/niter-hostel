@@ -11,7 +11,6 @@ import { SignOutButton } from '@/components/auth/sign-out-button'
 import { HostelLogo } from '@/components/hostel-logo'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { hostel } from '@/lib/hostel-data'
 
 type NavigationItem = { label: string; href: string; icon: LucideIcon; current?: boolean }
 type NavigationGroup = { title: string; items: NavigationItem[] }
@@ -52,7 +51,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
       <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 pb-3">
         {navigationGroups.map(({ title, items }) => (
           <div key={title} className="mb-3">
-            <p className="px-3 pb-2 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">{title}</p>
+            <p className="px-3 pb-2 pt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-white/50">{title}</p>
             <div className="space-y-1">
               {items.map(({ label, href, icon: Icon }) => {
                 const current = href === '/dashboard' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
@@ -60,7 +59,7 @@ export function Sidebar({ className, onClose }: SidebarProps) {
                   <Link key={label} href={href} aria-current={current ? 'page' : undefined}
                     onClick={onClose}
                     className={cn('flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-colors duration-150',
-                      current ? 'bg-[#d9eee1] text-[#18372e] font-semibold' : 'text-white/75 hover:bg-white/[0.07] hover:text-white')}>
+                      current ? 'bg-[#e4eef7] text-[#173b5d] font-semibold shadow-sm' : 'text-white/80 hover:bg-white/[0.08] hover:text-white')}>
                     <Icon aria-hidden="true" className="size-[18px] shrink-0" />{label}
                   </Link>
                 )
