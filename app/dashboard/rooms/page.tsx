@@ -37,10 +37,11 @@ export default async function RoomsPage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Room Management</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Create rooms, monitor occupancy and allocate students.</p>
-        </div>
+        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Accommodation · Warden workspace</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Room Management</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Create rooms, monitor occupancy and allocate students.</p>
+        </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total rooms</p><p className="mt-1 text-2xl font-semibold">{roomRows.length}</p></div>
