@@ -96,10 +96,10 @@ export default async function MealSystemPage({
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <header>
-          <p className="text-sm text-muted-foreground">NITER Girls Hostel · Warden</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Meal System</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Monitor daily lunch and dinner collection records entered by Kitchen staff.</p>
+        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Dining services · Warden workspace</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Meal System</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Monitor daily lunch and dinner collection records entered by Kitchen staff.</p>
         </header>
 
         <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
