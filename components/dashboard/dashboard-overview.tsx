@@ -17,7 +17,7 @@ function SectionHeading({ icon: Icon, title, subtitle, href }: { icon: typeof Us
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3">
         <span className="grid size-10 place-items-center rounded-xl bg-[#e8f0f7] text-[#245B86]"><Icon className="size-[18px]" /></span>
-        <div><h2 className="text-[15px] font-bold tracking-tight text-[#183650]">{title}</h2><p className="mt-0.5 text-xs text-slate-500">{subtitle}</p></div>
+        <div><h2 className="text-[15px] font-bold tracking-tight text-[#173B5E]">{title}</h2><p className="mt-0.5 text-xs text-slate-500">{subtitle}</p></div>
       </div>
       {href && <Link href={href} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-[#245B86] transition hover:bg-[#edf4fa]">View all <ArrowUpRight className="size-3.5" /></Link>}
     </div>
@@ -25,7 +25,7 @@ function SectionHeading({ icon: Icon, title, subtitle, href }: { icon: typeof Us
 }
 
 function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-2xl border border-[#e0e8ef] bg-white p-5 shadow-[0_5px_24px_rgba(23,59,94,.045)] sm:p-6 ${className}`}>{children}</section>
+  return <section className={`rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_6px_26px_rgba(23,59,94,.05)] sm:p-6 lg:p-7 ${className}`}>{children}</section>
 }
 
 export function DashboardOverview({ metrics, students, roomNumbers, roomOptions, complaints, staff }: {
@@ -40,7 +40,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
   const resolved = complaints.length - unresolved
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-8">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#39739d]"><Sparkles className="size-3.5" /> Administration workspace</div>
@@ -69,7 +69,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
       </section>
 
       <div className="flex items-center justify-between gap-3">
-        <div><h2 className="text-base font-bold tracking-tight text-[#183650]">Hostel at a glance</h2><p className="mt-0.5 text-xs text-slate-500">Key numbers across your hostel</p></div>
+        <div><h2 className="text-base font-bold tracking-tight text-[#173B5E]">Hostel at a glance</h2><p className="mt-0.5 text-xs text-slate-500">Key numbers across your hostel</p></div>
         <span className="hidden text-[11px] font-medium text-slate-400 sm:block">Select a card to open its records</span>
       </div>
       <SummaryCards metrics={metrics} />
