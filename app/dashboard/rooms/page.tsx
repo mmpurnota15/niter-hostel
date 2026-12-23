@@ -45,7 +45,7 @@ export default async function RoomsPage() {
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Total rooms</p><p className="mt-1 text-2xl font-semibold">{roomRows.length}</p></div>
-          <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">Occupied beds</p><p className="mt-1 text-2xl font-semibold">{occupiedBeds}</p></div>
+          <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Occupied beds</p><p className="mt-2 text-2xl font-semibold tabular-nums">{occupiedBeds}</p></div>
           <div className="rounded-xl border border-border bg-card p-4"><p className="text-sm text-muted-foreground">Available beds</p><p className="mt-1 text-2xl font-semibold">{Math.max(0, totalBeds - occupiedBeds)}</p></div>
         </div>
 
