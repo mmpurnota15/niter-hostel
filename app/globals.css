@@ -51,7 +51,7 @@
 
 :root {
   color-scheme: light;
-  --background: #f6f8f9;
+  --background: #f6f8f6;
   --foreground: #1c332a;
   --card: #ffffff;
   --card-foreground: #1c332a;
@@ -61,7 +61,7 @@
   --primary-foreground: #ffffff;
   --secondary: #edf3ef;
   --secondary-foreground: #355b48;
-  --muted: #f0f3f6;
+  --muted: #f0f4f0;
   --muted-foreground: #68796f;
   --accent: #e6efe9;
   --accent-foreground: #355b48;
