@@ -43,7 +43,7 @@ export async function reviewHostelApplication(
   } else {
     const supabase = await createClient()
     const nextStatus = decision === 'needs_correction' ? 'needs_correction' : decision === 'in_review' ? 'in_review' : 'rejected'
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('hostel_applications')
       .update({
         status: nextStatus,
