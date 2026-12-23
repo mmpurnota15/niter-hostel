@@ -20,7 +20,7 @@ export function StaffTable({ staff }: { staff: DashboardStaff[] }) {
         count={staff.length}
         itemLabel="Staff"
       >
-        <Card className="overflow-hidden rounded-2xl border-[#e0e8df] shadow-[0_6px_22px_rgba(24,55,39,.045)]">
+        <Card className="overflow-hidden rounded-2xl border-[#dce6ef] shadow-[0_6px_22px_rgba(23,59,94,.045)]">
           <CardContent className="overflow-x-auto px-0 pt-2">
             <Table>
               <TableHeader>
@@ -36,7 +36,7 @@ export function StaffTable({ staff }: { staff: DashboardStaff[] }) {
                   <TableRow><TableCell colSpan={4} className="h-24 text-center text-muted-foreground">No staff records yet.</TableCell></TableRow>
                 ) : staff.map((member) => (
                   <TableRow key={member.staff_id}>
-                    <TableCell><Link href={`/dashboard/staff/${member.staff_id}`} className="font-semibold text-[#244b36] transition-colors hover:text-primary hover:underline">{member.staff_name}</Link></TableCell>
+                    <TableCell><Link href={`/dashboard/staff/${member.staff_id}`} className="font-semibold text-[#245B86] transition-colors hover:text-[#173B5E] hover:underline">{member.staff_name}</Link></TableCell>
                     <TableCell className="font-mono text-sm">{member.staff_code}</TableCell>
                     <TableCell>{member.sector ?? '—'}</TableCell>
                     <TableCell>{member.role ?? '—'}</TableCell>
