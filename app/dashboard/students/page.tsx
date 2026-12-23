@@ -47,12 +47,11 @@ export default async function StudentsPage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Student Management</h1>
-          <p className="text-sm text-muted-foreground">
-            Register hostel residents, manage their room assignments and view their saved records.
-          </p>
-        </div>
+        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Resident records · Warden workspace</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Student Management</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Register hostel residents, manage their room assignments and view their saved records.</p>
+        </header>
         <StudentForm />
         <StudentsTable students={studentRows} roomNumbers={Object.fromEntries(roomNumbers)} roomOptions={roomOptions} />
       </div>
