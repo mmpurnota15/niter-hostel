@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SignOutButton } from '@/components/auth/sign-out-button'
+import { ArrowRight, ClipboardList, UtensilsCrossed, ShieldCheck, Settings } from 'lucide-react'
 import { AnnouncementList } from '@/components/student/announcement-list'
 import { HostelLogo } from '@/components/hostel-logo'
 import { requireRole } from '@/utils/supabase/require-role'
@@ -40,7 +41,7 @@ export default async function StaffPortalPage() {
       <div className="mx-auto max-w-5xl space-y-7">
         <header className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm sm:px-6">
           <div className="flex items-center gap-3"><HostelLogo /><div><p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">NITER Girls Hostel</p><p className="mt-1 text-sm font-bold">Staff Portal</p></div></div>
-          <div className="flex items-center gap-2"><Link href="/account-settings" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Account settings</Link>{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Meal Collection</Link>}{member?.sector === 'Security' && <Link href="/staff-portal/security" className="rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary">Security Portal</Link>}<div className="w-28"><SignOutButton /></div></div>
+          <div className="flex items-center gap-2"><Link href="/account-settings" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><Settings className="size-4" /> Account settings</Link>{member?.sector === 'Kitchen' && <Link href="/staff-portal/meals" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><UtensilsCrossed className="size-4" /> Meal Collection</Link>}{member?.sector === 'Security' && <Link href="/staff-portal/security" className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition hover:bg-secondary"><ShieldCheck className="size-4" /> Security Portal</Link>}<div className="w-28"><SignOutButton /></div></div>
         </header>
         <section className="relative isolate overflow-hidden rounded-2xl bg-[#18372e] px-6 py-7 text-white shadow-sm sm:px-8 sm:py-9">
           
@@ -48,11 +49,19 @@ export default async function StaffPortalPage() {
           <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Welcome, {member?.staff_name ?? 'Staff member'}</h1>
           <p className="mt-2 text-sm leading-6 text-white/75">{member ? `${member.role} · ${member.sector ?? 'General'} · Staff ID ${member.staff_code}` : 'Your staff login is not linked to a staff record yet.'}</p>
         </section>
-        <section className="space-y-3">
+        <section className="grid gap-3 sm:grid-cols-2">
+          <Link href="#assigned-complaints" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
+            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#e5f1e9] text-[#176548]"><ClipboardList className="size-5" /></span><div><p className="font-semibold">Assigned complaints</p><p className="text-sm text-muted-foreground">Review and update reported issues</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
+          </Link>
+          <Link href="#hostel-notices" className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-slate-300 hover:shadow-md">
+            <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-[#edf2f8] text-[#486a91]"><ArrowRight className="size-5" /></span><div><p className="font-semibold">Hostel notices</p><p className="text-sm text-muted-foreground">See administration updates</p></div></div><ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-1" />
+          </Link>
+        </section>
+        <section id="hostel-notices" className="scroll-mt-24 space-y-3">
           <div><h2 className="text-lg font-semibold tracking-tight">Hostel notices</h2><p className="text-sm text-muted-foreground">Important updates from the hostel administration.</p></div>
           <AnnouncementList announcements={announcements ?? []} />
         </section>
-        <section className="space-y-3">
+        <section id="assigned-complaints" className="scroll-mt-24 space-y-3">
           <div><h2 className="text-lg font-semibold tracking-tight">Assigned complaints</h2><p className="text-sm text-muted-foreground">Review reported issues and update their progress.</p></div>
           {rows.length === 0 ? <div className="rounded-xl border border-dashed border-border bg-card/70 p-10 text-center"><p className="font-medium">All clear for now</p><p className="mt-1 text-sm text-muted-foreground">No complaints are assigned to you right now.</p></div> : rows.map((complaint) => {
             const student = Array.isArray(complaint.students) ? complaint.students[0] : complaint.students
