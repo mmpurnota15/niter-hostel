@@ -54,9 +54,11 @@ export async function reviewHostelApplication(
       })
       .eq('application_id', applicationId)
       .in('status', ['pending', 'in_review'])
+      .select('application_id')
+      .maybeSingle()
 
-    if (error) {
-      console.error('Admission review update failed:', error.message)
+    if (error || !data) {
+      if (error) console.error('Admission review update failed:', error.message)
       return { error: 'Could not update the application. Please refresh and try again.' }
     }
   }
