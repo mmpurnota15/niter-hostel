@@ -20,10 +20,10 @@ export async function reviewHostelApplication(
   const decision = String(formData.get('decision') ?? '')
   const note = String(formData.get('admin_note') ?? '').trim()
 
-  if (!['approve', 'needs_correction', 'rejected'].includes(decision)) {
+  if (!['approve', 'in_review', 'needs_correction', 'rejected'].includes(decision)) {
     return { error: 'Choose a valid review action.' }
   }
-  if (decision !== 'approve' && note.length < 5) {
+  if (['needs_correction', 'rejected'].includes(decision) && note.length < 5) {
     return { error: 'Add a short note explaining what the applicant needs to correct or why the application is rejected.' }
   }
 
@@ -42,7 +42,7 @@ export async function reviewHostelApplication(
     }
   } else {
     const supabase = await createClient()
-    const nextStatus = decision === 'needs_correction' ? 'needs_correction' : 'rejected'
+    const nextStatus = decision === 'needs_correction' ? 'needs_correction' : decision === 'in_review' ? 'in_review' : 'rejected'
     const { error } = await supabase
       .from('hostel_applications')
       .update({
@@ -68,7 +68,9 @@ export async function reviewHostelApplication(
   return {
     success: decision === 'approve'
       ? 'Application approved. A student record has been created and is awaiting room allocation.'
-      : decision === 'needs_correction'
+      : decision === 'in_review'
+        ? 'Application marked as in review.'
+        : decision === 'needs_correction'
         ? 'Correction request sent. The applicant can submit an updated version using the same University ID.'
         : 'Application rejected. The applicant may submit a new version if permitted by the Warden.',
   }
