@@ -56,12 +56,12 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
               <div><p className="font-bold text-[#244b68]">{occupiedBeds} / {totalBeds}</p><p className="text-xs text-slate-500">Beds occupied</p></div>
               <div className="flex items-center gap-2 text-xs text-slate-500"><i className="size-2.5 rounded-full bg-[#245B86]"/> {occupiedBeds} occupied</div>
               <div className="flex items-center gap-2 text-xs text-[#718096]"><i className="size-2.5 rounded-full bg-[#E1EAF2]"/> {availableBeds} available</div>
-              <p className="text-xs text-[#718096]">{metrics.totalRooms} rooms in hostel</p>{!totalBeds && <p className="text-xs text-[#849087]">Add room capacity to see occupancy.</p>}
+              <p className="text-xs text-[#718096]">{metrics.totalRooms} rooms in hostel</p>{!totalBeds && <p className="text-xs text-[#718096]">Add room capacity to see occupancy.</p>}
             </div>
           </div>
         </section>
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-          <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold text-[#234333]">Complaint Overview</h2><p className="mt-1 text-xs text-[#7b887f]">Reported issues and resolution</p></div><span className="rounded-xl bg-[#fff0e7] p-2 text-[#a4512f]"><MessageSquareWarning className="size-5"/></span></div>
+          <div className="mb-5 flex items-start justify-between"><div><h2 className="text-base font-bold text-[#173B5E]">Complaint Overview</h2><p className="mt-1 text-xs text-[#718096]">Reported issues and resolution</p></div><span className="rounded-xl bg-[#fff0e7] p-2 text-[#a4512f]"><MessageSquareWarning className="size-5"/></span></div>
           <div className="space-y-4">
             <div className="flex items-center justify-between text-xs"><span className="font-medium text-[#916322]">Open / active</span><span className="font-bold tabular-nums text-[#8a5b1c]">{unresolved}</span></div>
             <div className="h-3 overflow-hidden rounded-full bg-[#f2e8d8]"><div className="h-full rounded-full bg-[#d99a3c]" style={{ width: complaints.length ? `${(unresolved / complaints.length) * 100}%` : '0%' }}/></div>
