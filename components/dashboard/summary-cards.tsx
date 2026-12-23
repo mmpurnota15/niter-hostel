@@ -13,13 +13,13 @@ export function SummaryCards({ metrics }: { metrics: { totalStudents: number; to
   return (
     <section aria-label="Hostel totals" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map(({ label, value, icon: Icon, color, wash, href, note }) => (
-        <Link key={label} href={href} className="group relative block overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-[0_12px_28px_rgba(23,59,94,.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <Link key={label} href={href} className="group relative block overflow-hidden rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_20px_rgba(23,59,94,.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#a9c2d7] hover:shadow-[0_14px_30px_rgba(23,59,94,.10)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: color }} />
           <div className="flex items-start justify-between pt-1">
-            <div><p className="text-[13px] font-medium text-slate-500">{label}</p><p className="mt-2 text-3xl font-semibold tracking-tight text-slate-800 tabular-nums">{value}</p></div>
+            <div><p className="text-[13px] font-semibold text-slate-500">{label}</p><p className="mt-2 text-[32px] font-bold tracking-tight text-[#183650] tabular-nums">{value}</p></div>
             <span className="flex size-12 items-center justify-center rounded-xl" style={{ backgroundColor: wash, color }}><Icon className="size-6" /></span>
           </div>
-          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-3.5"><span className="text-xs text-slate-500">{note}</span><ArrowUpRight className="size-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div>
+          <div className="mt-5 flex items-center justify-between border-t border-[#edf2f6] pt-3.5"><span className="text-xs font-medium text-slate-500">{note}</span><ArrowUpRight className="size-4 text-slate-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></div>
           
         </Link>
       ))}
