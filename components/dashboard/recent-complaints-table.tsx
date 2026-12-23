@@ -34,9 +34,9 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
   const inProgressCount = activeComplaints.filter((complaint) => complaint.status?.toLowerCase() === 'in progress').length
 
   return (
-    <Card id="recent-complaints" className="min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border-[#e0e8df] shadow-[0_8px_26px_rgba(24,55,39,.05)]">
-      <CardHeader>
-        <CardTitle>Complaint Overview</CardTitle>
+    <Card id="recent-complaints" className="min-w-0 scroll-mt-24 overflow-hidden rounded-2xl border-[#dce6ef] shadow-[0_8px_26px_rgba(23,59,94,.055)]">
+      <CardHeader className="border-b border-[#edf2f6] bg-[#fbfdff]">
+        <CardTitle className="text-[#183650]">Complaint Overview</CardTitle>
         <CardDescription>Active issues need attention; resolved issues remain visible as history.</CardDescription>
       </CardHeader>
 
@@ -46,7 +46,7 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
             <h3 className="font-semibold">Active Complaints</h3>
             <p className="text-xs text-muted-foreground">Assign or reassign staff for pending and in-progress complaints.</p>
           </div>
-          <Table>
+          <Table className="min-w-[760px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Student Name</TableHead>
@@ -68,11 +68,11 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
                   <TableCell className="min-w-64">
                     <form action={assignComplaint} className="flex items-center gap-2">
                       <input type="hidden" name="complaint_id" value={complaint.complaint_id} />
-                      <select name="staff_id" required defaultValue={complaint.assigned_staff_id?.toString() ?? ''} className="h-9 min-w-36 rounded-xl border border-[#dfe8df] bg-white px-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78a88a]">
+                      <select name="staff_id" required defaultValue={complaint.assigned_staff_id?.toString() ?? ''} className="h-9 min-w-36 rounded-xl border border-[#d6e2ec] bg-white px-3 text-xs text-[#29465f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8eb2cf]">
                         <option value="" disabled>Choose staff</option>
                         {staff.map((member) => <option key={member.staff_id} value={member.staff_id}>{member.staff_name} · {member.sector ?? member.role ?? 'Staff'}</option>)}
                       </select>
-                      <button disabled={staff.length === 0} className="h-9 rounded-xl bg-[#245b3d] px-3 text-xs font-semibold text-white shadow-sm hover:bg-[#1b4930] disabled:opacity-50">{complaint.assigned_staff_id ? 'Update' : 'Assign'}</button>
+                      <button disabled={staff.length === 0} className="h-9 rounded-xl bg-[#245B86] px-3 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#173B5E] disabled:opacity-50">{complaint.assigned_staff_id ? 'Update' : 'Assign'}</button>
                     </form>
                   </TableCell>
                 </TableRow>
@@ -114,7 +114,7 @@ export function RecentComplaintsTable({ complaints, staff }: { complaints: Dashb
         </ResolvedComplaintsToggle>
       </CardContent>
 
-      <CardFooter>
+      <CardFooter className="border-t border-[#edf2f6] bg-[#fbfdff]">
         <p className="text-sm text-muted-foreground">
           {pendingCount} pending · {inProgressCount} in progress · {resolvedComplaints.length} resolved in the latest {complaints.length} records
         </p>
