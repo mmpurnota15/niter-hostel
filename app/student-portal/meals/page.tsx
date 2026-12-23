@@ -122,11 +122,11 @@ export default async function StudentMealsPage() {
             <h1 className="mt-1 text-2xl font-semibold">My Meals</h1>
             <p className="mt-1 text-sm text-muted-foreground">{student.full_name} · {student.university_id}</p>
           </div>
-          <Link href="/student-portal" className="rounded-lg border border-border bg-white px-4 py-2 text-sm font-medium text-foreground transition hover:bg-secondary">Back to Student Portal</Link>
+          <Link href="/student-portal" className="rounded-lg border px-4 py-2 text-sm">Back to Student Portal</Link>
         </header>
 
         <section className="grid gap-4 sm:grid-cols-2">
-          <article className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
+          <article className="rounded-2xl border bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">Today's Lunch</p>
             <p className="mt-2 text-xl font-semibold">{lunchCollected ? 'Collected' : 'Not collected'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
@@ -140,7 +140,7 @@ export default async function StudentMealsPage() {
 
         <MealQrPanel lunchAvailable={!lunchCollected} dinnerAvailable={!dinnerCollected} hasCredits={availableCredits > 0} />
 
-        <section className="space-y-4 rounded-xl border border-border/70 bg-card p-5">
+        <section className="space-y-4 rounded-xl border bg-card p-5">
           <div>
             <h2 className="font-semibold">Meal balance and payment status</h2>
             <p className="mt-1 text-sm text-muted-foreground">Credits remaining from paid months, including eligible carry-forward credits.</p>
