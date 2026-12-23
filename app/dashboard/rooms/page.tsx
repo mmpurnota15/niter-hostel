@@ -68,7 +68,7 @@ export default async function RoomsPage() {
                       <span className={available <= 0 ? 'rounded-full bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive' : 'rounded-full bg-green-600/10 px-3 py-1 text-xs font-medium text-green-700'}>{available <= 0 ? 'Full' : 'Available'}</span>
                     </div>
                     <div className="flex items-center justify-between text-sm"><span className="text-muted-foreground">Occupancy</span><strong>{occupants.length} / {room.total_beds} beds</strong></div>
-                    <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${Math.min(100, (occupants.length / room.total_beds) * 100)}%` }} /></div>
+                    <div className="h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${room.total_beds > 0 ? Math.min(100, (occupants.length / room.total_beds) * 100) : 0}%` }} /></div>
                     {occupants.length ? (
                       <ul className="divide-y divide-border">
                         {occupants.map((student) => <li key={student.student_id} className="flex items-center justify-between gap-3 py-2 text-sm"><span className="min-w-0"><span className="block font-medium">{student.full_name}</span><span className="text-xs text-muted-foreground">{student.university_id}</span></span><RemoveRoomAssignmentForm studentId={student.student_id} /></li>)}
