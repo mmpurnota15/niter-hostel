@@ -62,16 +62,16 @@ export default async function MealCollectionPage({
   return (
     <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-5xl space-y-7">
-        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#d8e5f0] bg-gradient-to-br from-[#edf5fc] via-white to-[#f5f9fd] p-5 shadow-sm sm:p-7">
           <div>
-            <p className="text-sm text-muted-foreground">NITER Girls Hostel · Kitchen Staff</p>
-            <h1 className="mt-1 text-2xl font-semibold">Meal Collection</h1>
-            <p className="mt-1 text-sm text-muted-foreground">Record each student's lunch and dinner collection.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#52718d]">Dining services · Kitchen workspace</p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#173b5e] sm:text-3xl">Meal Collection</h1>
+            <p className="mt-2 text-sm leading-6 text-[#61778b]">Record each student's lunch and dinner collection.</p>
           </div>
           <Link href="/staff-portal" className="rounded-lg border px-4 py-2 text-sm">Back to Staff Portal</Link>
         </header>
 
-        <section className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
+        <section className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="grid gap-1 text-sm font-medium">Meal date
               <input type="date" name="date" value={selectedDate} max={localDate()} className="h-10 rounded-md border bg-background px-3" />
@@ -90,8 +90,8 @@ export default async function MealCollectionPage({
 
         <MealQrScanner />
 
-        <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
-          <div className="border-b border-border/70 bg-muted/30 p-4"><h2 className="font-semibold">Student roster</h2><p className="text-sm text-muted-foreground">Students are listed by University ID. Each meal can be recorded only once per day.</p></div>
+        <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+          <div className="border-b border-[#e5edf4] bg-[#f6f9fc] p-5"><h2 className="font-semibold">Student roster</h2><p className="text-sm text-muted-foreground">Students are listed by University ID. Each meal can be recorded only once per day.</p></div>
           {rows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No student records found.</p> : <div className="divide-y divide-border/70">
             {rows.map((student) => (
               <article key={student.student_id} className="grid gap-3 p-4 transition-colors hover:bg-secondary/35 sm:p-5 md:grid-cols-[minmax(0,1fr)_auto_auto] md:items-center">
