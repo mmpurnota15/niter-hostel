@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   DoorOpen, LayoutDashboard, History, KeyRound, MessageSquareWarning, ChartNoAxesCombined,
-  ShieldCheck, Megaphone, UtensilsCrossed, Users, UserRoundCog, GraduationCap, X,
+  ShieldCheck, Megaphone, UtensilsCrossed, Users, UserRoundCog, GraduationCap, CreditCard, X,
   type LucideIcon,
 } from 'lucide-react'
 import { SignOutButton } from '@/components/auth/sign-out-button'
@@ -28,6 +28,7 @@ const navigationGroups: NavigationGroup[] = [
   ] },
   { title: 'Hostel Services', items: [
     { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
+    { label: 'Payments & Receipts', href: '/dashboard/payments', icon: CreditCard },
     { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
     { label: 'Notice Board', href: '/dashboard/announcements', icon: Megaphone },
   ] },
