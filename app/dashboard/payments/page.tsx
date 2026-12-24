@@ -6,7 +6,7 @@ import { createClient } from '@/utils/supabase/server'
 import { recordHostelFeePayment, recordMealPayment, updateMealSettings } from './actions'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Meal Payments | NITER Girls Hostel' }
+export const metadata: Metadata = { title: 'Payments & Receipts | NITER Girls Hostel' }
 
 type Student = { student_id: number; university_id: string; full_name: string }
 type Payment = {
@@ -95,8 +95,8 @@ export default async function MealPaymentsPage({
       <div className="space-y-6">
         <header>
           <p className="text-sm text-muted-foreground">NITER Girls Hostel · Warden</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Meal Payments</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Record full monthly payments and manage meal-credit rules.</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Payments & Receipts</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Manage meal subscriptions and separate hostel fees, keep payment records, and issue printable receipts.</p>
         </header>
 
         {params.error && errors[params.error] && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{errors[params.error]}</p>}
@@ -105,7 +105,7 @@ export default async function MealPaymentsPage({
         <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
           <Link href="/dashboard/meals" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Daily Meal Records</Link>
           <Link href="/dashboard/meals/reports" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">Monthly Report</Link>
-          <Link href="/dashboard/payments" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Meal Payments</Link>
+          <Link href="/dashboard/payments" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Payments & Receipts</Link>
         </nav>
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
