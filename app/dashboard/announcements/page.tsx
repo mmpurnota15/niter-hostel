@@ -55,10 +55,11 @@ export default async function AnnouncementsPage() {
             { label: 'Drafts', value: draftCount, note: 'Not published yet', icon: Clock3, tone: 'bg-amber-50 text-amber-700' },
             { label: 'Expired', value: expiredCount, note: 'Past their expiry date', icon: CheckCircle2, tone: 'bg-slate-100 text-slate-600' },
           ].map(({ label, value, note, icon: Icon, tone }) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <a key={label} href="#all-announcements" className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]">
               <div className="flex items-start justify-between gap-3"><div><p className="text-sm font-medium text-slate-500">{label}</p><p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{value}</p></div><span className={`flex size-11 items-center justify-center rounded-xl ${tone}`}><Icon className="size-5" /></span></div>
               <p className="mt-3 text-xs text-slate-500">{note}</p>
-            </div>
+              <p className="mt-2 text-xs font-medium text-[#245B86]">View notices ↗</p>
+            </a>
           ))}
         </section>
 
@@ -70,7 +71,7 @@ export default async function AnnouncementsPage() {
           <div className="p-5 sm:p-6"><AnnouncementForm /></div>
         </section>
 
-        <section className="space-y-4">
+        <section id="all-announcements" className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div><h2 className="text-xl font-bold tracking-tight text-slate-900">All announcements</h2><p className="mt-1 text-sm text-slate-500">Manage published notices, drafts and expiry dates.</p></div>
             <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#245B86]">{rows.length} {rows.length === 1 ? 'notice' : 'notices'}</span>
