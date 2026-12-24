@@ -48,10 +48,11 @@ export default async function SecurityRecordsPage() {
             { label: 'Open incidents', value: openIncidents, note: 'Submitted or under review', icon: AlertTriangle, tone: 'bg-amber-50 text-amber-700' },
             { label: 'Resolved incidents', value: resolvedIncidents, note: 'Kept for record history', icon: CheckCircle2, tone: 'bg-emerald-50 text-emerald-700' },
           ].map(({ label, value, note, icon: Icon, tone }) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <a key={label} href={label.includes('incident') ? '#incident-reports' : '#visitor-register'} className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]">
               <div className="flex items-start justify-between gap-3"><div><p className="text-sm font-medium text-slate-500">{label}</p><p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">{value}</p></div><span className={`flex size-11 items-center justify-center rounded-xl ${tone}`}><Icon className="size-5" /></span></div>
               <p className="mt-3 text-xs text-slate-500">{note}</p>
-            </div>
+              <p className="mt-2 text-xs font-medium text-[#245B86]">View records ↗</p>
+            </a>
           ))}
         </section>
 
@@ -82,7 +83,7 @@ export default async function SecurityRecordsPage() {
           )}
         </section>
 
-        <section className="space-y-4">
+        <section id="incident-reports" className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-xl font-bold tracking-tight text-slate-900">Incident reports</h2><p className="mt-1 text-sm text-slate-500">Review security reports and record the Warden’s follow-up.</p></div><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{incidentRows.length} reports</span></div>
           {incidentRows.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center"><ShieldCheck className="mx-auto size-8 text-slate-400" /><h3 className="mt-3 font-semibold text-slate-900">No incident reports yet</h3><p className="mt-1 text-sm text-slate-500">Reports submitted by Security staff will appear here for review.</p></div>
