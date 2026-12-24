@@ -116,22 +116,22 @@ export default async function StudentMealsPage() {
   return (
     <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-4xl space-y-7">
-        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
+        <header className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-[#d8e5f0] bg-gradient-to-br from-[#edf5fc] via-white to-[#f5f9fd] p-5 shadow-sm sm:p-7">
           <div>
-            <p className="text-sm text-muted-foreground">NITER Girls Hostel · Student Portal</p>
-            <h1 className="mt-1 text-2xl font-semibold">My Meals</h1>
-            <p className="mt-1 text-sm text-muted-foreground">{student.full_name} · {student.university_id}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#52718d]">NITER Girls Hostel · Student portal</p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#173b5e] sm:text-3xl">My Meals</h1>
+            <p className="mt-2 text-sm text-[#61778b]">{student.full_name} · {student.university_id}</p>
           </div>
           <Link href="/student-portal" className="rounded-lg border px-4 py-2 text-sm">Back to Student Portal</Link>
         </header>
 
         <section className="grid gap-4 sm:grid-cols-2">
-          <article className="rounded-2xl border bg-card p-5 shadow-sm">
+          <article className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">Today's Lunch</p>
             <p className="mt-2 text-xl font-semibold">{lunchCollected ? 'Collected' : 'Not collected'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
           </article>
-          <article className="rounded-2xl border border-border/70 bg-card p-5">
+          <article className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">Today's Dinner</p>
             <p className="mt-2 text-xl font-semibold">{dinnerCollected ? 'Collected' : 'Not collected'}</p>
             <p className="mt-1 text-xs text-muted-foreground">{today}</p>
@@ -140,7 +140,7 @@ export default async function StudentMealsPage() {
 
         <MealQrPanel lunchAvailable={!lunchCollected} dinnerAvailable={!dinnerCollected} hasCredits={availableCredits > 0} />
 
-        <section className="space-y-4 rounded-xl border bg-card p-5">
+        <section className="space-y-4 rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
           <div>
             <h2 className="font-semibold">Meal balance and payment status</h2>
             <p className="mt-1 text-sm text-muted-foreground">Credits remaining from paid months, including eligible carry-forward credits.</p>
@@ -179,8 +179,8 @@ export default async function StudentMealsPage() {
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
-          <div className="border-b border-border/70 bg-muted/30 p-4">
+        <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+          <div className="border-b border-[#e5edf4] bg-[#f6f9fc] p-5">
             <h2 className="font-semibold">Recent meal history</h2>
             <p className="text-sm text-muted-foreground">The latest 60 recorded meal collections.</p>
           </div>
