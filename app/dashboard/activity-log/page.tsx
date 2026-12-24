@@ -75,7 +75,7 @@ export default async function ActivityLogPage() {
             <p className="mt-1 text-xs text-slate-500">Events in the latest 300 records</p>
             <p className="mt-2 text-xs font-medium text-[#245B86]">View activity ↗</p>
           </a>
-          <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03]">
+          <a href="#recent-activity" className="block rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03] transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">People represented</p>
               <span className="rounded-xl bg-indigo-50 p-2.5 text-indigo-700"><Users className="h-5 w-5" /></span>
@@ -84,7 +84,7 @@ export default async function ActivityLogPage() {
             <p className="mt-1 text-xs text-slate-500">Distinct recorded actors</p>
             <p className="mt-2 text-xs font-medium text-[#245B86]">View activity ↗</p>
           </a>
-          <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03]">
+          <a href="#recent-activity" className="block rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03] transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">Most recent event</p>
               <span className="rounded-xl bg-sky-50 p-2.5 text-sky-700"><Clock3 className="h-5 w-5" /></span>
