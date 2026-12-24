@@ -31,16 +31,53 @@ export default async function AccountsPage() {
     return { identifier: member.staff_code, name: member.staff_name, email: member.email, role: 'staff' as const, linked: linkedRole === 'staff', conflict: !!linkedRole && linkedRole !== 'staff' }
   })
 
+  const allAccounts = [...studentRows, ...staffRows]
+  const linkedCount = allAccounts.filter((account) => account.linked).length
+  const pendingCount = allAccounts.filter((account) => !account.linked && !account.conflict).length
+  const conflictCount = allAccounts.filter((account) => account.conflict).length
+  const stats = [
+    { label: 'Total accounts', value: allAccounts.length, detail: 'Registered students and staff', icon: '👥', tone: 'bg-[#e8f0f7] text-[#245b86]' },
+    { label: 'Login ready', value: linkedCount, detail: 'Accounts linked to a role', icon: '✓', tone: 'bg-[#e8f4ef] text-[#24704f]' },
+    { label: 'Needs setup', value: pendingCount, detail: 'Waiting for login creation', icon: '🔑', tone: 'bg-[#fff4e5] text-[#a45b16]' },
+  ]
+
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <header>
-          <h1 className="text-2xl font-semibold tracking-tight">Login Account Setup</h1>
-          <p className="mt-1 max-w-3xl text-sm text-muted-foreground">Create Supabase login accounts for registered students and staff. Each account is linked to its existing hostel record and assigned the correct application role.</p>
+        <header className="relative overflow-hidden rounded-2xl border border-[#dce6ef] bg-gradient-to-br from-white via-[#f7faff] to-[#e8f0f7] p-5 shadow-sm sm:p-7">
+          <div className="absolute -right-10 -top-14 size-44 rounded-full bg-[#dceaf6]/70 blur-2xl" />
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#52718e]">Access control · Warden workspace</p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#173b5e] sm:text-3xl">Login Account Setup</h1>
+            <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Create and manage portal login access for registered students and staff. Each account is connected to its existing hostel record and assigned the correct application role.</p>
+          </div>
         </header>
-        <div className="rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
-          <strong className="text-foreground">Important:</strong> Set a temporary password and share it privately with the account holder. Do not reuse your own admin password. Account creation confirms the email automatically, so no email invitation is sent.
+
+        <section aria-label="Account summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {stats.map((stat) => (
+            <div key={stat.label} className="rounded-2xl border border-[#dce6ef] bg-white p-4 shadow-[0_6px_22px_rgba(23,59,94,.045)] sm:p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-medium text-slate-600">{stat.label}</p>
+                  <p className="mt-2 text-3xl font-semibold tracking-tight text-[#173b5e]">{stat.value}</p>
+                  <p className="mt-1 text-xs text-slate-500">{stat.detail}</p>
+                </div>
+                <span className={`flex size-11 items-center justify-center rounded-xl text-xl ${stat.tone}`} aria-hidden="true">{stat.icon}</span>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {conflictCount > 0 && (
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <strong>{conflictCount} role conflict{conflictCount === 1 ? '' : 's'} need review.</strong> These IDs are already linked under a different role. Review the user_roles table before changing them.
+          </div>
+        )}
+
+        <div className="rounded-2xl border border-[#dce6ef] bg-[#f7faff] p-4 text-sm leading-6 text-slate-600">
+          <strong className="text-[#173b5e]">Password safety:</strong> Set a temporary password and share it privately with the account holder. Do not reuse your own admin password. Account creation confirms the email automatically, so no email invitation is sent.
         </div>
+
         <AccountSetup students={studentRows} staff={staffRows} />
       </div>
     </DashboardShell>
