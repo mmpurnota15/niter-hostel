@@ -96,7 +96,6 @@ export default async function StudentsPage() {
                 </div>
                 <span className={`flex size-11 items-center justify-center rounded-xl text-xl ${stat.tone}`} aria-hidden="true">{stat.icon}</span>
               </div>
-            </div>
           </a>
           ))}
         </section>
