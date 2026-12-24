@@ -88,7 +88,15 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
     if (row.meal_type === 'Dinner') counts.dinner += 1
     mealByDay.set(day, counts)
   }
-  const mealTrend = Array.from(mealByDay.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+  const daysInMonth = new Date(Date.UTC(selectedYear, selectedMonthNumber, 0)).getUTCDate()
+  const mealTrend = Array.from({ length: daysInMonth }, (_, index) => {
+    const day = String(index + 1).padStart(2, '0')
+    const date = `${selectedMonth}-${day}`
+    return { date, day: index + 1, ...(mealByDay.get(date) ?? { lunch: 0, dinner: 0 }) }
+  })
+  const mealChartMax = Math.max(4, ...mealTrend.map((item) => Math.max(item.lunch, item.dinner)))
+  const mealChartStep = Math.max(1, Math.ceil(mealChartMax / 4))
+  const mealChartTop = Math.ceil(mealChartMax / mealChartStep) * mealChartStep
   const paymentByMonth = new Map<string, number>()
   for (const row of paymentRowsAll) {
     const month = String(row.covered_month).slice(0, 7)
@@ -147,14 +155,34 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
         <section className="grid gap-5 xl:grid-cols-2">
           <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
             <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">Daily meal collection</h2><p className="mt-1 text-sm text-muted-foreground">Lunch and dinner collections across {monthLabel(selectedMonth)}</p></div><span className="rounded-full bg-[#e8f0f7] px-3 py-1 text-xs font-semibold text-[#245B86]">{mealRows.length} meals</span></div>
-            {mealTrend.length === 0 ? <p className="mt-6 rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">No meal collections recorded for this month.</p> : <div className="mt-5">
-              <div className="mb-3 flex flex-wrap gap-4 text-xs text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-full bg-[#245B86]" /> Lunch</span><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-full bg-[#60A5FA]" /> Dinner</span></div>
-              <svg viewBox="0 0 320 150" role="img" aria-label="Daily lunch and dinner collection trend" className="h-auto w-full overflow-visible">
-                {[25, 65, 105].map((y) => <line key={y} x1="10" x2="310" y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 4" />)}
-                {(() => { const max = Math.max(1, ...mealTrend.flatMap(([, v]) => [v.lunch, v.dinner])); const x = (i: number) => mealTrend.length === 1 ? 160 : 12 + i * 296 / (mealTrend.length - 1); const y = (v: number) => 112 - v / max * 88; const lunchPoints = mealTrend.map(([, v], i) => `${x(i)},${y(v.lunch)}`).join(' '); const dinnerPoints = mealTrend.map(([, v], i) => `${x(i)},${y(v.dinner)}`).join(' '); return <><polyline points={lunchPoints} fill="none" stroke="#245B86" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /> <polyline points={dinnerPoints} fill="none" stroke="#60A5FA" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />{mealTrend.map(([day, v], i) => <g key={day}><circle cx={x(i)} cy={y(v.lunch)} r="3" fill="#245B86" /><circle cx={x(i)} cy={y(v.dinner)} r="3" fill="#60A5FA" /></g>)}</> })()}
-              </svg>
-              <div className="mt-1 flex justify-between text-[11px] text-slate-500"><span>{mealTrend[0][0].slice(5)}</span><span>{mealTrend[Math.floor((mealTrend.length - 1) / 2)][0].slice(5)}</span><span>{mealTrend[mealTrend.length - 1][0].slice(5)}</span></div>
-            </div>}
+            <div className="mt-5">
+              <div className="mb-4 flex flex-wrap gap-4 text-xs text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-sm bg-[#245B86]" /> Lunch</span><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-sm bg-[#8BBCE8]" /> Dinner</span></div>
+              {mealRows.length === 0 ? <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">No meal collections recorded for this month.</p> : <>
+                <div className="flex items-stretch gap-2">
+                  <div className="flex w-7 shrink-0 flex-col justify-between pb-7 pt-1 text-right text-[10px] tabular-nums text-slate-400">
+                    {[4, 3, 2, 1, 0].map((tick) => <span key={tick}>{mealChartStep * tick}</span>)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <svg viewBox="0 0 620 190" role="img" aria-label={`Daily lunch and dinner collections for ${monthLabel(selectedMonth)}`} className="h-auto w-full">
+                      {[18, 54, 90, 126, 162].map((y, index) => <line key={y} x1="4" x2="616" y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 4" />)}
+                      {mealTrend.map((item, index) => {
+                        const slot = 612 / daysInMonth
+                        const x = 4 + index * slot + slot * 0.18
+                        const barWidth = Math.max(2, slot * 0.27)
+                        const lunchHeight = item.lunch / (mealChartStep * 4) * 144
+                        const dinnerHeight = item.dinner / (mealChartStep * 4) * 144
+                        return <g key={item.date}>
+                          <rect x={x} y={162 - lunchHeight} width={barWidth} height={lunchHeight} rx="1.5" fill="#245B86"><title>{`Day ${item.day}: ${item.lunch} lunch collections`}</title></rect>
+                          <rect x={x + barWidth + 1} y={162 - dinnerHeight} width={barWidth} height={dinnerHeight} rx="1.5" fill="#8BBCE8"><title>{`Day ${item.day}: ${item.dinner} dinner collections`}</title></rect>
+                        </g>
+                      })}
+                      {mealTrend.filter((item) => item.day === 1 || item.day % 5 === 0 || item.day === daysInMonth).map((item) => <text key={item.day} x={4 + (item.day - 0.5) * (612 / daysInMonth)} y="183" textAnchor="middle" fontSize="10" fill="#64748b">{item.day}</text>)}
+                    </svg>
+                  </div>
+                </div>
+                <p className="mt-2 text-xs text-slate-500">Each pair of bars represents one calendar day. Days without collections are shown as zero.</p>
+              </>}
+            </div>
           </article>
 
           <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
