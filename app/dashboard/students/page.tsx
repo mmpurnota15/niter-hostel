@@ -84,7 +84,7 @@ export default async function StudentsPage() {
 
         <section aria-label="Student summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-[#dce6ef] bg-white p-4 shadow-[0_6px_22px_rgba(23,59,94,.045)] sm:p-5">
+            <a key={stat.label} href={stat.label === "Not assigned" ? "/dashboard/rooms#room-allocation" : stat.label === "Room assigned" ? "/dashboard/rooms" : "#student-directory"} className="group block rounded-2xl border border-[#dce6ef] bg-white p-4 shadow-[0_6px_22px_rgba(23,59,94,.045)] transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA] focus-visible:ring-offset-2 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-slate-600">{stat.label}</p>
@@ -94,11 +94,12 @@ export default async function StudentsPage() {
                 <span className={`flex size-11 items-center justify-center rounded-xl text-xl ${stat.tone}`} aria-hidden="true">{stat.icon}</span>
               </div>
             </div>
+          </a>
           ))}
         </section>
 
         <StudentForm />
-        <StudentsTable students={studentRows} roomNumbers={Object.fromEntries(roomNumbers)} roomOptions={roomOptions} />
+        <div id="student-directory"><StudentsTable students={studentRows} roomNumbers={Object.fromEntries(roomNumbers)} roomOptions={roomOptions} /></div>
       </div>
     </DashboardShell>
   )
