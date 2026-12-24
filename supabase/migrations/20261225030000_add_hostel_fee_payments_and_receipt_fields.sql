@@ -93,7 +93,7 @@ begin
 end;
 $function$;
 
-revoke all on function public.admin_record_hostel_fee_payment(integer, text, text, numeric, text, text, text) from public;
+revoke all on function public.admin_record_hostel_fee_payment(integer, text, text, numeric, text, text, text) from public, anon;
 grant execute on function public.admin_record_hostel_fee_payment(integer, text, text, numeric, text, text, text) to authenticated;
 
 create or replace function public.admin_record_meal_payment_with_method(
@@ -157,5 +157,5 @@ exception
 end;
 $function$;
 
-revoke all on function public.admin_record_meal_payment_with_method(integer, date, numeric, text, text) from public;
+revoke all on function public.admin_record_meal_payment_with_method(integer, date, numeric, text, text) from public, anon;
 grant execute on function public.admin_record_meal_payment_with_method(integer, date, numeric, text, text) to authenticated;
