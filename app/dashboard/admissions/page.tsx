@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ClipboardList, FileCheck2, MessageSquareText, Users, BedDouble } from 'lucide-react'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
@@ -78,26 +79,52 @@ export default async function AdmissionsPage() {
   const correctionCount = applications.filter((application) => application.status === 'needs_correction').length
   const approvedCount = applications.filter((application) => application.status === 'approved_awaiting_room').length
   const admittedCount = applications.filter((application) => application.status === 'admitted').length
+  const stats = [
+    { label: 'Awaiting review', value: pendingCount, detail: 'Applications needing a decision', icon: ClipboardList, tone: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' },
+    { label: 'Correction requested', value: correctionCount, detail: 'Applicants asked to update details', icon: MessageSquareText, tone: 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300' },
+    { label: 'Approved · awaiting room', value: approvedCount, detail: 'Student record created', icon: FileCheck2, tone: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' },
+    { label: 'Room assigned', value: admittedCount, detail: 'Admission process completed', icon: BedDouble, tone: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' },
+  ]
 
   return (
     <DashboardShell>
-      <div className="mx-auto w-full max-w-7xl space-y-7 px-4 py-6 sm:px-6 lg:px-8">
-        <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Student admissions</p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Admission Applications</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Review applicant information, compare resubmissions and make admission decisions.</p>
+      <div className="space-y-7">
+        <header className="relative overflow-hidden rounded-2xl border border-blue-200/70 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-5 shadow-sm dark:border-blue-900/60 dark:from-slate-900 dark:via-card dark:to-blue-950/40 sm:p-7">
+          <div className="relative z-10 flex items-start gap-4">
+            <div className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-200 sm:flex"><Users className="size-6" /></div>
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Admissions · Warden workspace</p>
+              <h1 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Admission Applications</h1>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Review applicant details, compare submitted documents and track each application through to room allocation.</p>
+            </div>
           </div>
+          <div className="pointer-events-none absolute -right-8 -top-12 size-48 rounded-full border-[28px] border-blue-100/60 dark:border-blue-900/20" />
+          <div className="pointer-events-none absolute -bottom-24 right-28 size-48 rounded-full bg-sky-100/50 blur-2xl dark:bg-blue-900/20" />
         </header>
 
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Awaiting review</p><p className="mt-2 text-2xl font-semibold tabular-nums">{pendingCount}</p></div>
-          <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Correction requested</p><p className="mt-2 text-2xl font-semibold tabular-nums">{correctionCount}</p></div>
-          <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Approved · awaiting room</p><p className="mt-2 text-2xl font-semibold tabular-nums">{approvedCount}</p></div>
-          <div className="rounded-2xl border border-border bg-card p-4"><p className="text-xs text-muted-foreground">Room assigned</p><p className="mt-2 text-2xl font-semibold tabular-nums">{admittedCount}</p></div>
-        </div>
+        <section aria-label="Admission overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map(({ label, value, detail, icon: Icon, tone }) => (
+            <article key={label} className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+              <div className="flex items-start justify-between gap-3">
+                <div><p className="text-sm font-medium text-muted-foreground">{label}</p><p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{value}</p></div>
+                <div className={"flex size-11 items-center justify-center rounded-xl " + tone}><Icon className="size-5" /></div>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">{detail}</p>
+            </article>
+          ))}
+        </section>
 
-        <AdmissionReviewList applications={result} />
+        <section className="space-y-4">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Applicant queue</p>
+              <h2 className="mt-1 text-xl font-semibold tracking-tight">Applications to review</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Open each application to review its information, history and decision options.</p>
+            </div>
+            <p className="text-sm font-medium text-muted-foreground">{applications.length} {applications.length === 1 ? 'application' : 'applications'} total</p>
+          </div>
+          <AdmissionReviewList applications={result} />
+        </section>
       </div>
     </DashboardShell>
   )
