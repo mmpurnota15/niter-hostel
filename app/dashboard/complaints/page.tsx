@@ -75,12 +75,12 @@ export default async function ComplaintsPage() {
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-[#60788e]">Total complaints</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p></div>
-          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-[#60788e]">Active complaints</p><p className="mt-2 text-2xl font-semibold tabular-nums">{activeRows.length}</p></div>
-          <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-[#60788e]">Resolved · history</p><p className="mt-2 text-2xl font-semibold tabular-nums">{resolvedRows.length}</p></div>
+          <a href="#active-complaints" className="block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]"><p className="text-sm text-[#60788e]">Total complaints</p><p className="mt-1 text-2xl font-semibold">{rows.length}</p><p className="mt-2 text-xs text-[#60788e]">View complaint records ↗</p></a>
+          <a href="#active-complaints" className="block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]"><p className="text-sm text-[#60788e]">Active complaints</p><p className="mt-2 text-2xl font-semibold tabular-nums">{activeRows.length}</p><p className="mt-2 text-xs text-[#60788e]">Review open issues ↗</p></a>
+          <a href="#resolved-complaints" className="block rounded-2xl border border-border/70 bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><p className="text-sm text-[#60788e]">Resolved · history</p><p className="mt-2 text-2xl font-semibold tabular-nums">{resolvedRows.length}</p><p className="mt-2 text-xs text-muted-foreground">Open resolved history ↗</p></a>
         </div>
 
-        <section className="space-y-4">
+        <section id="active-complaints" className="space-y-4">
           <div>
             <h2 className="text-lg font-semibold text-[#183650]">Active Complaints</h2>
             <p className="text-sm text-muted-foreground">Pending and in-progress issues that still need attention.</p>
@@ -92,7 +92,7 @@ export default async function ComplaintsPage() {
           )}
         </section>
 
-        <ResolvedComplaintsToggle count={resolvedRows.length}>
+        <div id="resolved-complaints"><ResolvedComplaintsToggle count={resolvedRows.length}>
           <div className="space-y-4">
           {resolvedRows.length === 0 ? (
             <div className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">No resolved complaints yet.</div>
@@ -100,7 +100,7 @@ export default async function ComplaintsPage() {
             <div className="space-y-4">{resolvedRows.map((complaint) => <ComplaintCard key={complaint.complaint_id} complaint={complaint} />)}</div>
           )}
           </div>
-        </ResolvedComplaintsToggle>
+        </ResolvedComplaintsToggle></div>
       </div>
     </DashboardShell>
   )
