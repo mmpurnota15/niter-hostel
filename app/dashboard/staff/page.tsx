@@ -34,8 +34,8 @@ export default async function StaffPage() {
     count: rows.filter((member) => member.sector === sector.name).length,
   }))
   const stats = [
-    { label: 'Total staff', value: rows.length, detail: 'Registered team members', icon: Users, tone: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' },
-    ...counts.map((sector) => ({ label: sector.name, value: sector.count, detail: sector.description, icon: sector.icon, tone: sector.tone })),
+    { label: 'Total staff', value: rows.length, detail: 'Registered team members', icon: Users, tone: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300', href: '#staff-directory' },
+    ...counts.map((sector) => ({ label: sector.name, value: sector.count, detail: sector.description, icon: sector.icon, tone: sector.tone, href: sector.count > 0 ? `#staff-${sector.name.toLowerCase()}` : '#staff-directory' })),
   ]
 
   return (
@@ -52,8 +52,8 @@ export default async function StaffPage() {
         </header>
 
         <section aria-label="Staff overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map(({ label, value, detail, icon: Icon, tone }) => (
-            <a key={label} href="#staff-directory" className="group block rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          {stats.map(({ label, value, detail, icon: Icon, tone, href }) => (
+            <a key={label} href={href} className="group block rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
               <div className="flex items-start justify-between gap-3">
                 <div><p className="text-sm font-medium text-muted-foreground">{label}</p><p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{value}</p></div>
                 <div className={`flex size-11 items-center justify-center rounded-xl ${tone}`}><Icon className="size-5" /></div>
@@ -95,7 +95,7 @@ export default async function StaffPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {rows.map((member) => {
+                    {rows.map((member, index) => {
                       const sectorTone = member.sector === 'Kitchen'
                         ? 'bg-amber-500/10 text-amber-700 dark:text-amber-300'
                         : member.sector === 'Security'
@@ -104,7 +104,7 @@ export default async function StaffPage() {
                             ? 'bg-violet-500/10 text-violet-700 dark:text-violet-300'
                             : 'bg-muted text-muted-foreground'
                       return (
-                        <tr key={member.staff_id} className="transition-colors hover:bg-muted/25">
+                        <tr key={member.staff_id} id={member.sector && rows.findIndex((candidate) => candidate.sector === member.sector) === index ? `staff-${member.sector.toLowerCase()}` : undefined} className="transition-colors hover:bg-muted/25">
                           <td className="px-5 py-4">
                             <div className="flex items-center gap-3">
                               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-semibold text-primary">{member.staff_name.split(' ').map((part) => part[0]).slice(0, 2).join('').toUpperCase()}</div>
