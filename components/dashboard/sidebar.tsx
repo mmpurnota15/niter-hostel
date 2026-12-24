@@ -18,6 +18,7 @@ const navigationGroups: NavigationGroup[] = [
   { title: 'Overview', items: [
     { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },
     { label: 'Analytics & Reports', href: '/dashboard/reports', icon: ChartNoAxesCombined },
+    { label: 'Payments & Receipts', href: '/dashboard/payments', icon: CreditCard },
   ] },
   { title: 'People & Rooms', items: [
     { label: 'Students', href: '/dashboard/students', icon: Users },
@@ -28,7 +29,6 @@ const navigationGroups: NavigationGroup[] = [
   ] },
   { title: 'Hostel Services', items: [
     { label: 'Meal System', href: '/dashboard/meals', icon: UtensilsCrossed },
-    { label: 'Payments & Receipts', href: '/dashboard/payments', icon: CreditCard },
     { label: 'Complaints', href: '/dashboard/complaints', icon: MessageSquareWarning },
     { label: 'Notice Board', href: '/dashboard/announcements', icon: Megaphone },
   ] },
