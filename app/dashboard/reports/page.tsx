@@ -31,6 +31,8 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
   const requestedMonth = params.month ?? ''
   const selectedMonth = /^\d{4}-\d{2}$/.test(requestedMonth) && !Number.isNaN(Date.parse(`${requestedMonth}-01T00:00:00Z`)) ? requestedMonth : dhakaMonth()
   const { start, end } = monthBounds(selectedMonth)
+  const [selectedYear, selectedMonthNumber] = selectedMonth.split('-').map(Number)
+  const paymentRangeStart = new Date(Date.UTC(selectedYear, selectedMonthNumber - 6, 1)).toISOString().slice(0, 10)
   const supabase = await createClient()
 
   const [
@@ -47,7 +49,7 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
     supabase.from('staff').select('staff_id, staff_name, sector, role').order('staff_name'),
     supabase.from('complaints').select('complaint_id, status, date_filed').gte('date_filed', start).lte('date_filed', `${end}T23:59:59`),
     supabase.from('meal_collections').select('collection_id, meal_type, meal_date').gte('meal_date', start).lte('meal_date', end),
-    supabase.from('meal_payments').select('payment_id, student_id, amount_paid, covered_month').eq('covered_month', start),
+    supabase.from('meal_payments').select('payment_id, student_id, amount_paid, covered_month').gte('covered_month', paymentRangeStart).lte('covered_month', start),
     supabase.from('activity_logs').select('activity_id, actor_identifier, actor_role, action, entity, record_id, created_at').gte('created_at', `${start}T00:00:00`).lte('created_at', `${end}T23:59:59`).order('created_at', { ascending: false }).limit(300),
   ])
 
@@ -62,7 +64,8 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
   const staffRows = staff ?? []
   const complaintRows = complaints ?? []
   const mealRows = meals ?? []
-  const paymentRows = payments ?? []
+  const paymentRowsAll = payments ?? []
+  const paymentRows = paymentRowsAll.filter((row) => row.covered_month === start)
   const activityRows = activities ?? []
   const occupiedBeds = studentRows.filter((student) => student.room_id !== null).length
   const totalBeds = roomRows.reduce((sum, room) => sum + Number(room.total_beds || 0), 0)
@@ -77,6 +80,26 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
   const activityByEntity = new Map<string, number>()
   for (const row of activityRows) activityByEntity.set(row.entity, (activityByEntity.get(row.entity) ?? 0) + 1)
   const maxActivity = Math.max(1, ...activityByEntity.values())
+  const mealByDay = new Map<string, { lunch: number; dinner: number }>()
+  for (const row of mealRows) {
+    const day = String(row.meal_date).slice(0, 10)
+    const counts = mealByDay.get(day) ?? { lunch: 0, dinner: 0 }
+    if (row.meal_type === 'Lunch') counts.lunch += 1
+    if (row.meal_type === 'Dinner') counts.dinner += 1
+    mealByDay.set(day, counts)
+  }
+  const mealTrend = Array.from(mealByDay.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+  const paymentByMonth = new Map<string, number>()
+  for (const row of paymentRowsAll) {
+    const month = String(row.covered_month).slice(0, 7)
+    paymentByMonth.set(month, (paymentByMonth.get(month) ?? 0) + Number(row.amount_paid || 0))
+  }
+  const paymentTrend = Array.from({ length: 6 }, (_, index) => {
+    const date = new Date(Date.UTC(selectedYear, selectedMonthNumber - 6 + index, 1))
+    const key = date.toISOString().slice(0, 7)
+    return { month: new Intl.DateTimeFormat('en', { month: 'short' }).format(date), amount: paymentByMonth.get(key) ?? 0 }
+  })
+  const maxPayment = Math.max(1, ...paymentTrend.map((item) => item.amount))
   const sectorCounts = new Map<string, number>()
   for (const member of staffRows) {
     const sector = member.sector || member.role || 'Other'
@@ -123,12 +146,34 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
 
         <section className="grid gap-5 xl:grid-cols-2">
           <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
+            <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">Daily meal collection</h2><p className="mt-1 text-sm text-muted-foreground">Lunch and dinner collections across {monthLabel(selectedMonth)}</p></div><span className="rounded-full bg-[#e8f0f7] px-3 py-1 text-xs font-semibold text-[#245B86]">{mealRows.length} meals</span></div>
+            {mealTrend.length === 0 ? <p className="mt-6 rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">No meal collections recorded for this month.</p> : <div className="mt-5">
+              <div className="mb-3 flex flex-wrap gap-4 text-xs text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-full bg-[#245B86]" /> Lunch</span><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-full bg-[#60A5FA]" /> Dinner</span></div>
+              <svg viewBox="0 0 320 150" role="img" aria-label="Daily lunch and dinner collection trend" className="h-auto w-full overflow-visible">
+                {[25, 65, 105].map((y) => <line key={y} x1="10" x2="310" y1={y} y2={y} stroke="#e2e8f0" strokeDasharray="3 4" />)}
+                {(() => { const max = Math.max(1, ...mealTrend.flatMap(([, v]) => [v.lunch, v.dinner])); const x = (i: number) => mealTrend.length === 1 ? 160 : 12 + i * 296 / (mealTrend.length - 1); const y = (v: number) => 112 - v / max * 88; const lunchPoints = mealTrend.map(([, v], i) => `${x(i)},${y(v.lunch)}`).join(' '); const dinnerPoints = mealTrend.map(([, v], i) => `${x(i)},${y(v.dinner)}`).join(' '); return <><polyline points={lunchPoints} fill="none" stroke="#245B86" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" /> <polyline points={dinnerPoints} fill="none" stroke="#60A5FA" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />{mealTrend.map(([day, v], i) => <g key={day}><circle cx={x(i)} cy={y(v.lunch)} r="3" fill="#245B86" /><circle cx={x(i)} cy={y(v.dinner)} r="3" fill="#60A5FA" /></g>)}</> })()}
+              </svg>
+              <div className="mt-1 flex justify-between text-[11px] text-slate-500"><span>{mealTrend[0][0].slice(5)}</span><span>{mealTrend[Math.floor((mealTrend.length - 1) / 2)][0].slice(5)}</span><span>{mealTrend[mealTrend.length - 1][0].slice(5)}</span></div>
+            </div>}
+          </article>
+
+          <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
             <div><h2 className="font-semibold">Complaint status</h2><p className="mt-1 text-sm text-muted-foreground">Monthly complaint records by current status</p></div>
-            <div className="mt-5 space-y-4">
-              <div><div className="mb-1.5 flex justify-between text-sm"><span>Active / unresolved</span><strong>{openComplaints}</strong></div><div className="h-2.5 rounded-full bg-amber-100"><div className="h-full rounded-full bg-amber-500" style={{ width: complaintRows.length ? `${openComplaints / complaintRows.length * 100}%` : '0%' }} /></div></div>
-              <div><div className="mb-1.5 flex justify-between text-sm"><span>Resolved</span><strong>{resolvedComplaints}</strong></div><div className="h-2.5 rounded-full bg-blue-100"><div className="h-full rounded-full bg-blue-600" style={{ width: complaintRows.length ? `${resolvedComplaints / complaintRows.length * 100}%` : '0%' }} /></div></div>
+            <div className="mt-5 flex flex-wrap items-center gap-6">
+              <div className="relative size-36 shrink-0 rounded-full" style={{ background: complaintRows.length ? `conic-gradient(#245B86 0% ${resolvedComplaints / complaintRows.length * 100}%, #F59E0B ${resolvedComplaints / complaintRows.length * 100}% 100%)` : '#e2e8f0' }}><div className="absolute inset-4 flex flex-col items-center justify-center rounded-full bg-white"><strong className="text-2xl text-[#173B5E]">{complaintRows.length}</strong><span className="text-[10px] text-slate-500">complaints</span></div></div>
+              <div className="min-w-[130px] flex-1 space-y-3 text-sm"><div className="flex items-center justify-between gap-3"><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-full bg-[#245B86]" /> Resolved</span><strong>{resolvedComplaints}</strong></div><div className="flex items-center justify-between gap-3"><span className="inline-flex items-center gap-2"><i className="size-2.5 rounded-full bg-amber-500" /> Active / unresolved</span><strong>{openComplaints}</strong></div><p className="text-xs text-slate-500">{complaintRows.length ? Math.round(resolvedComplaints / complaintRows.length * 100) : 0}% resolved in selected month</p></div>
             </div>
             <Link href="/dashboard/complaints" className="mt-5 inline-flex text-sm font-medium text-primary hover:underline">Manage complaints →</Link>
+          </article>
+        </section>
+
+        <section className="grid gap-5 xl:grid-cols-2">
+          <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
+            <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 className="font-semibold">Meal payments</h2><p className="mt-1 text-sm text-muted-foreground">Recorded payment totals over six months</p></div><span className="rounded-full bg-[#e8f0f7] px-3 py-1 text-xs font-semibold text-[#245B86]">BDT</span></div>
+            <div className="mt-6 flex h-40 items-end gap-3 border-b border-slate-200 px-1">
+              {paymentTrend.map((item) => <div key={item.month} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2"><span className="text-[10px] font-medium text-slate-600">{item.amount ? item.amount.toLocaleString('en-BD') : '—'}</span><div className="w-full max-w-12 rounded-t-md bg-[#245B86] transition-all" style={{ height: `${item.amount ? Math.max(5, item.amount / maxPayment * 100) : 2}%`, opacity: item.amount ? 1 : 0.18 }} /><span className="text-[11px] text-slate-500">{item.month}</span></div>)}
+            </div>
+            <p className="mt-3 text-xs text-slate-500">Selected month total: <strong className="text-[#173B5E]">৳{paymentTotal.toLocaleString('en-BD')}</strong>. Months without payment records are shown as zero.</p>
           </article>
 
           <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
