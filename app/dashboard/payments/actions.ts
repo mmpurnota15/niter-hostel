@@ -36,6 +36,8 @@ export async function recordMealPayment(formData: FormData) {
   const studentId = Number(formData.get('student_id'))
   const monthValue = String(formData.get('covered_month') ?? '')
   const amount = Number(formData.get('amount_paid'))
+  const paymentMethod = String(formData.get('payment_method') ?? 'Cash')
+  const transactionReference = String(formData.get('transaction_reference') ?? '').trim()
 
   if (!Number.isInteger(studentId) || studentId < 1 || !/^\d{4}-\d{2}$/.test(monthValue) || !Number.isFinite(amount) || amount <= 0) {
     redirect('/dashboard/payments?error=invalid')
