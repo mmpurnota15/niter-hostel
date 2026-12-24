@@ -115,7 +115,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
         </Panel>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">\n
+      <div className="grid gap-4 md:grid-cols-2">
         <Link href="/dashboard/announcements" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#dce7f0] bg-gradient-to-r from-[#edf4fa] to-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-md">
           <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-white text-[#245B86] shadow-sm"><Megaphone className="size-5" /></span><div><p className="text-sm font-bold text-[#183650]">Notice board</p><p className="mt-1 text-xs text-slate-500">Publish updates for students and staff</p></div></div><ArrowUpRight className="size-4 shrink-0 text-[#6e8da8] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
