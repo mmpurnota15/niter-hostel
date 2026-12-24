@@ -77,6 +77,7 @@ export default async function AdmissionsPage() {
   const pendingCount = applications.filter((application) => ['pending', 'in_review'].includes(application.status)).length
   const correctionCount = applications.filter((application) => application.status === 'needs_correction').length
   const approvedCount = applications.filter((application) => application.status === 'approved_awaiting_room').length
+  const admittedCount = applications.filter((application) => application.status === 'admitted').length
 
   return (
     <DashboardShell>
