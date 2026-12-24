@@ -106,3 +106,39 @@ export async function recordHostelFeePayment(formData: FormData) {
   revalidatePath('/student-portal/meals')
   redirect('/dashboard/payments?saved=hostel-payment')
 }
+
+
+export async function recordStaffSalaryPayment(formData: FormData) {
+  await requireRole('admin')
+  const staffId = Number(formData.get('staff_id'))
+  const monthValue = String(formData.get('salary_month') ?? '')
+  const amount = Number(formData.get('amount_paid'))
+  const paymentMethod = String(formData.get('payment_method') ?? '')
+  const transactionReference = String(formData.get('transaction_reference') ?? '').trim()
+  const notes = String(formData.get('notes') ?? '').trim()
+
+  if (!Number.isInteger(staffId) || staffId < 1 || !/^\\d{4}-\\d{2}$/.test(monthValue) ||
+      !Number.isFinite(amount) || amount <= 0 ||
+      !['Cash', 'Bank Transfer', 'bKash', 'Nagad', 'Other'].includes(paymentMethod)) {
+    redirect('/dashboard/payments?error=salary-invalid')
+  }
+
+  const supabase = await createClient()
+  const { error } = await supabase.rpc('admin_record_staff_salary_payment', {
+    p_staff_id: staffId,
+    p_salary_month: `${monthValue}-01`,
+    p_amount_paid: amount,
+    p_payment_method: paymentMethod,
+    p_transaction_reference: transactionReference || null,
+    p_notes: notes || null,
+  })
+  if (error) {
+    if (error.message.includes('SALARY_ALREADY_RECORDED_FOR_MONTH')) redirect('/dashboard/payments?error=salary-duplicate')
+    if (error.message.includes('STAFF_NOT_FOUND')) redirect('/dashboard/payments?error=staff')
+    console.error('Staff salary payment recording failed:', error.message)
+    redirect('/dashboard/payments?error=failed')
+  }
+  revalidatePath('/dashboard/payments')
+  revalidatePath('/staff-portal/payments')
+  redirect('/dashboard/payments?saved=salary')
+}
