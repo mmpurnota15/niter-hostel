@@ -30,7 +30,6 @@ create index if not exists hostel_fee_payments_category_idx
 
 alter table public.hostel_fee_payments enable row level security;
 grant select on public.hostel_fee_payments to authenticated;
-grant usage, select on sequence public.hostel_fee_payments_payment_id_seq to authenticated;
 
 drop policy if exists "Admins and students view own hostel fee payments" on public.hostel_fee_payments;
 create policy "Admins and students view own hostel fee payments"
