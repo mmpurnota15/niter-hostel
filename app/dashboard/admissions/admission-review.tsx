@@ -1,6 +1,7 @@
 'use client'
 
 import { useActionState } from 'react'
+import { FileText, Clock3, ShieldCheck, UserRound, ExternalLink, History } from 'lucide-react'
 import { reviewHostelApplication, type AdmissionReviewState } from './actions'
 
 type Submission = {
@@ -47,7 +48,7 @@ function formatDate(value: string) {
 
 function Detail({ label, value }: { label: string; value?: string }) {
   if (!value) return null
-  return <div><p className="text-xs text-muted-foreground">{label}</p><p className="mt-0.5 break-words text-sm font-medium">{value}</p></div>
+  return <div className="min-w-0"><p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p><p className="mt-1 break-words text-sm font-medium text-foreground">{value}</p></div>
 }
 
 function ApplicationCard({ application }: { application: Application }) {
@@ -60,23 +61,27 @@ function ApplicationCard({ application }: { application: Application }) {
   const latest = application.submissions[application.submissions.length - 1]
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Application #{application.application_id}</p>
-          <h2 className="mt-1 text-lg font-semibold">{application.full_name}</h2>
-          <p className="mt-1 font-mono text-xs text-muted-foreground">{application.university_id}</p>
+    <article className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm">
+      <div className="h-1.5 bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-400" />
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border bg-gradient-to-r from-blue-50/70 to-transparent px-5 py-5 dark:from-blue-950/20 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-200"><UserRound className="size-5" /></div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Application #{application.application_id}</p>
+            <h2 className="mt-1 truncate text-lg font-semibold tracking-tight">{application.full_name}</h2>
+            <p className="mt-1 font-mono text-xs text-muted-foreground">{application.university_id}</p>
+          </div>
         </div>
-        <span className={`rounded-full px-3 py-1.5 text-xs font-semibold ${statusStyles[application.status] ?? 'bg-muted text-foreground'}`}>
+        <span className={`inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-semibold ${statusStyles[application.status] ?? 'bg-muted text-foreground'}`}>
           {formatStatus(application.status)}
         </span>
       </div>
 
       <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="space-y-5">
-          <section>
-            <h3 className="mb-3 text-sm font-semibold">Applicant information</h3>
-            <div className="grid gap-4 sm:grid-cols-2">
+        <div className="min-w-0 space-y-5">
+          <section className="rounded-xl border border-border/70 p-4 sm:p-5">
+            <div className="mb-4 flex items-center gap-2"><UserRound className="size-4 text-primary" /><h3 className="text-sm font-semibold">Applicant information</h3></div>
+            <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
               <Detail label="Email" value={application.email} />
               <Detail label="Phone" value={application.phone} />
               <Detail label="Department" value={application.department} />
@@ -97,11 +102,11 @@ function ApplicationCard({ application }: { application: Application }) {
           <section>
             <h3 className="mb-3 text-sm font-semibold">Submission history</h3>
             <div className="space-y-3">
-              {application.submissions.map((submission) => (
-                <div key={submission.submission_id} className="rounded-xl border border-border p-4">
+              {application.submissions.map((submission, index) => (
+                <div key={submission.submission_id} className={index === application.submissions.length - 1 ? "rounded-xl border border-blue-200 bg-blue-50/50 p-4 dark:border-blue-900 dark:bg-blue-950/20" : "rounded-xl border border-border p-4"}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold">Version {submission.revision_number}</p>
-                    <p className="text-xs text-muted-foreground">{formatDate(submission.submitted_at)}</p>
+                    <p className="flex items-center gap-2 text-sm font-semibold"><FileText className="size-4 text-primary" />Version {submission.revision_number}{index === application.submissions.length - 1 && <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:bg-blue-900/60 dark:text-blue-200">Latest</span>}</p>
+                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Clock3 className="size-3.5" />{formatDate(submission.submitted_at)}</p>
                   </div>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <Detail label="Name" value={submission.submission_data.full_name} />
@@ -120,8 +125,8 @@ function ApplicationCard({ application }: { application: Application }) {
                   {submission.documents.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {submission.documents.map((document) => (
-                        <a key={document.url} href={document.url} target="_blank" rel="noreferrer" className="inline-flex items-center rounded-lg border border-border px-3 py-2 text-xs font-medium text-primary hover:bg-muted">
-                          View {document.label}
+                        <a key={document.url} href={document.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-muted">
+                          View {document.label}<ExternalLink className="size-3" />
                         </a>
                       ))}
                     </div>
@@ -142,8 +147,8 @@ function ApplicationCard({ application }: { application: Application }) {
           </div>
 
           {canReview ? (
-            <form action={action} className="space-y-3 rounded-xl border border-border p-4">
-              <h3 className="text-sm font-semibold">Warden decision</h3>
+            <form action={action} className="space-y-3 rounded-xl border border-blue-200/80 bg-blue-50/30 p-4 dark:border-blue-900/70 dark:bg-blue-950/10">
+              <div className="flex items-center gap-2"><ShieldCheck className="size-4 text-primary" /><h3 className="text-sm font-semibold">Warden decision</h3></div>
               <label className="block text-xs font-medium text-muted-foreground">
                 Note for applicant
                 <textarea name="admin_note" rows={4} maxLength={1000} placeholder="Explain missing information or the reason for rejection..." className="mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-normal text-foreground outline-none focus:ring-2 focus:ring-primary/20" />
