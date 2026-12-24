@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DashboardShell } from '@/components/dashboard/dashboard-shell'
+import { DashboardShell } from '@/components/dashboard/dashboard-shell'\nimport { PrintReportButton } from '@/components/dashboard/print-report-button'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 
@@ -84,7 +84,7 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
 
   return (
     <DashboardShell>
-      <div className="space-y-7">
+      <div className="analytics-print-root space-y-7">
         <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Warden workspace · Reporting</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Hostel Analytics &amp; Reports</h1>
@@ -99,7 +99,7 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
             <button className="h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Apply month</button>
             <Link href="/dashboard/reports" className="h-10 rounded-md border px-4 py-2 text-sm">Current month</Link>
           </form>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 print:hidden">
             <a href={`/api/dashboard/reports/export?month=${selectedMonth}`} className="inline-flex h-10 items-center rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">Export CSV for Excel</a>
             <button type="button" onClick={undefined} className="hidden" aria-hidden="true">Print</button>
             <Link href="/dashboard/meals/reports" className="inline-flex h-10 items-center rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">Detailed meal report</Link>
