@@ -55,7 +55,7 @@ export default async function AccountsPage() {
 
         <section aria-label="Account summary" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-[#dce6ef] bg-white p-4 shadow-[0_6px_22px_rgba(23,59,94,.045)] sm:p-5">
+            <a key={stat.label} href="#account-setup" className="group block rounded-2xl border border-[#dce6ef] bg-white p-4 shadow-[0_6px_22px_rgba(23,59,94,.045)] transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA] sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-sm font-medium text-slate-600">{stat.label}</p>
@@ -64,7 +64,8 @@ export default async function AccountsPage() {
                 </div>
                 <span className={`flex size-11 items-center justify-center rounded-xl text-xl ${stat.tone}`} aria-hidden="true">{stat.icon}</span>
               </div>
-            </div>
+              <p className="mt-2 text-xs font-medium text-[#245b86]">Manage accounts ↗</p>
+            </a>
           ))}
         </section>
 
@@ -78,7 +79,7 @@ export default async function AccountsPage() {
           <strong className="text-[#173b5e]">Password safety:</strong> Set a temporary password and share it privately with the account holder. Do not reuse your own admin password. Account creation confirms the email automatically, so no email invitation is sent.
         </div>
 
-        <AccountSetup students={studentRows} staff={staffRows} />
+        <div id="account-setup"><AccountSetup students={studentRows} staff={staffRows} /></div>
       </div>
     </DashboardShell>
   )
