@@ -72,8 +72,7 @@ export default async function PaymentReceiptPage({ params }: { params: Promise<{
   const room = one(student.room)
   const receiptNumber = payment.receipt_number ?? `MEAL-${String(payment.payment_id).padStart(8, '0')}`
 
-  return (
-    <DashboardShell>
+  const content = (
       <div className="mx-auto max-w-3xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
           <Link href={roleRecord.role === 'admin' ? '/dashboard/payments' : '/student-portal/meals'} className="text-sm font-medium text-primary hover:underline">← Back to payments</Link>
@@ -124,6 +123,9 @@ export default async function PaymentReceiptPage({ params }: { params: Promise<{
           </footer>
         </article>
       </div>
-    </DashboardShell>
   )
+
+  return roleRecord.role === 'admin'
+    ? <DashboardShell>{content}</DashboardShell>
+    : <main className="min-h-dvh bg-background px-4 py-8 sm:px-6">{content}</main>
 }
