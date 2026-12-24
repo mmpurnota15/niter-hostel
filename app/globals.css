@@ -117,9 +117,9 @@
 @media print {
   body { background: #fff !important; }
   body * { visibility: hidden !important; }
-  .analytics-print-root, .analytics-print-root * { visibility: visible !important; }
-  .analytics-print-root { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; }
-  .analytics-print-root a { color: #111 !important; text-decoration: none !important; }
-  .analytics-print-root article, .analytics-print-root section { break-inside: avoid; box-shadow: none !important; }
+  .analytics-print-root, .analytics-print-root *, .payment-receipt-print-root, .payment-receipt-print-root * { visibility: visible !important; }
+  .analytics-print-root, .payment-receipt-print-root { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; }
+  .analytics-print-root a, .payment-receipt-print-root a { color: #111 !important; text-decoration: none !important; }
+  .analytics-print-root article, .analytics-print-root section, .payment-receipt-print-root { break-inside: avoid; box-shadow: none !important; }
   @page { size: A4 portrait; margin: 12mm; }
 }
