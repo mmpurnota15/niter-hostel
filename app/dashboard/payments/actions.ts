@@ -43,10 +43,12 @@ export async function recordMealPayment(formData: FormData) {
 
   const coveredMonth = `${monthValue}-01`
   const supabase = await createClient()
-  const { error } = await supabase.rpc('admin_record_meal_payment', {
+  const { error } = await supabase.rpc('admin_record_meal_payment_with_method', {
     p_student_id: studentId,
     p_covered_month: coveredMonth,
     p_amount_paid: amount,
+    p_payment_method: paymentMethod,
+    p_transaction_reference: transactionReference || null,
   })
 
   if (error) {
@@ -61,4 +63,44 @@ export async function recordMealPayment(formData: FormData) {
   revalidatePath('/dashboard/payments')
   revalidatePath('/student-portal/meals')
   redirect('/dashboard/payments?saved=payment')
+}
+
+
+export async function recordHostelFeePayment(formData: FormData) {
+  await requireRole('admin')
+  const studentId = Number(formData.get('student_id'))
+  const category = String(formData.get('fee_category') ?? '')
+  const description = String(formData.get('description') ?? '').trim()
+  const amount = Number(formData.get('amount_paid'))
+  const paymentMethod = String(formData.get('payment_method') ?? '')
+  const transactionReference = String(formData.get('transaction_reference') ?? '').trim()
+  const notes = String(formData.get('notes') ?? '').trim()
+
+  if (!Number.isInteger(studentId) || studentId < 1 || !Number.isFinite(amount) || amount <= 0 ||
+      !['Hostel Rent', 'Security Deposit', 'Utility', 'Other'].includes(category) ||
+      description.length < 3 || description.length > 250 ||
+      !['Cash', 'Bank Transfer', 'bKash', 'Nagad', 'Other'].includes(paymentMethod)) {
+    redirect('/dashboard/payments?error=hostel-invalid')
+  }
+
+  const supabase = await createClient()
+  const { data: paymentId, error } = await supabase.rpc('admin_record_hostel_fee_payment', {
+    p_student_id: studentId,
+    p_fee_category: category,
+    p_description: description,
+    p_amount_paid: amount,
+    p_payment_method: paymentMethod,
+    p_transaction_reference: transactionReference || null,
+    p_notes: notes || null,
+  })
+
+  if (error || !paymentId) {
+    if (error?.message.includes('STUDENT_NOT_FOUND')) redirect('/dashboard/payments?error=student')
+    console.error('Hostel fee payment recording failed:', error?.message)
+    redirect('/dashboard/payments?error=failed')
+  }
+
+  revalidatePath('/dashboard/payments')
+  revalidatePath('/student-portal/meals')
+  redirect('/dashboard/payments?saved=hostel-payment')
 }
