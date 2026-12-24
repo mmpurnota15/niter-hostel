@@ -109,9 +109,9 @@ export default async function MealSystemPage({
         </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-[#60788e]">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p></div>
-          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-[#60788e]">Lunch collected</p><p className="mt-1 text-2xl font-semibold">{lunchCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-[#60788e]">Dinner collected</p><p className="mt-1 text-2xl font-semibold">{dinnerCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
+          <a href="/dashboard/students" className="block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-md"><p className="text-sm text-[#60788e]">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p><p className="mt-2 text-xs text-[#60788e]">Open student directory ↗</p></a>
+          <a href="#daily-collection-roster" className="block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-md"><p className="text-sm text-[#60788e]">Lunch collected</p><p className="mt-1 text-2xl font-semibold">{lunchCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p><p className="mt-2 text-xs text-[#60788e]">View daily roster ↗</p></a>
+          <a href="#daily-collection-roster" className="block rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-[#60788e]">Dinner collected</p><p className="mt-1 text-2xl font-semibold">{dinnerCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p><p className="mt-2 text-xs text-muted-foreground">View daily roster ↗</p></a>
         </section>
 
         <section className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
@@ -128,7 +128,7 @@ export default async function MealSystemPage({
           <p className="mt-3 text-xs text-muted-foreground">Collection records for {selectedDate}. Times are shown in Bangladesh time.</p>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+        <section id="daily-collection-roster" className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
           <div className="border-b border-[#e5edf4] bg-[#f6f9fc] p-5">
             <h2 className="font-semibold">Daily collection roster</h2>
             <p className="text-sm text-muted-foreground">A student is marked collected only after Kitchen staff records that meal.</p>
