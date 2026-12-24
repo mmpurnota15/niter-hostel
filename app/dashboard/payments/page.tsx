@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
+import { CreditCard, Receipt, Wallet, Utensils } from 'lucide-react'
 import { recordHostelFeePayment, recordMealPayment, updateMealSettings } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -92,11 +93,18 @@ export default async function MealPaymentsPage({
 
   return (
     <DashboardShell>
-      <div className="space-y-6">
-        <header>
-          <p className="text-sm text-muted-foreground">NITER Girls Hostel · Warden</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Payments & Receipts</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Manage meal subscriptions and separate hostel fees, keep payment records, and issue printable receipts.</p>
+      <div className="mx-auto w-full max-w-7xl space-y-7 pb-8">
+        <header className="relative overflow-hidden rounded-3xl border border-[#d5e3ef] bg-gradient-to-br from-[#eaf3fb] via-white to-[#f4f8fc] p-6 shadow-sm sm:p-8">
+          <div className="pointer-events-none absolute -right-12 -top-16 size-56 rounded-full bg-[#d7e8f6]/70 blur-2xl" />
+          <div className="relative flex flex-wrap items-center justify-between gap-5">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#55738e]">NITER Girls Hostel · Warden workspace</p>
+              <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#173b5e] sm:text-4xl">Payments & Receipts</h1>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-[#61778b]">A clear record of meal subscriptions and other hostel fees. Record payments, track balances and print receipts from one place.</p>
+            </div>
+            <div className="flex size-16 items-center justify-center rounded-2xl border border-white/80 bg-white/80 text-[#245b86] shadow-sm"><Receipt className="size-8" /></div>
+          </div>
+          <div className="relative mt-5 flex flex-wrap gap-2 text-xs font-medium text-[#476781]"><span className="rounded-full border border-[#d6e5f1] bg-white/80 px-3 py-1.5">Meal credits tracked separately</span><span className="rounded-full border border-[#d6e5f1] bg-white/80 px-3 py-1.5">Printable receipts</span><span className="rounded-full border border-[#d6e5f1] bg-white/80 px-3 py-1.5">Manual payment records</span></div>
         </header>
 
         {params.error && errors[params.error] && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{errors[params.error]}</p>}
@@ -108,15 +116,16 @@ export default async function MealPaymentsPage({
           <Link href="/dashboard/payments" className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Payments & Receipts</Link>
         </nav>
 
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <a href="#payment-settings" className="block rounded-2xl border bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Configured monthly fee</p><p className="mt-1 text-2xl font-semibold">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p><p className="mt-2 text-xs text-muted-foreground">View payment settings ↗</p></a>
-          <a href="#payment-history" className="block rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Payments recorded</p><p className="mt-1 text-2xl font-semibold">{paymentRows.length}</p><p className="mt-2 text-xs text-muted-foreground">View payment history ↗</p></a>
-          <a href="#payment-history" className="block rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Remaining credits in latest 100 meal payments</p><p className="mt-1 text-2xl font-semibold">{totalRemaining}</p><p className="mt-2 text-xs text-muted-foreground">View meal payment history ↗</p></a>
-          <a href="#hostel-fee-history" className="block rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Hostel fee payments recorded</p><p className="mt-1 text-2xl font-semibold">{hostelPaymentRows.length}</p><p className="mt-2 text-xs text-muted-foreground">View hostel fee receipts ↗</p></a>
+        <section aria-label="Payment overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <a href="#payment-settings" className="group block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8fb5d4] hover:shadow-md"><div className="flex items-center justify-between"><p className="text-sm font-medium text-[#61778b]">Monthly meal fee</p><span className="rounded-xl bg-[#edf5fc] p-2 text-[#245b86]"><Wallet className="size-5" /></span></div><p className="mt-3 text-2xl font-bold tabular-nums text-[#173b5e]">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p><p className="mt-2 text-xs text-[#71869a] group-hover:text-[#245b86]">Manage meal settings ↗</p></a>
+          <a href="#payment-history" className="group block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8fb5d4] hover:shadow-md"><div className="flex items-center justify-between"><p className="text-sm font-medium text-[#61778b]">Meal payments</p><span className="rounded-xl bg-[#edf5fc] p-2 text-[#245b86]"><CreditCard className="size-5" /></span></div><p className="mt-3 text-2xl font-bold tabular-nums text-[#173b5e]">{paymentRows.length}</p><p className="mt-2 text-xs text-[#71869a] group-hover:text-[#245b86]">View meal payment history ↗</p></a>
+          <a href="#payment-history" className="group block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8fb5d4] hover:shadow-md"><div className="flex items-center justify-between"><p className="text-sm font-medium text-[#61778b]">Remaining meal credits*</p><span className="rounded-xl bg-[#edf5fc] p-2 text-[#245b86]"><Utensils className="size-5" /></span></div><p className="mt-3 text-2xl font-bold tabular-nums text-[#173b5e]">{totalRemaining}</p><p className="mt-2 text-xs text-[#71869a] group-hover:text-[#245b86]">See credit balances ↗</p></a>
+          <a href="#hostel-fee-history" className="group block rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-[#8fb5d4] hover:shadow-md"><div className="flex items-center justify-between"><p className="text-sm font-medium text-[#61778b]">Hostel fee records</p><span className="rounded-xl bg-[#edf5fc] p-2 text-[#245b86]"><Receipt className="size-5" /></span></div><p className="mt-3 text-2xl font-bold tabular-nums text-[#173b5e]">{hostelPaymentRows.length}</p><p className="mt-2 text-xs text-[#71869a] group-hover:text-[#245b86]">View hostel fee receipts ↗</p></a>
         </section>
+        <p className="-mt-4 text-xs text-muted-foreground">* Credit total reflects the latest 100 meal payment records shown below.</p>
 
-        <section id="payment-settings" className="grid gap-6 lg:grid-cols-2">
-          <form action={updateMealSettings} className="space-y-5 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+        <section id="payment-settings" className="grid scroll-mt-6 gap-5 xl:grid-cols-2">
+          <form action={updateMealSettings} className="space-y-5 rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm sm:p-6">
             <div><h2 className="font-semibold">Meal plan settings</h2><p className="mt-1 text-sm text-muted-foreground">The fee is not pre-filled because the hostel's actual amount still needs confirmation.</p></div>
             <label className="grid gap-1.5 text-sm font-medium">Full monthly fee (৳)
               <input name="monthly_fee" type="number" min="0.01" step="0.01" required defaultValue={currentFee ?? ''} placeholder="Enter confirmed monthly fee" className="h-11 rounded-xl border bg-background px-3 font-normal transition-colors focus-visible:ring-2 focus-visible:ring-ring" />
@@ -130,7 +139,7 @@ export default async function MealPaymentsPage({
             <button className="h-10 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Save meal settings</button>
           </form>
 
-          <form action={recordMealPayment} className="space-y-4 rounded-xl border bg-card p-5">
+          <form action={recordMealPayment} className="space-y-4 rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm sm:p-6">
             <div><h2 className="font-semibold">Record monthly payment</h2><p className="mt-1 text-sm text-muted-foreground">Only full monthly payments are accepted. One payment per student per month.</p></div>
             <label className="grid gap-1.5 text-sm font-medium">Student
               <select name="student_id" required defaultValue="" className="h-10 rounded-md border bg-background px-3 font-normal">
@@ -155,7 +164,7 @@ export default async function MealPaymentsPage({
           </form>
         </section>
 
-        <section className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+        <section className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm sm:p-6">
           <div className="mb-4"><h2 className="font-semibold">Record hostel fee payment</h2><p className="mt-1 text-sm text-muted-foreground">Record hostel rent, security deposits, utilities or another non-meal charge. This never adds meal credits.</p></div>
           <form action={recordHostelFeePayment} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <label className="grid gap-1.5 text-sm font-medium">Student
@@ -183,20 +192,20 @@ export default async function MealPaymentsPage({
           </form>
         </section>
 
-        <section id="hostel-fee-history" className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-          <div className="border-b bg-muted/30 p-4"><h2 className="font-semibold">Hostel fee payment history</h2><p className="text-sm text-muted-foreground">Latest 200 non-meal payments. Each record has a unique receipt number.</p></div>
-          {hostelPaymentRows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No hostel fee payments recorded yet.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[900px] text-left text-sm"><thead className="bg-muted/50 text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Receipt</th><th className="px-4 py-3 font-medium">Student</th><th className="px-4 py-3 font-medium">Category</th><th className="px-4 py-3 font-medium">Amount</th><th className="px-4 py-3 font-medium">Method</th><th className="px-4 py-3 font-medium">Paid at</th><th className="px-4 py-3 font-medium">Action</th></tr></thead><tbody className="divide-y">{hostelPaymentRows.map((payment) => { const student = one(payment.student); return <tr key={payment.payment_id}><td className="px-4 py-3 font-medium">{payment.receipt_number}</td><td className="px-4 py-3">{student?.full_name ?? 'Student unavailable'}<p className="text-xs text-muted-foreground">{student?.university_id ?? '—'}</p></td><td className="px-4 py-3">{payment.fee_category}<p className="text-xs text-muted-foreground">{payment.description}</p></td><td className="px-4 py-3 tabular-nums">৳{Number(payment.amount_paid).toLocaleString('en-BD')}</td><td className="px-4 py-3">{payment.payment_method}</td><td className="px-4 py-3">{dateTime(payment.paid_at)}</td><td className="px-4 py-3"><Link className="font-medium text-primary underline-offset-4 hover:underline" href={`/dashboard/payments/receipts/hostel/${payment.payment_id}`}>View receipt ↗</Link></td></tr> })}</tbody></table></div>}
+        <section id="hostel-fee-history" className="scroll-mt-6 overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+          <div className="border-b border-[#e5edf4] bg-[#f5f9fc] p-5"><h2 className="font-semibold">Hostel fee payment history</h2><p className="text-sm text-muted-foreground">Latest 200 non-meal payments. Each record has a unique receipt number.</p></div>
+          {hostelPaymentRows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No hostel fee payments recorded yet.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[900px] text-left text-sm"><thead className="bg-muted/50 text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Receipt</th><th className="px-4 py-3 font-medium">Student</th><th className="px-4 py-3 font-medium">Category</th><th className="px-4 py-3 font-medium">Amount</th><th className="px-4 py-3 font-medium">Method</th><th className="px-4 py-3 font-medium">Paid at</th><th className="px-4 py-3 font-medium">Action</th></tr></thead><tbody className="divide-y divide-[#e8eef4]">{hostelPaymentRows.map((payment) => { const student = one(payment.student); return <tr key={payment.payment_id} className="transition-colors hover:bg-[#f7fafd]"><td className="px-4 py-3 font-semibold text-[#245b86]">{payment.receipt_number}</td><td className="px-4 py-3">{student?.full_name ?? 'Student unavailable'}<p className="text-xs text-muted-foreground">{student?.university_id ?? '—'}</p></td><td className="px-4 py-3">{payment.fee_category}<p className="text-xs text-muted-foreground">{payment.description}</p></td><td className="px-4 py-3 tabular-nums">৳{Number(payment.amount_paid).toLocaleString('en-BD')}</td><td className="px-4 py-3">{payment.payment_method}</td><td className="px-4 py-3">{dateTime(payment.paid_at)}</td><td className="px-4 py-3"><Link className="font-medium text-primary underline-offset-4 hover:underline" href={`/dashboard/payments/receipts/hostel/${payment.payment_id}`}>View receipt ↗</Link></td></tr> })}</tbody></table></div>}
         </section>
 
         <section id="payment-history" className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-          <div className="border-b bg-muted/30 p-4"><h2 className="font-semibold">Payment history</h2><p className="text-sm text-muted-foreground">Latest 100 monthly meal payments, including credits, payment method and receipt links.</p></div>
+          <div className="border-b border-[#e5edf4] bg-[#f5f9fc] p-5"><h2 className="font-semibold">Payment history</h2><p className="text-sm text-muted-foreground">Latest 100 monthly meal payments, including credits, payment method and receipt links.</p></div>
           {paymentRows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No meal payments recorded yet.</p> : <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
               <thead className="bg-muted/50 text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 font-medium">Student</th><th className="px-4 py-3 font-medium">Month covered</th><th className="px-4 py-3 font-medium">Amount</th><th className="px-4 py-3 font-medium">Credits</th><th className="px-4 py-3 font-medium">Remaining</th><th className="px-4 py-3 font-medium">Paid at</th><th className="px-4 py-3 font-medium">Expires</th><th className="px-4 py-3 font-medium">Method</th><th className="px-4 py-3 font-medium">Receipt</th></tr></thead>
               <tbody className="divide-y">
                 {paymentRows.map((payment) => {
                   const student = one(payment.student)
-                  return <tr key={payment.payment_id}>
+                  return <tr key={payment.payment_id} className="transition-colors hover:bg-[#f7fafd]">
                     <td className="px-4 py-3"><p className="font-medium">{student?.full_name ?? 'Student unavailable'}</p><p className="text-xs text-muted-foreground">{student?.university_id ?? '—'}</p></td>
                     <td className="px-4 py-3">{monthLabel(payment.covered_month)}</td>
                     <td className="px-4 py-3 tabular-nums">৳{Number(payment.amount_paid).toLocaleString('en-BD')}</td>
