@@ -84,8 +84,8 @@ export default async function MonthlyMealReportPage({
       <div className="space-y-7">
         <header>
           <p className="text-sm text-muted-foreground">NITER Girls Hostel · Warden</p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight">Monthly Meal Report</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Meal collection and payment summary for {monthLabel(selectedMonth)}.</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#173b5e] sm:text-3xl">Monthly Meal Report</h1>
+          <p className="mt-2 text-sm leading-6 text-[#61778b]">Meal collection and payment summary for {monthLabel(selectedMonth)}.</p>
         </header>
 
         <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
@@ -94,7 +94,7 @@ export default async function MonthlyMealReportPage({
           <Link href="/dashboard/payments" className="rounded-lg px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-muted">Meal Payments</Link>
         </nav>
 
-        <section className="rounded-2xl border border-border/70 bg-card p-4">
+        <section className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="grid gap-1 text-sm font-medium">Report month
               <input type="month" name="month" max={currentMonth} defaultValue={selectedMonth} className="h-10 rounded-md border bg-background px-3 font-normal" />
@@ -106,7 +106,7 @@ export default async function MonthlyMealReportPage({
         </section>
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Lunches collected</p><p className="mt-1 text-2xl font-semibold tabular-nums">{lunchTotal}</p></div>
+          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-muted-foreground">Lunches collected</p><p className="mt-1 text-2xl font-semibold tabular-nums">{lunchTotal}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Dinners collected</p><p className="mt-1 text-2xl font-semibold tabular-nums">{dinnerTotal}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Monthly payments received</p><p className="mt-1 text-2xl font-semibold tabular-nums">৳{paidTotal.toLocaleString('en-BD')}</p></div>
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Students paid</p><p className="mt-1 text-2xl font-semibold tabular-nums">{paidStudents}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
@@ -117,8 +117,8 @@ export default async function MonthlyMealReportPage({
           <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Students without payment</p><p className="mt-1 text-2xl font-semibold tabular-nums">{unpaidStudents}</p><p className="mt-1 text-xs text-muted-foreground">No payment record found for this selected month.</p></div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-border/70 bg-card">
-          <div className="border-b border-border/70 p-4">
+        <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+          <div className="border-b border-[#e5edf4] bg-[#f6f9fc] p-5">
             <h2 className="font-semibold">Student-wise meal summary</h2>
             <p className="text-sm text-muted-foreground">Collection counts and payment status for {monthLabel(selectedMonth)}. Remaining credits show the student's currently valid balance as of {today}.</p>
           </div>
