@@ -139,7 +139,7 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
         <p className="text-sm text-muted-foreground">Reporting period: <strong className="font-semibold text-foreground">{monthLabel(selectedMonth)}</strong>. Room and resident totals show current records; complaints, meals, payments and activity are filtered to the selected month.</p>
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Metric label="Registered students" value={studentRows.length} note={`${studentRows.filter((student) => student.room_id !== null).length} currently assigned to rooms`} />
+          <Metric label="Registered students" value={studentRows.length} note={`${studentRows.filter((student) => student.room_id !== null).length} currently assigned to rooms`} href="/dashboard/students" />
           <Metric label="Room occupancy" value={`${occupancy}%`} note={`${occupiedBeds} occupied of ${totalBeds} total beds · ${availableBeds} available`} href="/dashboard/rooms" />
           <Metric label="Complaints this month" value={complaintRows.length} note={`${openComplaints} active · ${resolvedComplaints} resolved`} href="/dashboard/complaints" />
           <Metric label="Staff members" value={staffRows.length} note="Current registered staff records" href="/dashboard/staff" />
