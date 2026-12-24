@@ -56,7 +56,7 @@ export default async function SecurityRecordsPage() {
           ))}
         </section>
 
-        <section className="space-y-4">
+        <section id="visitor-register" className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div><h2 className="text-xl font-bold tracking-tight text-slate-900">Visitor register</h2><p className="mt-1 text-sm text-slate-500">Latest 250 digital entries, including check-in and check-out times.</p></div>
             <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#245B86]">{visitorRows.length} records</span>
