@@ -90,12 +90,12 @@ export default async function MealPaymentsPage({
         </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Configured monthly fee</p><p className="mt-1 text-2xl font-semibold">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Payments recorded</p><p className="mt-1 text-2xl font-semibold">{paymentRows.length}</p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Remaining credits in latest 100 payments</p><p className="mt-1 text-2xl font-semibold">{totalRemaining}</p></div>
+          <a href="#payment-settings" className="block rounded-2xl border bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Configured monthly fee</p><p className="mt-1 text-2xl font-semibold">{currentFee === null ? 'Not set' : `৳${currentFee.toLocaleString('en-BD')}`}</p><p className="mt-2 text-xs text-muted-foreground">View payment settings ↗</p></a>
+          <a href="#payment-history" className="block rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Payments recorded</p><p className="mt-1 text-2xl font-semibold">{paymentRows.length}</p><p className="mt-2 text-xs text-muted-foreground">View payment history ↗</p></a>
+          <a href="#payment-history" className="block rounded-xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md"><p className="text-sm text-muted-foreground">Remaining credits in latest 100 payments</p><p className="mt-1 text-2xl font-semibold">{totalRemaining}</p><p className="mt-2 text-xs text-muted-foreground">View payment history ↗</p></a>
         </section>
 
-        <section className="grid gap-6 lg:grid-cols-2">
+        <section id="payment-settings" className="grid gap-6 lg:grid-cols-2">
           <form action={updateMealSettings} className="space-y-5 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
             <div><h2 className="font-semibold">Meal plan settings</h2><p className="mt-1 text-sm text-muted-foreground">The fee is not pre-filled because the hostel's actual amount still needs confirmation.</p></div>
             <label className="grid gap-1.5 text-sm font-medium">Full monthly fee (৳)
@@ -129,7 +129,7 @@ export default async function MealPaymentsPage({
           </form>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <section id="payment-history" className="overflow-hidden rounded-2xl border bg-card shadow-sm">
           <div className="border-b bg-muted/30 p-4"><h2 className="font-semibold">Payment history</h2><p className="text-sm text-muted-foreground">Latest 100 monthly payments, including remaining and expiry details.</p></div>
           {paymentRows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No meal payments recorded yet.</p> : <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
