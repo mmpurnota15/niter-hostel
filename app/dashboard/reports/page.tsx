@@ -22,7 +22,7 @@ function dateTime(value: string) {
   return new Intl.DateTimeFormat('en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' }).format(new Date(value))
 }
 function Metric({ label, value, note }: { label: string; value: string | number; note: string }) {
-  return <article className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">{label}</p><p className="mt-2 text-2xl font-semibold tabular-nums">{value}</p><p className="mt-1 text-xs text-muted-foreground">{note}</p></article>
+  return <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.05)] transition-shadow hover:shadow-[0_8px_26px_rgba(23,59,94,.09)]"><p className="text-[13px] font-medium text-slate-500">{label}</p><p className="mt-3 text-[28px] font-bold leading-none tracking-tight text-[#173B5E] tabular-nums">{value}</p><p className="mt-2 text-xs leading-5 text-slate-500">{note}</p></article>
 }
 
 export default async function HostelAnalyticsPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
@@ -86,13 +86,12 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
   return (
     <DashboardShell>
       <div className="analytics-print-root space-y-7">
-        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Warden workspace · Reporting</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Hostel Analytics &amp; Reports</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">A monthly snapshot of accommodation, complaints, meal services, payments and recorded activity.</p>
-        </header>
+        <header className="relative isolate overflow-hidden rounded-[24px] bg-[#173B5E] px-6 py-7 text-white shadow-[0_14px_34px_rgba(23,59,94,.13)] sm:px-8 sm:py-8"><div className="absolute -right-16 -top-24 size-72 rounded-full border border-white/10" aria-hidden="true" /><div className="absolute -right-2 -top-16 size-52 rounded-full border border-white/10" aria-hidden="true" /><div className="relative">
+          <p className="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#dceaf5]">Warden workspace · Reporting</p>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-[30px]">Hostel Analytics &amp; Reports</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75">A monthly overview of accommodation, complaints, meal services, payments and recorded activity.</p></div></header>
 
-        <section className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border bg-card p-4">
+        <section className="flex flex-wrap items-end justify-between gap-4 rounded-2xl border border-[#dce6ef] bg-white p-4 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="grid gap-1 text-sm font-medium">Report month
               <input type="month" name="month" max={dhakaMonth()} defaultValue={selectedMonth} className="h-10 rounded-md border bg-background px-3 font-normal" />
@@ -101,8 +100,8 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
             <Link href="/dashboard/reports" className="h-10 rounded-md border px-4 py-2 text-sm">Current month</Link>
           </form>
           <div className="flex flex-wrap gap-2 print:hidden">
-            <a href={`/api/dashboard/reports/export?month=${selectedMonth}`} className="inline-flex h-10 items-center rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">Export CSV for Excel</a>
-            <button type="button" onClick={undefined} className="hidden" aria-hidden="true">Print</button>
+            <a href={`/api/dashboard/reports/export?month=${selectedMonth}`} className="inline-flex h-10 items-center rounded-lg border border-[#cbdbe8] bg-[#f6f9fc] px-4 py-2 text-sm font-semibold text-[#245B86] transition hover:bg-[#e8f0f7]">Export CSV for Excel</a>
+            <PrintReportButton />
             <Link href="/dashboard/meals/reports" className="inline-flex h-10 items-center rounded-md border px-4 py-2 text-sm font-medium hover:bg-muted">Detailed meal report</Link>
           </div>
         </section>
@@ -123,7 +122,7 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
         </section>
 
         <section className="grid gap-5 xl:grid-cols-2">
-          <article className="rounded-2xl border bg-card p-5 shadow-sm">
+          <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
             <div><h2 className="font-semibold">Complaint status</h2><p className="mt-1 text-sm text-muted-foreground">Monthly complaint records by current status</p></div>
             <div className="mt-5 space-y-4">
               <div><div className="mb-1.5 flex justify-between text-sm"><span>Active / unresolved</span><strong>{openComplaints}</strong></div><div className="h-2.5 rounded-full bg-amber-100"><div className="h-full rounded-full bg-amber-500" style={{ width: complaintRows.length ? `${openComplaints / complaintRows.length * 100}%` : '0%' }} /></div></div>
@@ -132,7 +131,7 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
             <Link href="/dashboard/complaints" className="mt-5 inline-flex text-sm font-medium text-primary hover:underline">Manage complaints →</Link>
           </article>
 
-          <article className="rounded-2xl border bg-card p-5 shadow-sm">
+          <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
             <div><h2 className="font-semibold">Staff by sector</h2><p className="mt-1 text-sm text-muted-foreground">Current staff distribution</p></div>
             <div className="mt-5 space-y-3">
               {Array.from(sectorCounts.entries()).map(([sector, count]) => <div key={sector}><div className="mb-1.5 flex justify-between text-sm"><span>{sector}</span><strong>{count}</strong></div><div className="h-2 rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${staffRows.length ? count / staffRows.length * 100 : 0}%` }} /></div></div>)}
@@ -142,13 +141,13 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
           </article>
         </section>
 
-        <section className="rounded-2xl border bg-card p-5 shadow-sm">
+        <section className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.04)]">
           <div className="mb-5"><h2 className="font-semibold">Recorded activity by section</h2><p className="mt-1 text-sm text-muted-foreground">Latest 300 activity records within the selected month</p></div>
           {activityByEntity.size === 0 ? <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">No activity records found for this month.</p> : <div className="space-y-3">{Array.from(activityByEntity.entries()).sort((a, b) => b[1] - a[1]).map(([entity, count]) => <div key={entity}><div className="mb-1.5 flex justify-between text-sm"><span className="capitalize">{entity.replaceAll('_', ' ')}</span><strong>{count}</strong></div><div className="h-2 rounded-full bg-muted"><div className="h-full rounded-full bg-sky-600" style={{ width: `${count / maxActivity * 100}%` }} /></div></div>)}</div>}
           <Link href="/dashboard/activity-log" className="mt-5 inline-flex text-sm font-medium text-primary hover:underline">Open activity log →</Link>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+        <section className="overflow-hidden rounded-2xl border border-[#dce6ef] bg-white shadow-[0_5px_22px_rgba(23,59,94,.04)]">
           <div className="border-b p-4"><h2 className="font-semibold">Recent monthly activity</h2><p className="text-sm text-muted-foreground">Latest events for {monthLabel(selectedMonth)}</p></div>
           {activityRows.length === 0 ? <p className="p-8 text-center text-sm text-muted-foreground">No recorded activity for this month.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[700px] text-left text-sm"><thead className="bg-muted/50 text-xs uppercase text-muted-foreground"><tr><th className="px-4 py-3 font-medium">When</th><th className="px-4 py-3 font-medium">Who</th><th className="px-4 py-3 font-medium">Action</th><th className="px-4 py-3 font-medium">Section</th><th className="px-4 py-3 font-medium">Record</th></tr></thead><tbody className="divide-y">{activityRows.slice(0, 15).map((row) => <tr key={row.activity_id}><td className="whitespace-nowrap px-4 py-3">{dateTime(row.created_at)}</td><td className="px-4 py-3">{row.actor_identifier || 'System'}<p className="text-xs text-muted-foreground">{row.actor_role || 'Unknown role'}</p></td><td className="px-4 py-3">{row.action}</td><td className="px-4 py-3 capitalize">{row.entity.replaceAll('_', ' ')}</td><td className="px-4 py-3">#{row.record_id}</td></tr>)}</tbody></table></div>}
           <div className="border-t px-4 py-3 text-xs text-muted-foreground">Showing up to 15 of {activityRows.length} queried records. Activity query is capped at 300 rows.</div>
