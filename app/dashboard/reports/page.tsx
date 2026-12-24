@@ -21,8 +21,8 @@ function monthLabel(month: string) {
 function dateTime(value: string) {
   return new Intl.DateTimeFormat('en-BD', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Dhaka' }).format(new Date(value))
 }
-function Metric({ label, value, note }: { label: string; value: string | number; note: string }) {
-  return <article className="rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.05)] transition-shadow hover:shadow-[0_8px_26px_rgba(23,59,94,.09)]"><p className="text-[13px] font-medium text-slate-500">{label}</p><p className="mt-3 text-[28px] font-bold leading-none tracking-tight text-[#173B5E] tabular-nums">{value}</p><p className="mt-2 text-xs leading-5 text-slate-500">{note}</p></article>
+function Metric({ label, value, note, href }: { label: string; value: string | number; note: string; href: string }) {
+  return <Link href={href} className="group block rounded-2xl border border-[#dce6ef] bg-white p-5 shadow-[0_5px_22px_rgba(23,59,94,.05)] transition-all hover:-translate-y-1 hover:border-[#9bbbd5] hover:shadow-[0_8px_26px_rgba(23,59,94,.09)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]"><p className="text-[13px] font-medium text-slate-500">{label}</p><p className="mt-3 text-[28px] font-bold leading-none tracking-tight text-[#173B5E] tabular-nums">{value}</p><p className="mt-2 text-xs leading-5 text-slate-500">{note}</p><p className="mt-2 text-xs font-semibold text-[#245B86]">Open details ↗</p></Link>
 }
 
 export default async function HostelAnalyticsPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
@@ -140,15 +140,15 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Metric label="Registered students" value={studentRows.length} note={`${studentRows.filter((student) => student.room_id !== null).length} currently assigned to rooms`} />
-          <Metric label="Room occupancy" value={`${occupancy}%`} note={`${occupiedBeds} occupied of ${totalBeds} total beds · ${availableBeds} available`} />
-          <Metric label="Complaints this month" value={complaintRows.length} note={`${openComplaints} active · ${resolvedComplaints} resolved`} />
-          <Metric label="Staff members" value={staffRows.length} note="Current registered staff records" />
+          <Metric label="Room occupancy" value={`${occupancy}%`} note={`${occupiedBeds} occupied of ${totalBeds} total beds · ${availableBeds} available`} href="/dashboard/rooms" />
+          <Metric label="Complaints this month" value={complaintRows.length} note={`${openComplaints} active · ${resolvedComplaints} resolved`} href="/dashboard/complaints" />
+          <Metric label="Staff members" value={staffRows.length} note="Current registered staff records" href="/dashboard/staff" />
         </section>
 
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <Metric label="Meals collected" value={mealRows.length} note={`${lunchCount} lunches · ${dinnerCount} dinners`} />
-          <Metric label="Meal payments recorded" value={`৳${paymentTotal.toLocaleString('en-BD')}`} note={`${paymentRows.length} payment entries for ${monthLabel(selectedMonth)}`} />
-          <Metric label="Students with payment" value={paidStudentCount} note="Distinct students with a payment for this month" />
+          <Metric label="Meals collected" value={mealRows.length} note={`${lunchCount} lunches · ${dinnerCount} dinners`} href="/dashboard/meals" />
+          <Metric label="Meal payments recorded" value={`৳${paymentTotal.toLocaleString('en-BD')}`} note={`${paymentRows.length} payment entries for ${monthLabel(selectedMonth)}`} href="/dashboard/payments" />
+          <Metric label="Students with payment" value={paidStudentCount} note="Distinct students with a payment for this month" href="/dashboard/payments" />
         </section>
 
         <section className="grid gap-5 xl:grid-cols-2">
