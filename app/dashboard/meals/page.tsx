@@ -96,10 +96,10 @@ export default async function MealSystemPage({
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Dining services · Warden workspace</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Meal System</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Monitor daily lunch and dinner collection records entered by Kitchen staff.</p>
+        <header className="overflow-hidden rounded-2xl border border-[#d8e5f0] bg-gradient-to-br from-[#edf5fc] via-white to-[#f5f9fd] p-5 shadow-sm sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#52718d]">Dining services · Warden workspace</p>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#173b5e] sm:text-3xl">Meal System</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#61778b]">Monitor daily lunch and dinner collection records entered by Kitchen staff.</p>
         </header>
 
         <nav aria-label="Meal system navigation" className="flex flex-wrap gap-2 rounded-xl border bg-card p-2">
@@ -109,12 +109,12 @@ export default async function MealSystemPage({
         </nav>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border bg-card p-5 shadow-sm"><p className="text-sm text-muted-foreground">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Lunch collected</p><p className="mt-1 text-2xl font-semibold">{lunchCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
-          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-muted-foreground">Dinner collected</p><p className="mt-1 text-2xl font-semibold">{dinnerCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
+          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-[#60788e]">Registered students</p><p className="mt-1 text-2xl font-semibold">{studentRows.length}</p></div>
+          <div className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm"><p className="text-sm text-[#60788e]">Lunch collected</p><p className="mt-1 text-2xl font-semibold">{lunchCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
+          <div className="rounded-xl border bg-card p-4"><p className="text-sm text-[#60788e]">Dinner collected</p><p className="mt-1 text-2xl font-semibold">{dinnerCount}<span className="text-sm font-normal text-muted-foreground"> / {studentRows.length}</span></p></div>
         </section>
 
-        <section className="rounded-xl border bg-card p-4">
+        <section className="rounded-2xl border border-[#dce7f0] bg-white p-5 shadow-sm">
           <form method="get" className="flex flex-wrap items-end gap-3">
             <label className="grid gap-1 text-sm font-medium">Meal date
               <input type="date" name="date" value={selectedDate} max={dhakaDate()} className="h-10 rounded-md border bg-background px-3" />
@@ -128,8 +128,8 @@ export default async function MealSystemPage({
           <p className="mt-3 text-xs text-muted-foreground">Collection records for {selectedDate}. Times are shown in Bangladesh time.</p>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border bg-card shadow-sm">
-          <div className="border-b bg-muted/30 p-4">
+        <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+          <div className="border-b border-[#e5edf4] bg-[#f6f9fc] p-5">
             <h2 className="font-semibold">Daily collection roster</h2>
             <p className="text-sm text-muted-foreground">A student is marked collected only after Kitchen staff records that meal.</p>
           </div>
