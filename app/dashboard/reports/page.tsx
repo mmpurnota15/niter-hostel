@@ -96,7 +96,6 @@ export default async function HostelAnalyticsPage({ searchParams }: { searchPara
   })
   const mealChartMax = Math.max(4, ...mealTrend.map((item) => Math.max(item.lunch, item.dinner)))
   const mealChartStep = Math.max(1, Math.ceil(mealChartMax / 4))
-  const mealChartTop = Math.ceil(mealChartMax / mealChartStep) * mealChartStep
   const paymentByMonth = new Map<string, number>()
   for (const row of paymentRowsAll) {
     const month = String(row.covered_month).slice(0, 7)
