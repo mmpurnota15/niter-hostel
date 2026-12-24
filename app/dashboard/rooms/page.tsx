@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { DashboardShell } from '@/components/dashboard/dashboard-shell'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
@@ -37,10 +38,13 @@ export default async function RoomsPage() {
   return (
     <DashboardShell>
       <div className="space-y-6">
-        <header className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Accommodation · Warden workspace</p>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Room Management</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">Create rooms, monitor occupancy and allocate students.</p>
+        <header className="flex flex-col gap-4 rounded-2xl border border-border/70 bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Accommodation · Warden workspace</p>
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Room Management</h1>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">Create rooms, monitor occupancy and allocate students.</p>
+          </div>
+          <Link href="/dashboard/rooms/history" className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">View allocation history</Link>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-3">
