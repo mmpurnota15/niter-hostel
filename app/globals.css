@@ -114,4 +114,12 @@
   }
 }
 
-@media print {\n  body { background: #fff !important; }\n  body * { visibility: hidden !important; }\n  .analytics-print-root, .analytics-print-root * { visibility: visible !important; }\n  .analytics-print-root { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; }\n  .analytics-print-root a { color: #111 !important; text-decoration: none !important; }\n  .analytics-print-root article, .analytics-print-root section { break-inside: avoid; box-shadow: none !important; }\n  @page { size: A4 portrait; margin: 12mm; }\n}\n
+@media print {
+  body { background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .analytics-print-root, .analytics-print-root * { visibility: visible !important; }
+  .analytics-print-root { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; }
+  .analytics-print-root a { color: #111 !important; text-decoration: none !important; }
+  .analytics-print-root article, .analytics-print-root section { break-inside: avoid; box-shadow: none !important; }
+  @page { size: A4 portrait; margin: 12mm; }
+}
