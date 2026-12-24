@@ -16,7 +16,9 @@ type NavigationItem = { label: string; href: string; icon: LucideIcon; current?:
 type NavigationGroup = { title: string; items: NavigationItem[] }
 const navigationGroups: NavigationGroup[] = [
   { title: 'Overview', items: [
-    { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },\n    { label: 'Analytics & Reports', href: '/dashboard/reports', icon: ChartNoAxesCombined },\n  ] },
+    { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard, current: true },
+    { label: 'Analytics & Reports', href: '/dashboard/reports', icon: ChartNoAxesCombined },
+  ] },
   { title: 'People & Rooms', items: [
     { label: 'Students', href: '/dashboard/students', icon: Users },
     { label: 'Rooms', href: '/dashboard/rooms', icon: DoorOpen },
