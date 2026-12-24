@@ -47,7 +47,10 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
           <h1 className="text-[30px] font-bold tracking-tight text-[#172b3d] sm:text-[34px]">Warden Dashboard</h1>
           <p className="mt-1.5 text-sm text-slate-500">Your hostel at a glance. Keep residents, rooms and daily operations in order.</p>
         </div>
-        <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#d8e5ef] bg-white px-3.5 py-2 text-xs font-semibold text-[#32688f] shadow-sm"><span className="size-2 rounded-full bg-emerald-500" /> Management overview</div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#d8e5ef] bg-white px-3.5 py-2 text-xs font-semibold text-[#32688f] shadow-sm"><span className="size-2 rounded-full bg-emerald-500" /> Management overview</span>
+          <Link href="/dashboard/reports" className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#245B86] px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-[#173B5E]"><ChartNoAxesCombined className="size-4" /> Monthly reports <ArrowUpRight className="size-3.5" /></Link>
+        </div>
       </header>
 
       <section aria-label="Hostel welcome" className="relative isolate overflow-hidden rounded-[26px] bg-[#173B5E] shadow-[0_16px_40px_rgba(23,59,94,.15)]">
@@ -112,7 +115,7 @@ export function DashboardOverview({ metrics, students, roomNumbers, roomOptions,
         </Panel>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">\n        <Link href="/dashboard/reports" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#b9ccdc] bg-gradient-to-r from-[#dceaf5] to-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#8eafc9] hover:shadow-md">\n          <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-white text-[#245B86] shadow-sm"><ChartNoAxesCombined className="size-5" /></span><div><p className="text-sm font-bold text-[#183650]">Monthly Reports</p><p className="mt-1 text-xs text-slate-500">View hostel analytics and export reports</p></div></div><ArrowUpRight className="size-4 shrink-0 text-[#6e8da8] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />\n        </Link>\n
+      <div className="grid gap-4 md:grid-cols-2">\n
         <Link href="/dashboard/announcements" className="group flex items-center justify-between gap-4 rounded-2xl border border-[#dce7f0] bg-gradient-to-r from-[#edf4fa] to-white p-5 transition-all hover:-translate-y-0.5 hover:border-[#b9ccdc] hover:shadow-md">
           <div className="flex items-center gap-3"><span className="grid size-11 place-items-center rounded-xl bg-white text-[#245B86] shadow-sm"><Megaphone className="size-5" /></span><div><p className="text-sm font-bold text-[#183650]">Notice board</p><p className="mt-1 text-xs text-slate-500">Publish updates for students and staff</p></div></div><ArrowUpRight className="size-4 shrink-0 text-[#6e8da8] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
