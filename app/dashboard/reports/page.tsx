@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { DashboardShell } from '@/components/dashboard/dashboard-shell'\nimport { PrintReportButton } from '@/components/dashboard/print-report-button'
+import { DashboardShell } from '@/components/dashboard/dashboard-shell'
+import { PrintReportButton } from '@/components/dashboard/print-report-button'
 import { requireRole } from '@/utils/supabase/require-role'
 import { createClient } from '@/utils/supabase/server'
 
