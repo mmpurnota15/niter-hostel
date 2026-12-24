@@ -66,14 +66,15 @@ export default async function ActivityLogPage() {
         </header>
 
         <section className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03]">
+          <a href="#recent-activity" className="block rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03] transition-all hover:-translate-y-1 hover:border-blue-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#397EAA]">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">Activities recorded</p>
               <span className="rounded-xl bg-blue-50 p-2.5 text-[#245B86]"><Activity className="h-5 w-5" /></span>
             </div>
             <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{entries.length}</p>
             <p className="mt-1 text-xs text-slate-500">Events in the latest 300 records</p>
-          </div>
+            <p className="mt-2 text-xs font-medium text-[#245B86]">View activity ↗</p>
+          </a>
           <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03]">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">People represented</p>
@@ -81,7 +82,8 @@ export default async function ActivityLogPage() {
             </div>
             <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{uniqueActors}</p>
             <p className="mt-1 text-xs text-slate-500">Distinct recorded actors</p>
-          </div>
+            <p className="mt-2 text-xs font-medium text-[#245B86]">View activity ↗</p>
+          </a>
           <div className="rounded-2xl border border-blue-100 bg-white p-5 shadow-sm shadow-blue-950/[0.03]">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">Most recent event</p>
@@ -89,10 +91,11 @@ export default async function ActivityLogPage() {
             </div>
             <p className="mt-3 text-lg font-semibold tracking-tight text-slate-900">{latestActivity ? dateTime(latestActivity) : 'No activity yet'}</p>
             <p className="mt-1 text-xs text-slate-500">Bangladesh Standard Time</p>
-          </div>
+            <p className="mt-2 text-xs font-medium text-[#245B86]">View activity ↗</p>
+          </a>
         </section>
 
-        <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm shadow-blue-950/[0.04]">
+        <section id="recent-activity" className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm shadow-blue-950/[0.04]">
           <div className="flex flex-col gap-2 border-b border-slate-100 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">Recent activity</h2>
