@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
   DoorOpen, LayoutDashboard, History, KeyRound, MessageSquareWarning, ChartNoAxesCombined,
-  ShieldCheck, Megaphone, UtensilsCrossed, Users, UserRoundCog, GraduationCap, X,
+  ShieldCheck, Megaphone, UtensilsCrossed, Users, UserRoundCog, GraduationCap, X, Clock3,
   type LucideIcon,
 } from 'lucide-react'
 import { SignOutButton } from '@/components/auth/sign-out-button'
@@ -22,6 +22,7 @@ const navigationGroups: NavigationGroup[] = [
   { title: 'People & Rooms', items: [
     { label: 'Students', href: '/dashboard/students', icon: Users },
     { label: 'Rooms', href: '/dashboard/rooms', icon: DoorOpen },
+    { label: 'Room History', href: '/dashboard/rooms/history', icon: Clock3 },
     { label: 'Staff', href: '/dashboard/staff', icon: UserRoundCog },
     { label: 'Login Accounts', href: '/dashboard/accounts', icon: KeyRound },
     { label: 'Admission Applications', href: '/dashboard/admissions', icon: GraduationCap },
