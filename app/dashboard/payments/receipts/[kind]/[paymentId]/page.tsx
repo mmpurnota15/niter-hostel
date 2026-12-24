@@ -79,7 +79,7 @@ export default async function PaymentReceiptPage({ params }: { params: Promise<{
           <PrintReceiptButton />
         </div>
 
-        <article className="rounded-2xl border border-[#d8e5f0] bg-white p-6 shadow-sm sm:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
+        <article className="payment-receipt-print-root rounded-2xl border border-[#d8e5f0] bg-white p-6 shadow-sm sm:p-10 print:rounded-none print:border-0 print:p-0 print:shadow-none">
           <header className="border-b-2 border-[#173b5e] pb-6 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#52718d]">NITER</p>
             <h1 className="mt-1 text-2xl font-bold text-[#173b5e]">Girls Hostel</h1>
