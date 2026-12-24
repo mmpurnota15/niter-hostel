@@ -21,6 +21,18 @@ type Payment = {
   credits_remaining: number
   paid_at: string
   expires_on: string
+  payment_method: string
+  transaction_reference: string | null
+}
+type HostelFeePayment = {
+  payment_id: number
+  receipt_number: string
+  fee_category: string
+  description: string
+  amount_paid: number
+  payment_method: string
+  transaction_reference: string | null
+  paid_at: string
 }
 
 function dhakaDate() {
@@ -81,7 +93,7 @@ export default async function StudentMealsPage() {
     throw new Error('Your student profile could not be found.')
   }
 
-  const [{ data: collections, error: collectionsError }, { data: payments, error: paymentsError }] = await Promise.all([
+  const [{ data: collections, error: collectionsError }, { data: payments, error: paymentsError }, { data: hostelPayments, error: hostelPaymentsError }] = await Promise.all([
     supabase
       .from('meal_collections')
       .select('collection_id, meal_date, meal_type, collected_at')
@@ -91,18 +103,20 @@ export default async function StudentMealsPage() {
       .limit(60),
     supabase
       .from('meal_payments')
-      .select('payment_id, covered_month, amount_paid, credits_granted, credits_remaining, paid_at, expires_on')
+      .select('payment_id, covered_month, amount_paid, credits_granted, credits_remaining, paid_at, expires_on, payment_method, transaction_reference')
       .eq('student_id', student.student_id)
       .order('covered_month', { ascending: false }),
+    supabase.from('hostel_fee_payments').select('payment_id, receipt_number, fee_category, description, amount_paid, payment_method, transaction_reference, paid_at').eq('student_id', student.student_id).order('paid_at', { ascending: false }).limit(100),
   ])
 
-  if (collectionsError || paymentsError) {
-    console.error('Student meal data query failed:', collectionsError?.message, paymentsError?.message)
+  if (collectionsError || paymentsError || hostelPaymentsError) {
+    console.error('Student payment and meal data query failed:', collectionsError?.message, paymentsError?.message, hostelPaymentsError?.message)
     throw new Error('Could not load your meal information.')
   }
 
   const records = (collections ?? []) as Collection[]
   const paymentRecords = (payments ?? []) as Payment[]
+  const hostelFeeRecords = (hostelPayments ?? []) as HostelFeePayment[]
   const today = dhakaDate()
   const todayRecords = records.filter((record) => record.meal_date === today)
   const lunchCollected = todayRecords.some((record) => record.meal_type === 'Lunch')
@@ -166,17 +180,22 @@ export default async function StudentMealsPage() {
                   <div key={payment.payment_id} className="flex flex-wrap items-center justify-between gap-3 p-3 text-sm">
                     <div>
                       <p className="font-medium">{monthLabel(payment.covered_month)}</p>
-                      <p className="text-xs text-muted-foreground">Paid {dateLabel(payment.paid_at.slice(0, 10))} · Expires {dateLabel(payment.expires_on)}</p>
+                      <p className="text-xs text-muted-foreground">Paid {dateLabel(payment.paid_at.slice(0, 10))} · {payment.payment_method} · Expires {dateLabel(payment.expires_on)}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-medium">৳{Number(payment.amount_paid).toLocaleString('en-BD')}</p>
-                      <p className="text-xs text-muted-foreground">{payment.credits_remaining} / {payment.credits_granted} credits left</p>
+                      <p className="text-xs text-muted-foreground">{payment.credits_remaining} / {payment.credits_granted} credits left</p><Link href={'/dashboard/payments/receipts/meal/' + payment.payment_id} className="mt-1 inline-block text-xs font-medium text-primary hover:underline">View receipt ↗</Link>
                     </div>
                   </div>
                 ))}
               </div>
             )}
           </div>
+        </section>
+
+        <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
+          <div className="border-b border-[#e5edf4] bg-[#f6f9fc] p-5"><h2 className="font-semibold">Hostel fee payment history</h2><p className="text-sm text-muted-foreground">Rent, security deposits, utilities and other non-meal payments.</p></div>
+          {hostelFeeRecords.length === 0 ? <p className="p-6 text-sm text-muted-foreground">No hostel fee payments have been recorded for your account yet.</p> : <div className="divide-y divide-border/70">{hostelFeeRecords.map((payment) => <div key={payment.payment_id} className="flex flex-wrap items-center justify-between gap-3 p-4"><div><p className="font-medium">{payment.fee_category} · ৳{Number(payment.amount_paid).toLocaleString('en-BD')}</p><p className="text-xs text-muted-foreground">{payment.description} · {dateLabel(payment.paid_at.slice(0, 10))} · {payment.payment_method}</p><p className="text-xs text-muted-foreground">{payment.receipt_number}</p></div><Link href={'/dashboard/payments/receipts/hostel/' + payment.payment_id} className="text-sm font-medium text-primary hover:underline">View receipt ↗</Link></div>)}</div>}
         </section>
 
         <section className="overflow-hidden rounded-2xl border border-[#dce7f0] bg-white shadow-sm">
