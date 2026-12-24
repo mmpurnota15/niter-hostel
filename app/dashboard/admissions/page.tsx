@@ -104,17 +104,17 @@ export default async function AdmissionsPage() {
 
         <section aria-label="Admission overview" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.map(({ label, value, detail, icon: Icon, tone }) => (
-            <article key={label} className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+            <a key={label} href="#applications-to-review" className="group block rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
               <div className="flex items-start justify-between gap-3">
                 <div><p className="text-sm font-medium text-muted-foreground">{label}</p><p className="mt-2 text-3xl font-semibold tracking-tight tabular-nums">{value}</p></div>
                 <div className={"flex size-11 items-center justify-center rounded-xl " + tone}><Icon className="size-5" /></div>
               </div>
               <p className="mt-3 text-xs text-muted-foreground">{detail}</p>
-            </article>
+            </a>
           ))}
         </section>
 
-        <section className="space-y-4">
+        <section id="applications-to-review" className="space-y-4">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Applicant queue</p>
